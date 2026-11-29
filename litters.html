@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
   window.addEventListener('pointerdown',on,true); window.addEventListener('mousedown',on,true);
   window.addEventListener('touchstart',on,{capture:true,passive:true}); window.addEventListener('keydown',off,true);
 })();</script>
-<link rel="preload" as="script" href="rabbits.js?v=4521c428" data-fact="data-preload">
+<link rel="preload" as="script" href="rabbits.js?v=68dda2d9" data-fact="data-preload">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -392,6 +392,7 @@ body.locked{overflow:hidden}
 .litter .litter-no{display:none}   
 
 .litter .litter-line{margin-left:4px}
+.litter-card[data-line-label] .litter-line{max-width:calc(100% - 4px);box-sizing:border-box;white-space:normal;text-wrap:balance;line-height:1.4}
 .litter .litter-pair{display:block;margin:4px 0 0;font-size:14px;line-height:1.4;color:var(--ink-soft);text-wrap:balance}   
 .litter .litter-line:empty{display:none}
 
@@ -1944,14 +1945,14 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 
     <article class="litter" id="L2026-10-28">
       <a class="allback" href="#all"><svg class="all-ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>All litters</a>
-      <div class="litter-card">
+      <div class="litter-card" data-line-label="Holland Lops · pedigree on the father's side">
         <div class="litter-media" data-note="The eight in the nest, in the hay and the fur she pulled.">
           <picture class="av"><source type="image/avif" srcset="photos/litter-2026-10-28.320.d56c1cb1.avif 320w, photos/litter-2026-10-28.640.d56c1cb1.avif 640w, photos/litter-2026-10-28.960.d56c1cb1.avif 960w, photos/litter-2026-10-28.1280.d56c1cb1.avif 1280w, photos/litter-2026-10-28.1400.d56c1cb1.avif 1400w" sizes="(min-width:940px) 896px, 100vw"><img src="photos/litter-2026-10-28.jpg?v=d56c1cb1" srcset="photos/litter-2026-10-28.160.d56c1cb1.jpg 160w, photos/litter-2026-10-28.320.d56c1cb1.jpg 320w, photos/litter-2026-10-28.640.d56c1cb1.jpg 640w, photos/litter-2026-10-28.960.d56c1cb1.jpg 960w, photos/litter-2026-10-28.1280.d56c1cb1.jpg 1280w, photos/litter-2026-10-28.jpg?v=d56c1cb1 1400w" sizes="(min-width:940px) 896px, 100vw" width="1400" height="1050"
                loading="lazy" alt="Newborn rabbits huddled together in a nest of hay and pulled fur"></picture>
         </div>
         <div class="litter-body">
           <p data-fact="litter-name:2026-10-28" class="litter-name"><b>Cinnamony</b> and <b>Root Beer</b></p>
-          <span data-fact="litter-no:2026-10-28" hidden class="litter-no">Eighth litter</span> <time datetime="2026-10-28">Born 28 October 2026</time> <span class="litter-age" data-born="2026-10-28" hidden></span> <span data-fact="line:2026-10-28" class="litter-line">Purebred Holland Lops</span> <span data-fact="ready:2026-10-28" class="litter-ready">Confirmed ready 25 Nov</span>
+          <span data-fact="litter-no:2026-10-28" hidden class="litter-no">Eighth litter</span> <time datetime="2026-10-28">Born 28 October 2026</time> <span class="litter-age" data-born="2026-10-28" hidden></span> <span data-fact="line:2026-10-28" class="litter-line">Holland Lops · pedigree on the father's side</span> <span data-fact="ready:2026-10-28" class="litter-ready">Confirmed ready 25 Nov</span>
           <h2>Eight born, eight raised</h2>
           <span hidden data-unlisted-raised="Cinnabun"></span>
           <div class="parents">
@@ -2685,7 +2686,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
           <div class="tile-body">
             <div data-fact="litter-name:2026-10-28" class="tile-name"><b>Cinnamony</b> and <b>Root Beer</b></div>
             <div class="tile-when"><small class="tile-born">Born</small> <span class="tile-date">28 Oct 2026</span><span class="tile-agebox"><span class="tile-age" hidden></span></span></div>
-            <div class="tile-linebox"><div data-fact="line:2026-10-28" class="tile-line">Purebred Holland Lops</div></div>
+            <div class="tile-linebox"><div data-fact="line:2026-10-28" class="tile-line">Holland Lops · pedigree on the father's side</div></div>
             <div class="tile-sub">8 born, 8 raised</div>
             <div data-fact="ready:2026-10-28" class="tile-ready">Confirmed ready 25 Nov</div>
             <span class="tile-state"></span>
@@ -2860,7 +2861,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   var parts=e.v.map(function(v){return v[1]+' '+v[0]+'w'}); parts.push(s+' '+e.w+'w');
   im.setAttribute('sizes',sizes); im.setAttribute('srcset',parts.join(', ')); }
 </script>
-<script src="rabbits.js?v=4521c428"></script>
+<script src="rabbits.js?v=68dda2d9"></script>
 <style>
 
 .lit-now{margin:14px 0 4px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:16px}

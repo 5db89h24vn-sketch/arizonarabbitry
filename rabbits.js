@@ -311,10 +311,11 @@
       The line under the picture then reads "Photo taken 2 days ago · 24 Nov
       2026" and the place after a small pin. The place only, as short as a
       street sign: no floor, no shop, no address. A photo with no place says
-      the day alone; never type a place you are not sure of. The 25 photos
-      and clips of 24 Nov 2026 (Snickerdoodle, Mochi, Sprinkles, Cocoa,
-      Cookie, Crumb and Pepper) carry it, on your word; no other photo does
-      until you say where it was taken.
+      the day alone; never type a place you are not sure of. William confirmed
+      all four dated sets on 28 Nov 2026 (owner task 300): 24 Nov, 13 Nov,
+      12 Nov and 22 Oct. Their 87 recorded photos and clips carry this place;
+      the original 25 tags are preserved and the other 62 added from that
+      explicit set. Do not apply it to other media without his confirmation.
 
    ── TO KEEP ONE AS A PRODUCER (30 Oct 2026, your word on Butterscotch:
       "remove butterscotch from our available rabbits for sale. I'm using
@@ -1217,10 +1218,12 @@ const SOURCES = {
     name:  "Alpine Rabbitry",
     what:  "A breeder in California",
     says:  ["Cinnamony came from Alpine Rabbitry, a breeder in California that I found on Instagram.",
-            "She came without a pedigree, so her own parents and grandparents are not on record. Where she is a mother, her side of the family tree stops at her."],
+            "She came without a pedigree, so her own parents and grandparents are not on record. Where she is a mother, her side of the family tree stops at her.",
+            "She was my second rabbit, from before the standard I hold my sources to now.",
+            "I pair her with Root Beer, a pedigreed buck, to improve on her type."],
     url:   "https://www.alpinerabbitryandmore.com/",
     read:  "2026-11-26",
-    readSays: "From William, 26 November 2026. No pedigree card came with Cinnamony."
+    readSays: "From William, 26 and 28 November 2026. No pedigree card came with Cinnamony."
   },
   start: {
     name:  "Where it started",
@@ -1875,7 +1878,7 @@ const RABBITS = [
     photo:   "photos/snickerdoodle.jpg",
     opensAt: "2026-11-25T18:00:00-07:00",
     /* feature: true came off at 4:03pm 27 Nov 2026, when Snickerdoodle was reserved: the lead passes to Sprinkles ($420), the dearest rabbit available (rule of 27 Sept). */
-    note:    "A warm fawn coat with blue-grey ears, and the only clear white mark on the forehead in the litter: the first we've had in our purebred line."
+    note:    "A warm fawn coat with blue-grey ears, and the only clear white mark on the forehead in the litter."
   },
 
   {
@@ -2042,9 +2045,9 @@ const RABBITS = [
   {
     name:   "Poppyseed",
     photos: [
-      { src: "photos/poppyseed.jpg", date: "2026-11-13" },
-      { src: "photos/poppyseed-2.jpg", date: "2026-11-13", note: "Tucked into a round ball, head low." },
-      { video: "videos/poppyseed.mp4", poster: "photos/poppyseed-video.jpg", date: "2026-11-13", note: "Petted on a stone ledge, then filmed from the front and from above." },
+      { src: "photos/poppyseed.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { src: "photos/poppyseed-2.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Tucked into a round ball, head low." },
+      { video: "videos/poppyseed.mp4", poster: "photos/poppyseed-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Petted on a stone ledge, then filmed from the front and from above." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2077,10 +2080,10 @@ const RABBITS = [
   {
     name:   "Sage",
     photos: [
-      { src: "photos/sage.jpg", date: "2026-11-13" },
-      { src: "photos/sage-2.jpg", date: "2026-11-13", note: "Sitting up in profile, ears up." },
-      { src: "photos/sage-3.jpg", date: "2026-11-13", note: "Sitting, turned toward the camera." },
-      { video: "videos/sage.mp4", poster: "photos/sage-video.jpg", date: "2026-11-13", note: "Held in a hand on a stone ledge, then filmed from a step back." },
+      { src: "photos/sage.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { src: "photos/sage-2.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Sitting up in profile, ears up." },
+      { src: "photos/sage-3.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Sitting, turned toward the camera." },
+      { video: "videos/sage.mp4", poster: "photos/sage-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Held in a hand on a stone ledge, then filmed from a step back." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2112,10 +2115,10 @@ const RABBITS = [
   {
     name:   "Lavender",
     photos: [
-      { src: "photos/lavender.jpg", date: "2026-11-13" },
-      { src: "photos/lavender-2.jpg", date: "2026-11-13", note: "Stretched long, in profile." },
-      { src: "photos/lavender-3.jpg", date: "2026-11-13", note: "From behind, ears up." },
-      { video: "videos/lavender.mp4", poster: "photos/lavender-video.jpg", date: "2026-11-13", note: "Picked up to show its belly, then set back on the stone ledge." },
+      { src: "photos/lavender.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { src: "photos/lavender-2.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Stretched long, in profile." },
+      { src: "photos/lavender-3.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "From behind, ears up." },
+      { video: "videos/lavender.mp4", poster: "photos/lavender-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Picked up to show its belly, then set back on the stone ledge." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2149,9 +2152,9 @@ const RABBITS = [
   {
     name:   "Malbec",
     photos: [
-      { src: "photos/malbec.jpg", date: "2026-11-13" },
-      { src: "photos/malbec-2.jpg", date: "2026-11-13", note: "Crouched, eyes half closed." },
-      { video: "videos/malbec.mp4", poster: "photos/malbec-video.jpg", date: "2026-11-13", note: "On a stone ledge, filmed from the side and the front." },
+      { src: "photos/malbec.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { src: "photos/malbec-2.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Crouched, eyes half closed." },
+      { video: "videos/malbec.mp4", poster: "photos/malbec-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "On a stone ledge, filmed from the side and the front." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2183,8 +2186,8 @@ const RABBITS = [
   {
     name:   "Truffle",
     photos: [
-      { src: "photos/truffle.jpg", date: "2026-11-13" },
-      { video: "videos/truffle.mp4", poster: "photos/truffle-video.jpg", date: "2026-11-13", note: "Sniffing a hand on a stone ledge, then filmed from all around." },
+      { src: "photos/truffle.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { video: "videos/truffle.mp4", poster: "photos/truffle-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Sniffing a hand on a stone ledge, then filmed from all around." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2216,9 +2219,9 @@ const RABBITS = [
   {
     name:   "Licorice",
     photos: [
-      { src: "photos/licorice.jpg", date: "2026-11-13" },
-      { src: "photos/licorice-2.jpg", date: "2026-11-13", note: "Crouched, ears up." },
-      { video: "videos/licorice.mp4", poster: "photos/licorice-video.jpg", date: "2026-11-13", note: "Held up to show its belly, then back down on the stone ledge." },
+      { src: "photos/licorice.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { src: "photos/licorice-2.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Crouched, ears up." },
+      { video: "videos/licorice.mp4", poster: "photos/licorice-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Held up to show its belly, then back down on the stone ledge." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2250,10 +2253,10 @@ const RABBITS = [
   {
     name:   "Espresso",
     photos: [
-      { src: "photos/espresso.jpg", date: "2026-11-13" },
-      { src: "photos/espresso-2.jpg", date: "2026-11-13", note: "Crouched long, eyes narrowed to a squint." },
-      { src: "photos/espresso-3.jpg", date: "2026-11-13", note: "Crouched, head turned toward the camera." },
-      { video: "videos/espresso.mp4", poster: "photos/espresso-video.jpg", date: "2026-11-13", note: "Stretched out on a stone ledge, then up and looking around." },
+      { src: "photos/espresso.jpg", date: "2026-11-13", place: "La Encantada, Tucson" },
+      { src: "photos/espresso-2.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Crouched long, eyes narrowed to a squint." },
+      { src: "photos/espresso-3.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Crouched, head turned toward the camera." },
+      { video: "videos/espresso.mp4", poster: "photos/espresso-video.jpg", date: "2026-11-13", place: "La Encantada, Tucson", note: "Stretched out on a stone ledge, then up and looking around." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2286,13 +2289,13 @@ const RABBITS = [
   {
     name:   "Blueberry",
     photos: [
-      { src: "photos/blueberry.jpg", date: "2026-11-12" },
-      { src: "photos/blueberry-2.jpg", date: "2026-11-12", note: "Sitting up, closer, facing the camera." },
-      { src: "photos/blueberry-3.jpg", date: "2026-11-12", note: "Sitting tall, looking over its shoulder." },
-      { src: "photos/blueberry-4.jpg", date: "2026-11-12", note: "Lying down, from the side." },
-      { src: "photos/blueberry-5.jpg", date: "2026-11-12", note: "Tucked in, facing the camera." },
+      { src: "photos/blueberry.jpg", date: "2026-11-12", place: "La Encantada, Tucson" },
+      { src: "photos/blueberry-2.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Sitting up, closer, facing the camera." },
+      { src: "photos/blueberry-3.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Sitting tall, looking over its shoulder." },
+      { src: "photos/blueberry-4.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Lying down, from the side." },
+      { src: "photos/blueberry-5.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Tucked in, facing the camera." },
       /* (Round 193k, 13 Nov 2026) his clip, IMG_2012.mov, filmed 12 Nov 9:50am, sent 11:23am; through video.py */
-      { video: "videos/blueberry.mp4", poster: "photos/blueberry-video.jpg", date: "2026-11-12", note: "Petted on a stone ledge, then picked up and held." },
+      { video: "videos/blueberry.mp4", poster: "photos/blueberry-video.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Petted on a stone ledge, then picked up and held." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2324,11 +2327,11 @@ const RABBITS = [
   {
     name:   "Chai",
     photos: [
-      { src: "photos/chai.jpg", date: "2026-11-12" },
-      { src: "photos/chai-2.jpg", date: "2026-11-12", note: "Lying down, from the side: the dark nose, ears and feet." },
-      { src: "photos/chai-3.jpg", date: "2026-11-12", note: "In the shade, facing the camera: the dark mask around the nose." },
+      { src: "photos/chai.jpg", date: "2026-11-12", place: "La Encantada, Tucson" },
+      { src: "photos/chai-2.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Lying down, from the side: the dark nose, ears and feet." },
+      { src: "photos/chai-3.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "In the shade, facing the camera: the dark mask around the nose." },
       /* (Round 193k, 13 Nov 2026) his clip, IMG_1986_6.mov, filmed 12 Nov 9:30am, sent 11:38am; through video.py */
-      { video: "videos/chai.mp4", poster: "photos/chai-video.jpg", date: "2026-11-12", note: "Petted on a stone ledge, then picked up and held." },
+      { video: "videos/chai.mp4", poster: "photos/chai-video.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Petted on a stone ledge, then picked up and held." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2360,11 +2363,11 @@ const RABBITS = [
   {
     name:   "Juniper",
     photos: [
-      { src: "photos/juniper.jpg", date: "2026-11-12" },
-      { src: "photos/juniper-2.jpg", date: "2026-11-12", note: "Tucked in, half turned to the camera." },
-      { src: "photos/juniper-3.jpg", date: "2026-11-12", note: "Face on, chin on the stone, both ears out." },
+      { src: "photos/juniper.jpg", date: "2026-11-12", place: "La Encantada, Tucson" },
+      { src: "photos/juniper-2.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Tucked in, half turned to the camera." },
+      { src: "photos/juniper-3.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Face on, chin on the stone, both ears out." },
       /* (Round 193k, 13 Nov 2026) his clip, IMG_1951.mov, filmed 12 Nov 9:21am, sent 11:44am; through video.py */
-      { video: "videos/juniper.mp4", poster: "photos/juniper-video.jpg", date: "2026-11-12", note: "Petted on a stone ledge, then picked up and held." },
+      { video: "videos/juniper.mp4", poster: "photos/juniper-video.jpg", date: "2026-11-12", place: "La Encantada, Tucson", note: "Petted on a stone ledge, then picked up and held." },
       { src: "photos/coming-soon-3.png", note: "In my hands, so you can see how big it really is." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
@@ -2409,9 +2412,9 @@ const RABBITS = [
   {
     name:   "Marmalade",
     photos: [
-      { src: "photos/marmalade.jpg", date: "2026-10-22" },
-      { src: "photos/marmalade-2.jpg", date: "2026-10-22", note: "Head down on the brick, both ears up." },
-      { video: "videos/marmalade.mp4", poster: "photos/marmalade-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/marmalade.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/marmalade-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Head down on the brick, both ears up." },
+      { video: "videos/marmalade.mp4", poster: "photos/marmalade-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
@@ -2442,10 +2445,10 @@ const RABBITS = [
   {
     name:   "Coconut",
     photos: [
-      { src: "photos/coconut.jpg", date: "2026-10-22" },
-      { src: "photos/coconut-2.jpg", date: "2026-10-22", note: "On the brick in front of the spout, head low." },
-      { src: "photos/coconut-3.jpg", date: "2026-10-22", note: "From the side, ears back, flat out." },
-      { video: "videos/coconut.mp4", poster: "photos/coconut-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/coconut.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/coconut-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "On the brick in front of the spout, head low." },
+      { src: "photos/coconut-3.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "From the side, ears back, flat out." },
+      { video: "videos/coconut.mp4", poster: "photos/coconut-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
@@ -2491,9 +2494,9 @@ const RABBITS = [
   {
     name:   "Dollop",
     photos: [
-      { src: "photos/dollop.jpg", date: "2026-10-22" },
-      { src: "photos/dollop-2.jpg", date: "2026-10-22", note: "Sitting up, one ear up and one down." },
-      { video: "videos/dollop.mp4", poster: "photos/dollop-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/dollop.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/dollop-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Sitting up, one ear up and one down." },
+      { video: "videos/dollop.mp4", poster: "photos/dollop-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
@@ -2520,9 +2523,9 @@ const RABBITS = [
   {
     name:   "Churro",
     photos: [
-      { src: "photos/churro.jpg", date: "2026-10-22" },
-      { src: "photos/churro-2.jpg", date: "2026-10-22", note: "From the side, ears up, the spout behind." },
-      { video: "videos/churro.mp4", poster: "photos/churro-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/churro.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/churro-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "From the side, ears up, the spout behind." },
+      { video: "videos/churro.mp4", poster: "photos/churro-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
@@ -2549,10 +2552,10 @@ const RABBITS = [
   {
     name:   "Pancake",
     photos: [
-      { src: "photos/pancake.jpg", date: "2026-10-22" },
-      { src: "photos/pancake-2.jpg", date: "2026-10-22", note: "From the side, ears up, the spout behind." },
-      { src: "photos/pancake-3.jpg", date: "2026-10-22", note: "Sitting up, both ears up, the brick wall behind." },
-      { video: "videos/pancake.mp4", poster: "photos/pancake-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/pancake.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/pancake-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "From the side, ears up, the spout behind." },
+      { src: "photos/pancake-3.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Sitting up, both ears up, the brick wall behind." },
+      { video: "videos/pancake.mp4", poster: "photos/pancake-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
@@ -2579,10 +2582,10 @@ const RABBITS = [
   {
     name:   "Oatmeal",
     photos: [
-      { src: "photos/oatmeal.jpg", date: "2026-10-22" },
-      { src: "photos/oatmeal-2.jpg", date: "2026-10-22", note: "Sitting up, ears up, the brick wall behind." },
-      { src: "photos/oatmeal-3.jpg", date: "2026-10-22", note: "From the side, ears up, the spout behind." },
-      { video: "videos/oatmeal.mp4", poster: "photos/oatmeal-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/oatmeal.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/oatmeal-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Sitting up, ears up, the brick wall behind." },
+      { src: "photos/oatmeal-3.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "From the side, ears up, the spout behind." },
+      { video: "videos/oatmeal.mp4", poster: "photos/oatmeal-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
@@ -2609,10 +2612,10 @@ const RABBITS = [
   {
     name:   "Snowcone",
     photos: [
-      { src: "photos/snowcone.jpg", date: "2026-10-22" },
-      { src: "photos/snowcone-2.jpg", date: "2026-10-22", note: "Face on, both ears straight up." },
-      { src: "photos/snowcone-3.jpg", date: "2026-10-22", note: "Flat on the brick, ears back, the spout behind." },
-      { video: "videos/snowcone.mp4", poster: "photos/snowcone-video.jpg", date: "2026-10-22", note: "Picked up and held at the fountain." },
+      { src: "photos/snowcone.jpg", date: "2026-10-22", place: "La Encantada, Tucson" },
+      { src: "photos/snowcone-2.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Face on, both ears straight up." },
+      { src: "photos/snowcone-3.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Flat on the brick, ears back, the spout behind." },
+      { video: "videos/snowcone.mp4", poster: "photos/snowcone-video.jpg", date: "2026-10-22", place: "La Encantada, Tucson", note: "Picked up and held at the fountain." },
       { src: "photos/coming-soon-4.png", note: "Ears and head close up." },
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
