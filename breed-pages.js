@@ -6,7 +6,7 @@
   var D=document, src=D.getElementById('breedData'), rules=window.ARNow;
   if(!src||!rules||typeof RABBITS==='undefined') return;
   var data; try{data=JSON.parse(src.textContent);}catch(e){return;}
-  var es=(D.documentElement.lang||'').slice(0,2)==='es', words=data.words, previous='';
+  var es=(D.documentElement.lang||'').slice(0,2)==='es', words=data.words, previous='', catalog=data.catalog===true;
   function available(r){return r.status==='available'&&!r.reservedOn&&!r.wentHome&&!r.keptOn&&rules.priceOf(r)>0;}
   function locked(r){var t=Date.parse(r.opensAt||'');return Number.isFinite(t)&&t>Date.now();}
   function elem(tag,cls,text){var e=D.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
@@ -25,13 +25,13 @@
     a.appendChild(pic);a.appendChild(copy);li.appendChild(a);return li;
   }
   function paint(){
-    var records=RABBITS.filter(function(r){return r&&(r.breed===data.breed||r.breed===data.breed+' cross')&&available(r)&&data.photos[rules.slug(r)];});
+    var records=RABBITS.filter(function(r){return r&&(catalog||r.breed===data.breed||r.breed===data.breed+' cross')&&available(r)&&data.photos[rules.slug(r)];});
     var sig=JSON.stringify(records.map(function(r){return [rules.slug(r),r.name,r.breed,rules.priceOf(r),locked(r),r.opensAt];}));
     if(sig===previous)return;previous=sig;
     var focused=D.activeElement&&D.activeElement.closest('[data-breed-rabbit]'),focusedAddress=focused&&focused.getAttribute('data-breed-rabbit');
     [].forEach.call(D.querySelectorAll('[data-breed-kind]'),function(sec){
-      var breed=sec.getAttribute('data-breed-kind'),rs=records.filter(function(r){return r.breed===breed;}),ready=rs.filter(function(r){return !locked(r);}),future=rs.filter(locked);
-      sec.hidden=breed!==data.breed&&!rs.length;
+      var breed=sec.getAttribute('data-breed-kind'),rs=records.filter(function(r){return catalog||r.breed===breed;}),ready=rs.filter(function(r){return !locked(r);}),future=rs.filter(locked);
+      sec.hidden=!catalog&&breed!==data.breed&&!rs.length;
       var prices=ready.map(rules.priceOf),summary=words.none;
       if(prices.length){var lo=Math.min.apply(null,prices),hi=Math.max.apply(null,prices);summary=words.count.replace('%d',ready.length)+' · $'+lo+(lo!==hi?words.to+'$'+hi:'');}
       sec.querySelector('[data-breed-summary]').textContent=summary;
