@@ -7479,6 +7479,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
   window.__focusQuietly=focusQuietly;
 
   function scrollTopFast(){
+    var homeHash=location.hash||'';
     var html=document.documentElement, native=document.scrollingElement, pageY=window.pageYOffset||0;
     if(native&&pageY>0&&Math.abs(native.scrollTop-pageY)<1&&learnScroller()===native){ posBase=rawPos()-pageY; }
     var from=scrollPos();
@@ -7491,7 +7492,13 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       html.style.scrollBehavior=was; window.__fastScroll=false;
       window.removeEventListener('touchstart',stop); window.removeEventListener('wheel',stop);
       window.removeEventListener('pointerdown',stop); if(window.__stopFastScroll===stop) window.__stopFastScroll=null;
-      if(!stopped) focusQuietly(document.getElementById('top'));
+      if(!stopped){
+        if(scrollPos()===0&&(location.hash||'')===homeHash&&homeHash!=='#page-top'&&
+           !document.body.classList.contains('locked')&&!html.classList.contains('pedopen')){
+          try{ history.replaceState(history.state,'',location.pathname+location.search+'#page-top'); }catch(e){}
+        }
+        focusQuietly(document.getElementById('top'));
+      }
       fireScroll();
     }
     if(reduce||from<2||!window.requestAnimationFrame){ scrollToY(0,false); done(); return; }
