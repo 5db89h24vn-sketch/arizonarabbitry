@@ -1878,6 +1878,7 @@ const RABBITS = [
     photo:   "photos/snickerdoodle.jpg",
     opensAt: "2026-11-25T18:00:00-07:00",
     /* feature: true came off at 4:03pm 27 Nov 2026, when Snickerdoodle was reserved: the lead passes to Sprinkles ($420), the dearest rabbit available (rule of 27 Sept). */
+    feature: true, /* Restored 30 Nov 2026 after the cancelled reservation returned Snickerdoodle to availability: the dearest rabbit available again leads (rule of 27 Sept). */
     note:    "A warm fawn coat with blue-grey ears, and the only clear white mark on the forehead in the litter."
   },
 
@@ -1930,7 +1931,7 @@ const RABBITS = [
     ear:     "",
     weights: [],
     photo:   "photos/sprinkles.jpg",
-    feature: true,
+    /* The lead returned to Snickerdoodle on 30 Nov 2026 after the reservation was cancelled. */
     opensAt: "2026-11-25T18:00:00-07:00",
     note:    "The smallest of the litter, with a small, faint white mark on the forehead."
   },
