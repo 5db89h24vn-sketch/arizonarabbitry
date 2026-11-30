@@ -13,6 +13,11 @@
   function opening(r){
     return words.opens.replace('%s',new Intl.DateTimeFormat(es?'es-US':'en-US',{timeZone:'America/Phoenix',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(r.opensAt)));
   }
+  function kindText(r){
+    // The generator reads these from the approved EN/ES litter text; no inference
+    // from genetic percentages and no separately maintained list of rabbits.
+    return (data.lineLabels&&r.breed===data.breed&&data.lineLabels[r.dob])||(es&&/ cross$/.test(r.breed)?'Cruza de '+r.breed.slice(0,-6):r.breed);
+  }
   function card(r,future){
     var addr=rules.slug(r),ph=data.photos[addr],li=elem('li'),a=elem('a','rb'),pic=elem('picture'),copy=elem('span','breed-card-copy');
     li.setAttribute('data-breed-rabbit',addr);a.href='/'+(es?'conejos':'rabbits')+'/'+addr;
@@ -20,13 +25,13 @@
     if(ph.avif&&ph.avif.length){var source=elem('source');source.type='image/avif';source.srcset=ph.avif.join(', ');source.sizes=sizes;pic.appendChild(source);}
     var img=elem('img');img.src=ph.src;if(ph.jpg&&ph.jpg.length)img.srcset=ph.jpg.join(', ');img.sizes=sizes;img.width=1280;img.height=960;img.alt='';img.loading='lazy';img.decoding='async';pic.appendChild(img);
     copy.appendChild(elem('b','',r.name));copy.appendChild(elem('small','breed-price','$'+rules.priceOf(r)));
-    copy.appendChild(elem('small','breed-kind',es&&/ cross$/.test(r.breed)?'Cruza de '+r.breed.slice(0,-6):r.breed));
+    copy.appendChild(elem('small','breed-kind',kindText(r)));
     if(future)copy.appendChild(elem('span','breed-opening',opening(r)));
     a.appendChild(pic);a.appendChild(copy);li.appendChild(a);return li;
   }
   function paint(){
     var records=RABBITS.filter(function(r){return r&&(catalog||r.breed===data.breed||r.breed===data.breed+' cross')&&available(r)&&data.photos[rules.slug(r)];});
-    var sig=JSON.stringify(records.map(function(r){return [rules.slug(r),r.name,r.breed,rules.priceOf(r),locked(r),r.opensAt];}));
+    var sig=JSON.stringify(records.map(function(r){return [rules.slug(r),r.name,r.breed,kindText(r),rules.priceOf(r),locked(r),r.opensAt];}));
     if(sig===previous)return;previous=sig;
     var focused=D.activeElement&&D.activeElement.closest('[data-breed-rabbit]'),focusedAddress=focused&&focused.getAttribute('data-breed-rabbit');
     [].forEach.call(D.querySelectorAll('[data-breed-kind]'),function(sec){
