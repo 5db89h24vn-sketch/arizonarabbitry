@@ -30,7 +30,7 @@
     return new Date(Date.now()-7*3600000).toISOString().slice(0,10);   /* Arizona keeps one offset all year */
   }
   function dealOver(r){ var u=String(r.dealEnds||'').trim(); return !!u && todayISO()>=u; }
-  function priceOf(r){ var was=+r.wasPrice||0, now=+r.price||0; return (dealOver(r)&&was>now)?was:now; }
+  function priceOf(r){ var back=+r.dealBack||+r.wasPrice||0, now=+r.price||0; return (dealOver(r)&&back>now)?back:now; }
   function hasDeal(r){ var was=+r.wasPrice||0, now=+r.price||0; return was>now && r.status==='available' && !dealOver(r); }
   /* Shared read-only rules for record-derived breed hubs (Site Idea 226). */
   window.ARNow=Object.freeze({priceOf:priceOf,hasDeal:hasDeal,slug:slug});

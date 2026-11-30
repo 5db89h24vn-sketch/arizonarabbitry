@@ -1870,8 +1870,8 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "reserved",                       /* his word, 27 Nov 2026, 4:03pm: "mark snoodoodle moce as" ... "I mean reserved, not sold"; Snickerdoodle and Mochi confirmed by his tap */
-    reservedOn: "2026-11-27",
+    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
+    reservedOn: "",
     soldOn:  "",
     ear:     "",
     weights: [],
@@ -1898,8 +1898,8 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "reserved",                       /* his word, 27 Nov 2026, 4:03pm: "mark snoodoodle moce as" ... "I mean reserved, not sold"; Snickerdoodle and Mochi confirmed by his tap */
-    reservedOn: "2026-11-27",
+    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
+    reservedOn: "",
     soldOn:  "",
     ear:     "",
     weights: [],
@@ -2028,12 +2028,9 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "reserved",                       /* his word, 25 Nov 2026, 7:26pm, with Coconut */
-    reservedOn: "2026-11-25",
+    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
+    reservedOn: "",
     soldOn:  "",
-    partsFrom: "2026-11-25",                   /* on Coconut's plan; its meter fills after Coconut's (Coconut's planNext); the pair's dollars are on Coconut. Pepper's share of the pair's $588 is its own $400 (26 Nov 2026) */
-    paidOff: "",
-    planDue: "2027-03-25",                     /* the pair's one plan: "They have 4 months" (his words, 26 Nov 2026, 1:54pm), from the first payment of 25 Nov 2026, as on Coconut */
     ear:     "",
     weights: [],
     photo:   "photos/pepper.jpg",
@@ -2471,19 +2468,9 @@ const RABBITS = [
     dob:    "2026-09-27",
     listedOn: "2026-10-22",
     ready:  "",
-    status: "reserved",                        /* his word, 25 Nov 2026, 7:26pm: "mark coconut and pepper as reserved and put them on a payment plan so far I received $100" */
-    reservedOn: "2026-11-25",
+    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
+    reservedOn: "",
     soldOn: "",
-    partsFrom: "2026-11-25",                   /* paying in parts from today; no name, ever */
-    paidOff: "",
-    planPaid: 100,                             /* A PAIR ON ONE PLAN, as Honey and Marshmallow: the pair's dollars; they fill Coconut's meter first, the rest fills Pepper's $400. His words, 26 Nov 2026, 10:02am: "for the two rabbits, this is what I have as a total. They already put down 100, so make sure you update it", and 10:03am: "488 left over": $588 for the two, $100 received, $488 to go */
-    planTotal: 188,                            /* Coconut's share of the pair's $588 (Pepper's share is its own $400). The $588 is the site's own quote for the two in the launch hour of 25 Nov: Pepper $400 + Coconut's launch-hour $235, the second (the cheaper) 20% off, so $235 - $47 = $188. His rule of 25 Nov, 6:07pm keeps the 20% off a payment plan; this pair was reserved at that quote and he keeps the total (his words above), so the plan is written as agreed */
-    planNote: "",                              /* his tap, 26 Nov 2026, 1:55pm (list row 283): "Take the line off". Until then: "Reserved in the launch hour: the second rabbit 20% off", where the pair's saving comes from (his rule of 8 Nov 2026: a pair's saving names its source). The pair's total stays; the line under it does not */
-    planNoteEs: "",
-    planDue: "2027-03-25",                     /* his words, 26 Nov 2026, 1:54pm (list row 284, asked whether to show a pay-off date): "They have 4 months". Counted from the first payment, 25 Nov 2026 (partsFrom); both records say "Paid off by 25 Mar 2027". His to correct if the four months run from another day */
-    planPickup: "2026-11-30",                  /* his words, 26 Nov 2026, 12:50pm: "put on the payment plan that the projected pick up for those two bunnies that we just added is Monday in the afternoon". Monday is 30 Nov 2026. Both records and the list of plans say it under the pair's total: "Projected pickup Mon 30 Nov, afternoon" */
-    planPickupPart: "afternoon",               /* the part of the day he gave; no hour is published */
-    planNext: "Pepper",
     ear:    "",
     weights: [],
     photo:  "photos/coconut.jpg",

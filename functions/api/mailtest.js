@@ -136,6 +136,7 @@ export async function onRequestPost(context) {
   if (!key) return json({ ok: false, why: 'No RESEND_API_KEY secret reaches this deployment yet. A secret saved in Cloudflare arrives with the next deployment.' }, 503);
   const now = Date.now();
   const kv = env.WAITLIST;
+  if (!kv) return json({ ok: false, why: 'The site\'s store is not connected, so nothing was sent. Check the WAITLIST binding before trying again.' }, 503);
   if (kv) {
     let last = 0;
     try {
