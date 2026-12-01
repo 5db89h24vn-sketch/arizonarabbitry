@@ -12319,7 +12319,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey) return;
       var a=ev.target.closest&&ev.target.closest('a[data-rabbit-view],a[href^="#r-"],a[href^="#p-"]');
       if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self')) return;
-      if(a.hasAttribute('data-rabbit-view')||a.classList.contains('hero-go')) focusNoScroll(a);   /* Safari taps do not focus links; remember the actual return target (the cover link too, 30 Nov 2026). */
+      if(a.hasAttribute('data-rabbit-view')||a.classList.contains('hero-go')||a.classList.contains('pro-card')) focusNoScroll(a);   /* Safari taps do not focus links; remember the actual opener, including producer cards (1 Dec 2026). */
       ev.preventDefault();
       var to=a.getAttribute('data-rabbit-view')||a.getAttribute('href');
       if(location.hash===to){ if(!vw.classList.contains('open')) openFromHash(); return; }
