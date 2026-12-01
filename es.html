@@ -9420,8 +9420,6 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
         '<div class="pf-in" id="'+id+'" hidden>'+cardFor(a)+cardFor(b)+'</div>'+
         '</div>';
     };
-    railEl.innerHTML=list.filter(function(r){ return !inPair[addrOf(r)]; }).map(function(r){ return cardFor(r); }).join('')+
-      '';
     var stillPaying=function(r){ var m=pairPaidOf(r); return typeof r.planPaid==='number'&&!r.paidOff&&m&&m.paid<m.of; };
     list.forEach(function(r){ if(!inPair[addrOf(r)]&&stillPaying(r)){ inPair[addrOf(r)]=1; pairs.push([r]); } });
     var payers=[]; pairs.forEach(function(p){ p.forEach(function(r){ payers.push(r); }); });
