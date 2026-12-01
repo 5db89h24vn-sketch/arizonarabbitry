@@ -10049,7 +10049,25 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       if(a.length===1) return 'In the line of '+a[0];
       return 'In the lines of '+a.slice(0,-1).join(', ')+' and '+a[a.length-1];
     }
-    var srcSheet=document.getElementById('srcSheet'), srcLast=null, srcOpenedHere=false;
+    var srcSheet=document.getElementById('srcSheet'), srcLast=null, srcOpenedHere=false,
+        srcOpener=null, srcActive=null, srcSerial=0, srcReturns={};
+    function srcContext(key){
+      var s=history.state&&history.state.srcSheet;
+      return s&&s.key===key&&typeof s.id==='string'&&typeof s.under==='string'&&
+        typeof s.origin==='string'&&typeof s.back==='boolean'?s:null;
+    }
+    function srcVisit(key){
+      var visit=srcContext(key);
+      if(!visit||srcOpener){
+        var origin=typeof lastRouted==='string'?lastRouted:'';
+        visit={id:String(Date.now())+'-'+(++srcSerial),key:key,origin:origin,
+          under:/^#[rp]-/.test(origin)&&vw.classList.contains('open')?origin:'',back:!!srcOpenedHere};
+        srcReturns[visit.id]=srcOpener||document.activeElement;
+        try{ history.replaceState(Object.assign({},history.state||{},{srcSheet:visit}),''); }catch(e){}
+      }
+      srcOpener=null;
+      return visit;
+    }
     function srcLeave(text,url){
       var w=String(text).split(' '), last=w.pop();
       return '<a class="cite" href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" data-leaves="word">'+
@@ -10095,25 +10113,48 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
     }
     function srcOpen(key){
       if(!srcSheet||!srcHasPage(key)) return false;
-      if(srcSheet.hidden) srcLast=document.activeElement;
+      var visit=srcVisit(key);
+      srcActive=visit; srcLast=srcReturns[visit.id]||null; srcOpenedHere=visit.back; srcOpener=null;
       srcPaint(key);
       srcSheet.hidden=false; srcSheet.scrollTop=0;
       document.documentElement.classList.add('src-open');
       var h=document.getElementById('srcName');
-      setTimeout(function(){ try{ h.focus({preventScroll:true}); }catch(e){ h.focus(); } },30);
+      setTimeout(function(){ if(srcSheet.hidden||srcActive!==visit||location.hash!=='#from-'+key) return;
+        try{ h.focus({preventScroll:true}); }catch(e){ h.focus(); } },30);
       return true;
+    }
+    function srcStart(to,opener){
+      if(!srcSheet||!HAVE_SOURCES||!/^#from-[a-z]+$/.test(to)||!srcHasPage(to.slice(6))||location.hash===to) return;
+      srcOpenedHere=true; srcOpener=opener||document.activeElement;
+    }
+    function srcRefocus(back,origin,afterHistory){
+      if(!back||back===document.body||back===document.documentElement||!back.focus) return;
+      function later(){
+        setTimeout(function(){
+          if(!srcSheet.hidden||location.hash!==origin||!document.documentElement.contains(back)||
+             (document.activeElement!==document.body&&document.activeElement!==document.documentElement)) return;
+          var r=back.getBoundingClientRect();
+          if(back.getClientRects().length&&r.width&&r.height&&r.bottom>=0&&r.top<=innerHeight) focusNoScroll(back);
+        },0);
+      }
+      if(afterHistory) window.addEventListener('hashchange',later,{once:true});
+      else later();
     }
     function srcClose(fromRoute){
       if(!srcSheet||srcSheet.hidden) return;
       srcSheet.hidden=true;
       document.documentElement.classList.remove('src-open');
-      var back=srcLast; srcLast=null;
-      if(back&&back.focus&&document.documentElement.contains(back)) try{ back.focus({preventScroll:true}); }catch(e){}
+      var back=srcLast, visit=srcActive; srcLast=null; srcActive=null;
+      if((!fromRoute||(visit&&location.hash===visit.origin))&&back&&back!==document.body&&
+         back!==document.documentElement&&back.focus&&document.documentElement.contains(back)&&back.getClientRects().length)
+        focusNoScroll(back);
       if(!fromRoute&&/^#from-/.test(location.hash||'')){
-        if(srcOpenedHere){ srcOpenedHere=false; history.back(); return; }
+        if(srcOpenedHere){ srcOpenedHere=false; srcRefocus(back,visit&&visit.origin,true); history.back(); return; }
         try{ history.replaceState(null,'',location.pathname+location.search+'#producers'); }catch(e){}
+        route();   /* replaceState has no hashchange: reconcile the viewer before leaving the sheet. */
         var pro=document.getElementById('producers'); if(pro&&pro.scrollIntoView) pro.scrollIntoView();
       }
+      if(visit&&location.hash===visit.origin) srcRefocus(back,visit.origin,false);
       srcOpenedHere=false;
     }
     function srcRoute(){
@@ -10124,7 +10165,11 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
     if(srcSheet&&HAVE_SOURCES){
       document.addEventListener('click',function(ev){
         var t=ev.target; if(!t||!t.closest) return;
-        if(t.closest('a[href^="#from-"]')) srcOpenedHere=true;
+        var a=t.closest('a[href^="#from-"]');
+        if(a&&!ev.defaultPrevented&&!ev.button&&!ev.metaKey&&!ev.ctrlKey&&!ev.shiftKey&&!ev.altKey&&
+           !a.hasAttribute('download')&&(!a.target||a.target==='_self')&&srcHasPage(a.getAttribute('href').slice(6))){
+          srcOpenedHere=true; srcOpener=a;
+        }
         if(t.closest('[data-src-close]')){ ev.preventDefault(); srcClose(false); }
       });
       srcSheet.addEventListener('keydown',function(ev){
@@ -12073,7 +12118,11 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       pdfSeen='';
       var m=/^#pdf-[a-z0-9-]+~from=(.+)$/.exec(h), from='', over=false;
       if(m){ try{ from='#'+decodeURIComponent(m[1]); }catch(e){} over=!!from&&from===lastRouted; }
-      else if(/^#from-[a-z]+$/.test(h)) over=/^#[rp]-/.test(lastRouted)&&srcHasPage(h.slice(6));
+      else if(/^#from-[a-z]+$/.test(h)){
+        var visit=srcHasPage(h.slice(6))?srcVisit(h.slice(6)):null;
+        over=visit?!!visit.under&&visit.under===lastRouted:
+          /^#[rp]-/.test(lastRouted)&&srcHasPage(h.slice(6));
+      }
       if(over&&vw.classList.contains('open')){ pdfUnder=lastRouted; pdfSeen=lastRouted=h; pdfSeenAt=Date.now(); return true; }
       if(/^#(?:pdf|from)-/.test(h)){ pdfUnder=''; return false; }
       if(pdfUnder){ var u=pdfUnder; pdfUnder=''; if(h===u&&vw.classList.contains('open')){ pdfSeen=lastRouted=h; pdfSeenAt=Date.now(); return true; } }
@@ -12418,8 +12467,9 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
         document.dispatchEvent(new CustomEvent('rabbit:ask',{detail:who}));
       });
     }
-    function leaveFor(to){
+    function leaveFor(to,opener){
       if(asOpen(to, document.activeElement, 'new')) return;   /* ROUND 182 (R182-1): an answer comes over the listing */
+      srcStart(to,opener);
       trailLeave(to);                                          /* (R182-2) and anything else leaves the way back */
       shut(true);
       requestAnimationFrame(function(){
@@ -12501,7 +12551,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       var f=asFrom; asFrom=null;
       if(f&&f.focus&&document.documentElement.contains(f)) focusNoScroll(f);
     }
-    function goPlace(h){ if(vw.classList.contains('open')) leaveFor(h); else { jumpNote(h); location.hash=h; } }
+    function goPlace(h,opener){ if(vw.classList.contains('open')) leaveFor(h,opener); else { srcStart(h,opener); jumpNote(h); location.hash=h; } }
     function asClick(ev){
       if(ev.target===AS||(ev.target.closest&&ev.target.closest('#asX'))){ ev.preventDefault(); asShut(); return; }
       if(ev.target.closest&&ev.target.closest('#asBack')){ ev.preventDefault(); var p=asStack.pop(); if(p) asOpen(p.to,null,'back'); return; }
@@ -12512,7 +12562,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       if(a.target==='_blank'||/^(?:sms|tel|mailto):/.test(h)) return;   /* a new tab or the phone: the answer stays */
       asShut();
       if(/^#[rp]-/.test(h)) return;   /* the page's own handler steps to that rabbit, and the trail remembers this one */
-      if(h.charAt(0)==='#'){ ev.preventDefault(); goPlace(h); }
+      if(h.charAt(0)==='#'){ ev.preventDefault(); goPlace(h,a); }
     }
     window.addEventListener('keydown',function(e){ if(e.key==='Escape'&&AS&&!AS.hidden){ e.stopPropagation(); e.preventDefault(); asShut(); } },true);
     window.addEventListener('hashchange',function(){ if(AS&&!AS.hidden) asShut(); });
@@ -12710,7 +12760,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
         asShut();
         var h=d.h;
         if(/^#[rp]-/.test(h)){ stepFrom(h); return; }
-        if(h.charAt(0)==='#'){ leaveFor(h); return; }
+        if(h.charAt(0)==='#'){ leaveFor(h,d.a); return; }
         if(window.azTrail) window.azTrail.leave(d.a);   /* (26 Nov 2026) and the page arrived at shows the way back */
         location.href=d.a.href;   /* another page: the browser's own Back comes back to this listing, its address kept */
     }
