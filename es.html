@@ -15245,6 +15245,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   var open=RABBITS.filter(function(r){ return r&&r.status==='available'&&+r.price>0; });
   var prices=open.map(priceOf), lo=Math.min.apply(null,prices), hi=Math.max.apply(null,prices);
   var el=document.querySelector('[data-fact="prices-now"]');
+  if(el&&!open.length){ el.textContent=ES?"Ahora mismo no hay nada en venta. No hay un día fijo: cada uno se publica cuando ya lo fotografié y revisé que está sano, y la lista de espera se entera primero.":"Right now nothing is listed. There's no set day: each one is listed once it's photographed and I've checked it's in good health, and the waitlist hears first."; }
   if(el&&open.length){
     el.textContent=(lo===hi)?(ES?'Ahora mismo cada uno cuesta $'+lo+'.':'Right now each one is $'+lo+'.')
                             :(ES?'Ahora mismo van de $'+lo+' a $'+hi+'.':'Right now they run from $'+lo+' to $'+hi+'.');
