@@ -971,6 +971,8 @@ html:not(.js) .ages-note{display:none}
 .count{display:inline-flex;align-items:center;gap:9px;background:var(--paper-2);
   border:1px solid var(--line);border-radius:100px;padding:7px 15px;font-size:14px;
   font-weight:600;color:var(--ink-soft);white-space:nowrap}
+#count:not(.open){max-width:100%;white-space:normal}
+#raised .stage-lit>span>b:not(.by-parents)~small{display:flex;flex-wrap:wrap}
 .availability-counts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:100%}
 .count-next{font-size:14px;color:var(--ink-soft);line-height:1.5;overflow-wrap:anywhere}
 .count-next[hidden]{display:none}
@@ -9145,10 +9147,10 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       total+' expected '+(day===today?'at ':'on ')+time;
     if(upcoming.textContent!==future) upcoming.textContent=future;
   }
-  function opensTick(){ var R=(typeof RABBITS!=='undefined'&&RABBITS)||[], now=Date.now(), next=0, come=0, i, t, els, r, s;
+  function opensTick(){ var have=(typeof RABBITS!=='undefined'&&Array.isArray(RABBITS)), R=have?RABBITS:[], now=Date.now(), next=0, come=0, i, t, els, r, s;
     for(i=0;i<R.length;i++){ if(!R[i]||R[i].status!=='available') continue; t=opensMs(R[i]); if(!t) continue;
       if(t>now){ if(!next||t<next) next=t; } else if(t>lkBoot&&t>come) come=t; }
-    paintAvailability(R);
+    if(have) paintAvailability(R);
     var sb=document.getElementById('soonBar'), sbt=sb?Date.parse(sb.getAttribute('data-opens-at')||''):NaN;
     if(!isNaN(sbt)&&sbt>now&&(!next||sbt<next)) next=sbt;
     els=document.querySelectorAll('[data-opens-left]');
