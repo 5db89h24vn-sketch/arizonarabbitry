@@ -38,6 +38,9 @@
   var MON=ES?['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   function day(iso){ var p=String(iso||'').split('-'); return p.length===3?((+p[2])+NB+MON[+p[1]-1]+NB+p[0]):''; }
   function span(cls,text){ var s=D.createElement('span'); s.className=cls; s.textContent=text; return s; }
+  /* (2 Dec 2026) words only a screen reader or a reader without styles meets, around the struck price: "$360 (was $385)".
+     Same visually hidden inline style as rabbitpages.py writes at build time, so the line looks exactly as before. */
+  function hid(text){ var s=D.createElement('span'); s.setAttribute('style','position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap'); s.textContent=text; return s; }
   /* (27 Nov 2026, Site Ideas 220) A dated sale with a name says here what it says under the price on its listing:
      the name and the last day, the day before dealEnds ("Thanksgiving price, through Sunday 29 Nov"). The last
      three words of any reason stay together, so no word hangs alone on a second line. */
@@ -69,7 +72,7 @@
       st.textContent='';
       st.appendChild(span('badge open',ES?'Disponible':'Available'));
       st.appendChild(span('price','$'+priceOf(r)));
-      if(hasDeal(r)){ st.appendChild(span('was','$'+(+r.wasPrice))); if(note){ var dn=span('deal',tie3(note)); try{ dn.style.textWrap='balance'; }catch(e){} st.appendChild(dn); } }
+      if(hasDeal(r)){ st.appendChild(hid(ES?' (antes ':' (was ')); st.appendChild(span('was','$'+(+r.wasPrice))); st.appendChild(hid(') ')); if(note){ var dn=span('deal',tie3(note)); try{ dn.style.textWrap='balance'; }catch(e){} st.appendChild(dn); } }
       if(had!=='open'&&go){
         go.setAttribute('href',(ES?'/es.html':'/')+'#r-'+m[2]);
         go.innerHTML=esc(ES?'Ver su anuncio para reservar':'See '+r.name+'’s listing to reserve or buy')+chev;
