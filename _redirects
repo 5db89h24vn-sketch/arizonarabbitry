@@ -1,5 +1,29 @@
 /privacy /terms#privacy 301
 /privacy.html /terms#privacy 301
+# BEGIN EXACT CRAWL RECOVERY (proposed, 2 Dec 2026)
+/photos/biscuit.960.db57dcda.jpg /photos/biscuit.960.716ba3f5.jpg 301
+/photos/toffee.960.08091cd6.jpg /photos/toffee.960.f08e1a76.jpg 301
+/photos/pecan.320.ffb48d8d.jpg /photos/pecan.320.75283f4b.jpg 301
+/photos/pecan.160.ffb48d8d.jpg /photos/pecan.160.75283f4b.jpg 301
+/photos/biscuit.640.db57dcda.jpg /photos/biscuit.640.716ba3f5.jpg 301
+/photos/biscuit.1280.db57dcda.jpg /photos/biscuit.1280.716ba3f5.jpg 301
+/photos/pecan.640.ffb48d8d.jpg /photos/pecan.640.75283f4b.jpg 301
+/photos/toffee.640.08091cd6.jpg /photos/toffee.640.f08e1a76.jpg 301
+/photos/maple.1280.b5a4d27b.jpg /photos/maple.1280.b184b69f.jpg 301
+/photos/toffee.320.08091cd6.jpg /photos/toffee.320.f08e1a76.jpg 301
+/photos/maple.160.b5a4d27b.jpg /photos/maple.160.b184b69f.jpg 301
+/photos/maple.320.b5a4d27b.jpg /photos/maple.320.b184b69f.jpg 301
+/photos/maple.640.b5a4d27b.jpg /photos/maple.640.b184b69f.jpg 301
+/photos/toffee.1280.08091cd6.jpg /photos/toffee.1280.f08e1a76.jpg 301
+/photos/biscuit.320.db57dcda.jpg /photos/biscuit.320.716ba3f5.jpg 301
+/photos/toffee.160.08091cd6.jpg /photos/toffee.160.f08e1a76.jpg 301
+/photos/biscuit.160.db57dcda.jpg /photos/biscuit.160.716ba3f5.jpg 301
+/photos/pecan.960.ffb48d8d.jpg /photos/pecan.960.75283f4b.jpg 301
+/photos/pecan.1280.ffb48d8d.jpg /photos/pecan.1280.75283f4b.jpg 301
+/photos/maple.960.b5a4d27b.jpg /photos/maple.960.b184b69f.jpg 301
+/rabbits/ /#available 301
+/conejos/ /es#available 301
+# END EXACT CRAWL RECOVERY
 # BEGIN GENERATED RABBIT SHORT LINKS (rabbitpages.py)
 /teddy /rabbits/teddy 301
 /Teddy /rabbits/teddy 301

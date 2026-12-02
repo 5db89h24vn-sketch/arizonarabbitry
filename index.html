@@ -9499,16 +9499,21 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
 
     (function(){
       var SITE='https://arizonarabbits.com/';
+      var ES=(document.documentElement.lang||'').slice(0,2)==='es', RT={};
+      if(ES){ try{ RT=JSON.parse(document.getElementById('esDict').textContent).runtime||{}; }catch(e){} }
+      function nk(t){ return String(t).replace(/[\u00a0\s]+/g,' ').replace(/^ | $/g,''); }
+      var NRT={}, miss=false; Object.keys(RT).forEach(function(k){ NRT[nk(k)]=RT[k]; });
+      function catEs(b){ if(!b) return 'Conejo'; var t=NRT[nk(b)]; if(!t){ miss=true; return ''; } return 'Conejo '+(t.indexOf('Cruza ')===0?'c'+t.slice(1):t); }
       var items=RABBITS.filter(function(r){
         return String(r.status||'available').toLowerCase()==='available' && r.price;
       }).map(function(r,i){
         var cov=((r.photos||[]).filter(function(ph){
           return ph && ph.src && ph.src.indexOf('coming-soon')<0; })[0]||{}).src||'';
-        var url=SITE+((document.documentElement.lang||'').slice(0,2)==='es'?'conejos/':'rabbits/')+addrOf(r);
+        var url=SITE+(ES?'conejos/':'rabbits/')+addrOf(r);
         var p={'@type':'Product','name':r.name};
-        if(r.note) p.description=r.note;
+        if(r.note){ var dsc=ES?NRT[nk(r.note)]:r.note; if(dsc) p.description=dsc; else miss=true; }
         if(cov) p.image=SITE+cov;
-        p.category=(r.breed?r.breed+' rabbit':'rabbit');
+        p.category=ES?catEs(r.breed):(r.breed?r.breed+' rabbit':'rabbit');
         p.url=url;
         p.offers={
           '@type':'Offer',
@@ -9521,12 +9526,13 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
         if(r.opensAt) p.offers.validFrom=r.opensAt;
         return {'@type':'ListItem','position':i+1,'item':p};
       });
+      if(ES&&miss) return;
       var s=document.getElementById('ldRabbits');
       if(!s){ s=document.createElement('script'); s.type='application/ld+json'; s.id='ldRabbits'; document.head.appendChild(s); }
       s.textContent=items.length ? JSON.stringify({
         '@context':'https://schema.org',
         '@type':'ItemList',
-        'name':'Rabbits available in Tucson',
+        'name':ES?'Conejos disponibles en Tucson':'Rabbits available in Tucson',
         'itemListElement':items
       }) : '{}';
     })();
