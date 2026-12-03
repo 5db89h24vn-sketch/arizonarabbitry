@@ -105,8 +105,15 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
     throw 0;
   }
   var TOKEN=/\{(m|mon|nw|nW|nwm|nWm|ordf|ordF|ordm|ordM|day|color|colorC|M|wk|dy|mo|yr|prices|list|tr|trs):\$(\d)\}|\$(\d)/g;
+  // tr() is pure (it reads only RT, PATS and constants), so each normalised key is worked out once: an /es load asked
+  // about 75,000 times for 1,336 distinct keys (2 Dec 2026, Stage F measurement).
+  var TRC=Object.create(null);
   function tr(k){
     k=norm(k);
+    if(k in TRC) return TRC[k];
+    return (TRC[k]=tr1(k));
+  }
+  function tr1(k){
     if(Object.prototype.hasOwnProperty.call(RT,k)) return RT[k];
     for(var i=0;i<PATS.length;i++){
       var m=PATS[i][0].exec(k); if(!m) continue;
