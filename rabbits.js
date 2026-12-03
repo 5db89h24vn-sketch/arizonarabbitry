@@ -2274,7 +2274,8 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "available",
+    status: "reserved",
+    reservedOn: "2026-12-02",   /* his word, 10:37pm 2 Dec 2026: "It's been reserved" */
     soldOn: "",
     ear:    "",
     weights: [],
