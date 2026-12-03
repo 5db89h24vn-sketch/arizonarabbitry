@@ -478,6 +478,17 @@ header .brand{color:var(--logo)}
 .nav-right .gt-s{display:none}
 
 @media(max-width:340px){ .nav-right .gt-l{display:none} .nav-right .gt-s{display:inline} }
+
+@media(max-width:319px){
+  header .nav-in{gap:6px;padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
+  header .nav-right .btn{padding-left:8px;padding-right:8px}
+  header .brandsub{letter-spacing:.04em}
+}
+@media(max-width:350px){
+  ul.reach li.pair{grid-template-columns:1fr}
+  ul.reach li.pair a:first-child{border-radius:8px 8px 0 0}
+  ul.reach li.pair a+a{border-radius:0 0 8px 8px;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+}
 .nav-tel{text-decoration:none;font-size:15px;font-weight:600;white-space:nowrap}
 @media(hover:hover){.nav-tel:hover{color:var(--brick)}}
 @media(max-width:980px){.nav-links{display:none}}
