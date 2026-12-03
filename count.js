@@ -28,6 +28,18 @@
     else if(/[?&]me=0(&|$)/.test(q)) localStorage.removeItem('arMe');
     if(localStorage.getItem('arMe')==='1') return;
   }catch(e){}
+  var path=location.pathname.toLowerCase();
+  /* both forms of each address (2 Oct 2026, the fifth outside pass): Cloudflare
+     serves the pages at /litters, /updates and /terms, and answers the .html
+     forms with a redirect there, so a counter that knew only the .html forms
+     never counted a visit to the three pages */
+  var page = /^\/r\//.test(path) ? 'share'
+           : /^\/litters(\.html)?$/.test(path) ? 'litters'
+           : /^\/updates(\.html)?$/.test(path) ? 'news'
+           : /^\/terms(\.html)?$/.test(path) ? 'terms'
+           : (path==='/'||/^\/index(\.html)?$/.test(path)) ? 'home' : '';
+  if(!page) return;
+
   /* A VISITOR COUNTED ONCE (Round 192; William, 9 Nov, 2:07pm: "Is there anyway we can track unique visitors?"). The
      browser remembers one thing, the day it was last counted: a date kept on the device and never sent. The record says
      only how new this visit is, in letters: d, the first today; w, the first this week (Monday to Sunday); m, the first
@@ -44,17 +56,6 @@
     localStorage.setItem('arSeen',dayNow);
   }catch(e){ fresh='x'; }
 
-  var path=location.pathname.toLowerCase();
-  /* both forms of each address (2 Oct 2026, the fifth outside pass): Cloudflare
-     serves the pages at /litters, /updates and /terms, and answers the .html
-     forms with a redirect there, so a counter that knew only the .html forms
-     never counted a visit to the three pages */
-  var page = /^\/r\//.test(path) ? 'share'
-           : /^\/litters(\.html)?$/.test(path) ? 'litters'
-           : /^\/updates(\.html)?$/.test(path) ? 'news'
-           : /^\/terms(\.html)?$/.test(path) ? 'terms'
-           : (path==='/'||/^\/index(\.html)?$/.test(path)) ? 'home' : '';
-  if(!page) return;
   /* A PAGE THAT BREAKS SAYS WHERE (Round 235, 20 Nov 2026; Site Idea 193, his yes of 18 Nov 2026, 11:30pm: "The site tells me when it
      breaks on a visitor's phone"). If one of this site's own scripts fails on this page, the visit's one record also says where:
      "page" (a script in the page itself) or the script file's name, with the line and column; at most three places, each once.

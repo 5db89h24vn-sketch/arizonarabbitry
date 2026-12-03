@@ -60,7 +60,7 @@ function decl(st,pseudo){ var hf=FL&&(big(st,'height')||big(st,'min-height')),
 function walk(R,sh){ for(var i=0;i<R.length;i++){ var r=R[i]; if(seen.has(r)) continue; seen.add(r);
   if(r.conditionText!==undefined&&r.containerName!==undefined&&R===sh.cssRules){   /* a container rule: its condition cannot be written, so it is put back scaled */
     var c=mq(r.conditionText); if(c!==r.conditionText){ var body=''; for(var j=0;j<r.cssRules.length;j++) body+=r.cssRules[j].cssText;
-      try{ sh.deleteRule(i); sh.insertRule('@container '+(r.containerName?r.containerName+' ':'')+c+'{'+body+'}',i); r=sh.cssRules[i]; seen.add(r); }catch(e){} } }
+      try{ sh.insertRule('@container '+c+'{'+body+'}',i); sh.deleteRule(i+1); r=sh.cssRules[i]; seen.add(r); }catch(e){} } }
   if(r.style&&!(r.selectorText&&r.selectorText.indexOf('data-sz')>=0)) decl(r.style,!!(r.selectorText&&PS.test(r.selectorText)));
   if(r.media&&r.type===4){ var t=r.media.mediaText, u=mq(t); if(u!==t) r.media.mediaText=u; }
   if(r.cssRules) walk(r.cssRules,sh); } }
@@ -5754,6 +5754,24 @@ html.pick .grid-home-return{display:none}
 <style id="row311-nest-framing">
 
 img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--paper-2)}
+</style>
+
+<style id="larger-card-fit-j3">
+
+html[data-sz="larger"]:not(.pick) #rail>.bunny>.bunny-body>.bunny-top h3{max-width:100%;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3;-webkit-hyphenate-limit-before:3;-webkit-hyphenate-limit-after:3;overflow-wrap:break-word}
+html[data-sz="larger"]:not(.pick) #rail>.bunny .meta>span{white-space:normal;overflow:visible;text-overflow:clip;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padding-inline:3px;white-space:normal;text-align:center}
+
+@media(max-width:24.3125em){
+  html[data-sz="larger"]:not(.pick) #rail{margin-inline:calc((100% - 100vw + 24px) / 2);padding-inline:0}
+  html[data-sz="larger"]:not(.pick) #rail:not(.grid-compact)>.bunny>.bunny-body{padding-inline:4px}
+}
+@container bcard (max-width:216px){
+  html[data-sz="larger"]:not(.pick) #rail:not(.grid-compact)>.bunny .bget:not(.bget-locked){display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+}
+@container bcard (max-width:256px){
+  html[data-sz="larger"][lang="es"]:not(.pick) #rail:not(.grid-compact)>.bunny .bget:not(.bget-locked){display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:1fr}
+}
 </style>
 </head>
 <body>
@@ -14332,7 +14350,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
 </script>
 
 <script src="trail.js?v=6b88bb20" defer></script>
-<script src="count.js?v=2859b509" defer></script>
+<script src="count.js?v=215595bf" defer></script>
 <script>
 (function(){
   var rows=document.querySelectorAll('.subnav,.mnav-track');

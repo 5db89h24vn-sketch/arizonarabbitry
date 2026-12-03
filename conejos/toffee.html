@@ -27,7 +27,7 @@ function decl(st,pseudo){ var hf=FL&&(big(st,'height')||big(st,'min-height')),
 function walk(R,sh){ for(var i=0;i<R.length;i++){ var r=R[i]; if(seen.has(r)) continue; seen.add(r);
   if(r.conditionText!==undefined&&r.containerName!==undefined&&R===sh.cssRules){   /* a container rule: its condition cannot be written, so it is put back scaled */
     var c=mq(r.conditionText); if(c!==r.conditionText){ var body=''; for(var j=0;j<r.cssRules.length;j++) body+=r.cssRules[j].cssText;
-      try{ sh.deleteRule(i); sh.insertRule('@container '+(r.containerName?r.containerName+' ':'')+c+'{'+body+'}',i); r=sh.cssRules[i]; seen.add(r); }catch(e){} } }
+      try{ sh.insertRule('@container '+c+'{'+body+'}',i); sh.deleteRule(i+1); r=sh.cssRules[i]; seen.add(r); }catch(e){} } }
   if(r.style&&!(r.selectorText&&r.selectorText.indexOf('data-sz')>=0)) decl(r.style,!!(r.selectorText&&PS.test(r.selectorText)));
   if(r.media&&r.type===4){ var t=r.media.mediaText, u=mq(t); if(u!==t) r.media.mediaText=u; }
   if(r.cssRules) walk(r.cssRules,sh); } }
