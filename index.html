@@ -9861,7 +9861,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         vVideo.setAttribute('poster', s.src);
         vVideo.setAttribute('src', s.video);
         setCaptions(vVideo, s.video);
-        vVideo.setAttribute('aria-label', who+', video '+(at+1)+' of '+shots.length+(s.date?(', filmed '+niceDate(s.date)):''));
+        vVideo.setAttribute('aria-label', who+', video '+(at+1)+' of '+shots.length+(s.date?(', filmed '+niceDate(s.date)):'')+(s.note?(': '+s.note):''));   /* (3 Dec 2026, Site Idea 89) the frame's own note, when it has one */
         vVideo.hidden=false;
         vVideo.load();
         vStage.classList.add('video'); clipReset(); vClipGo.hidden=false; vClipGo.setAttribute('aria-label','Play this video');
@@ -9873,7 +9873,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
           if(HOLD_CARDS){ var rel=function(){ vImg.removeEventListener('load',rel); vImg.removeEventListener('error',rel); releaseCards(); };
             vImg.addEventListener('load',rel); vImg.addEventListener('error',rel); } }
         else vImg.removeAttribute('fetchpriority');
-        vImg.src=s.src; vImg.alt=who+', photo '+(at+1)+' of '+shots.length;
+        vImg.src=s.src; vImg.alt=who+', photo '+(at+1)+' of '+shots.length+(s.note?(': '+s.note):'');   /* (3 Dec 2026, Site Idea 89) the frame's own note, when it has one */
         setFocus(vImg, s.src);
         setFrame(s.src);
         hintOn(s);
