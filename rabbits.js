@@ -732,6 +732,49 @@ const PARENTS = {
       { src: "photos/father-copper-2.jpg", date: "2026-10-04" }
     ]
   },
+  /* HOT PANTS, the purebred Holland Lop buck from Canada (4 Dec 2026). William, 11:34am, with his pedigree card and three photos:
+     "make sure you give him his own information page ... adaptable through crawlers and it's one of our highlights of
+     our website, so it really puts a strong emphasis on our quality ... This rabbit was $3500 and even at that point, the seller
+     was still reluctant to sell it"; 11:36am, a Facebook video: "make sure you also have
+     this video tied to the rabbit as well, so people can click on it for more information, as this is our most special rabbit in
+     our entire herd". On the price he gave Claude the call ("word it in a way that's humble and focused to our mission of
+     reinvesting everything"). Two further claims of his stay off the site until a public source can be linked (his word the
+     same minute).
+     THE CARD'S FACTS AND NOTHING ELSE, as for the others: the registered name without the breeder's prefix ("Cody's Hot Pants"),
+     Tort. - Black written plainly, Ear # HP, DOB March 19, 2024, Sex Buck; what it leaves blank (registration, grand champion,
+     legs, weight) is not printed or implied. He bred Tango on 6 Nov 2026 (his word that day), so he is a father before a litter
+     of his is on the site.
+     page   (Round HP) he has a page of his own, rabbits/hot-pants and conejos/hot-pants, written by rabbitpages.py from here:
+            `story` (its paragraphs, Spanish in es.json), `quote` (said of him in public, with who and when), `watch` (his video,
+            on Facebook, an outside link); `featured` puts him on the front page's Producers section with a link to it.
+     Photos: sent 4 Dec 2026, dated that day; the first is his face, cut from the second. */
+  hotpants: {
+    role:    "father",
+    from:    "codys",
+    name:    "Hot Pants",
+    breed:   "Holland Lop",
+    variety: "Black tortoise",
+    ear:     "HP",
+    dob:     "2024-03-19",
+    pedigreed: true,
+    sire:    "topher",         /* the father, in ANCESTORS below */
+    dam:     "sissythatwalk",
+    note:    "Pedigreed.",
+    page:    true,
+    featured: true,
+    story: [
+      "Hot Pants is a pedigreed Holland Lop buck from Cody's Holland Lops in New Brunswick, Canada. He came to Tucson in November 2026 to lead our purebred Holland Lop line.",
+      "We paid $3,500 for him, and even at that price his breeder was reluctant to part with him. Every sale here goes back into the rabbits. Hot Pants is what that looks like, and his kits are how a line like his reaches more families in Arizona."
+    ],
+    quote:   { says: "Handling this really stunning one has been fun.", who: "Modern Farms US, on Facebook", on: "2026-11-01" },
+    watch:   "https://www.facebook.com/share/v/1CSUe5fVnL/",
+    photos: [
+      { src: "photos/father-hotpants-portrait.jpg", date: "2026-12-04" },
+      { src: "photos/father-hotpants.jpg", date: "2026-12-04" },
+      { src: "photos/father-hotpants-2.jpg", date: "2026-12-04" },
+      { src: "photos/father-hotpants-3.jpg", date: "2026-12-04" }
+    ]
+  },
   /* S'MORRI, the purebred Holland Lop doe, mother of the first purebred
      litter, three born 18 Sept 2026, with Root Beer ("she also mated to the
      same buck", 4 Oct). Called Catalina on the site from 21 Sept (a name
@@ -1148,7 +1191,18 @@ const ANCESTORS = {
                        sire: "makeitrain", dam: "snak" },
   snak:              { name: "Snak", variety: "Black otter", ear: "SNAK", lb: 2, oz: 5 },
   "churro-sp":       { name: "Churro", variety: "Chestnut", ear: "CHURRO", lb: 2, oz: 8, reg: "S368U", dob: "2022-07-03", sire: "doohicky", dam: "menacetosociety" },
-  menacetosociety:   { name: "Menace to Society", variety: "Black otter", lb: 2, oz: 6, reg: "P892S", gc: true }
+  menacetosociety:   { name: "Menace to Society", variety: "Black otter", lb: 2, oz: 6, reg: "P892S", gc: true },
+  /* Hot Pants' card (4 Dec 2026): every name without its rabbitry's prefix ("Cody's", "L&R", "Blue Storm's"); the card prints a
+     birth date for every row but Sissy That Walk's; Topher is both his father and his mother's father, as the card has it */
+  topher:            { name: "Topher", variety: "Broken black tortoise", ear: "TO", lb: 3, oz: 8, dob: "2019-12-27", sire: "pachuco", dam: "kyle" },
+  sissythatwalk:     { name: "Sissy That Walk", variety: "Black", ear: "SISSY", lb: 3, oz: 14, sire: "topher", dam: "jaded" },
+  pachuco:           { name: "Pachuco", variety: "Broken black tortoise", ear: "P", lb: 3, oz: 15, dob: "2018-03-25", sire: "tenino", dam: "manhattan" },
+  kyle:              { name: "Kyle", variety: "Black tortoise", ear: "KYL", lb: 3, oz: 14, dob: "2019-05-01", sire: "tenino", dam: "olympia" },
+  jaded:             { name: "Jaded", variety: "Broken black", ear: "JAD", lb: 3, oz: 13, dob: "2019-05-01", sire: "pachuco", dam: "julianna" },
+  tenino:            { name: "Tenino", variety: "Broken black tortoise", ear: "27", lb: 3, oz: 4, dob: "2015-07-20" },
+  manhattan:         { name: "Manhattan", variety: "Broken black tortoise", ear: "MAN", lb: 4, dob: "2016-05-25" },
+  olympia:           { name: "Olympia", variety: "Black tortoise", ear: "OY", lb: 3, oz: 8, dob: "2017-02-11" },
+  julianna:          { name: "Julianna", variety: "Black", ear: "JL", lb: 3, oz: 6, dob: "2017-01-01" }
 };
 
 /* WHERE THE DOES AND BUCKS COME FROM (21 Oct 2026, Round 118). William: "I want
@@ -1224,6 +1278,18 @@ const SOURCES = {
     url:   "https://www.alpinerabbitryandmore.com/",
     read:  "2026-11-26",
     readSays: "From William, 26 and 28 November 2026. No pedigree card came with Cinnamony."
+  },
+  /* CODY'S HOLLAND LOPS (4 Dec 2026), Hot Pants' breeder: the rabbitry's name as his card has it, and where it is as William said
+     it (Canada; the card's province). No owner's name, town, phone or email is printed (the rule above), and there is no site of
+     theirs to link. Modern Farms US's words are from its public Facebook post of 1 Nov 2026, which his breeder shared. "Bred there": on his card
+     his parents and all three grandparents carry the rabbitry's own prefix; the great-grandparents carry other rabbitries'. */
+  codys: {
+    name:  "Cody's Holland Lops",
+    what:  "A Holland Lop breeder in Canada",
+    says:  ["Hot Pants came from Cody's Holland Lops, a Holland Lop breeder in New Brunswick, Canada.",
+            "His parents and grandparents were all bred there, and his pedigree card goes back four generations."],
+    others: [{ says: "\u201cHandling this really stunning one has been fun.\u201d Modern Farms US, on Facebook, 1 November 2026, about Hot Pants." }],
+    readSays: "From William, 4 December 2026, and Hot Pants' pedigree card."
   },
   start: {
     name:  "Where it started",
