@@ -7052,8 +7052,11 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       vMix.setAttribute('aria-label',(ES?'Ascendencia: ':'Ancestry: ')+sets.map(function(z){ return z.name; }).join(ES?' y ':' and '));
       vMix.style.cursor='default';
       mixFit(); if(document.fonts&&document.fonts.status!=='loaded'&&document.fonts.ready) document.fonts.ready.then(mixFit); }
+    function pureFrom(r,b){ if(typeof PARENTS==='undefined'||!r) return false; var a=mixOf(r.mother,0), d=mixOf(r.father,0);
+      return !!(a&&d&&Object.keys(a).length===1&&Object.keys(d).length===1&&a[b]===1&&d[b]===1); }
     function paintMix(r,w){ if(!w){ var p1=mixFor(r);
-        if(!p1){ var pb=pureParts(r&&r.breed), ps=pb&&pedForRabbit(r); if(pb&&pedFull(ps)){ paintMixSets([{name:r.name,parts:pb}],false,{breed:pb[0][0]}); return; } }
+        if(!p1){ var pb=pureParts(r&&r.breed), ps=pb&&pedForRabbit(r); if(pb&&pedFull(ps)){ paintMixSets([{name:r.name,parts:pb}],false,{breed:pb[0][0]}); return; }
+          if(pb&&pureFrom(r,pb[0][0])){ paintMixSets([{name:r.name,parts:pb}],false,null); return; } }
         paintMixSets(p1?[{name:r.name,parts:p1,rabbit:r}]:[],true); return; }
       var a=mixFor(r), b=mixFor(w); if(!a&&!b){ paintMixSets([],false); return; }
       paintMixSets([{name:r.name,parts:a||pureParts(r.breed),rabbit:r},{name:w.name,parts:b||pureParts(w.breed),rabbit:w}].filter(function(z){ return z.parts; }),true); }
