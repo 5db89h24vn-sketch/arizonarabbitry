@@ -1915,14 +1915,19 @@ const RABBITS = [
     note:   "Tortoise like Mocha and hard to tell apart: a shade warmer and fluffier on 15 October, one ear down and one out to the side."
   },
 
-  /* SUNFLOWER (4 Dec 2026), from Tango and Root Beer's purebred Holland Lop litter born 5 Nov 2026 (three of four alive, William's word of 10 Nov).
-     William, 4:10pm, with six photos and a clip: the cover is the photo with two flowers on the head; the name Sunflower; $475; his top
-     pick of the litter and his favorite of all the babies raised here so far; the fluffiest of the litter; gentle and calm. The litter is read
-     as the 5 Nov one, the only litter of Tango's old enough, and William was told so the same minute. Sex stays blank until William gives it
-     as a field (the rule). Colour: broken tortoise, William's pick the same evening. Photos dated the day they arrived; no place given, so
-     none printed. THE CLIP: its own sound removed before the pipeline (people talking nearby in a public place), and cut to its first 26
-     seconds, before the lift (passers-by stay only as an out-of-focus blur behind); the whole clip as filmed is kept off the site.
-     The dearest rabbit available, so Sunflower leads the front page (rule of 27 Sept); Snickerdoodle's feature line came off. */
+  /* TANGO AND ROOT BEER'S LITTER, born 5 Nov 2026 (four born, three raised), listed together and OPENING 5 DEC 2026 AT 6 PM ARIZONA.
+     William, 4 Dec 2026, 8:46pm: "All three of these rabbits will be posted at 6 PM tomorrow. I want you to have a countdown on our
+     website leading up to it as well, like how we usually do" and "No rabbits will be posted until 6 PM tomorrow": opensAt for all
+     three (shown before it with the count; Reserve and Buy open at it), listedOn the opening day as for the 25 Nov launch.
+     SUNFLOWER: William, 4:10pm, with six photos and a clip: the cover is the photo with two flowers on the head; the name Sunflower;
+     $475; his top pick of the litter and his favorite of all the babies raised here so far; the fluffiest of the litter; gentle and
+     calm. COLOUR CORRECTED 4 Dec, 8:46pm: Broken orange (white with orange patches, as Tango; the litter's own 9 Nov captions read two
+     broken orange and one tort). Broken tortoise had been Claude's recommendation that evening; William asked Claude to work out the
+     colours of all three. The dearest rabbit available, so Sunflower leads the front page (rule of 27 Sept).
+     THE CLIPS: each clip's own sound removed before the pipeline (people talking nearby in a public place) and cut to a stretch of
+     stroking on the ledge, before any lift with passers-by behind (who stay only as an out-of-focus blur); the whole clips as filmed
+     are kept off the site. Photos with a passer-by behind are cut so no one is in the frame. Photos dated the day they arrived; no
+     place given, so none printed. Sex stays blank until William gives it as a field (the rule). */
   {
     name:   "Sunflower",
     photos: [
@@ -1939,9 +1944,9 @@ const RABBITS = [
     mother:  "tango",
     father:  "rootbeer",
     sex:     "",
-    colour:  "Broken tortoise",                /* his pick, 4 Dec 2026, about 6:25pm */
+    colour:  "Broken orange",                  /* corrected 4 Dec 2026, 8:46pm (above) */
     dob:     "2026-11-05",
-    listedOn: "2026-12-04",
+    listedOn: "2026-12-05",
     ready:   "",
     status:  "available",
     reservedOn: "",
@@ -1949,8 +1954,71 @@ const RABBITS = [
     ear:     "",
     weights: [],
     photo:   "photos/sunflower.jpg",
+    opensAt: "2026-12-05T18:00:00-07:00",
     feature: true,
     note:    "My top pick of this litter, and my favorite of all the babies I have raised. The fluffiest of the three, white with soft orange patches, and gentle and calm when handled."
+  },
+
+  /* GINGER: William, 4 Dec 2026, 8:44pm, with three photos and a clip: "This is the second rabbit from Tango's litter / This one will go
+     for $450 / Figure out a name for it / And figure out its color ... It's the only one of that color from the litter and looks like
+     it's dad. It's also very calm and fluffy". Name Claude's (a plant like Sunflower, a soda like Root Beer); colour Tortoise, as Root
+     Beer (the litter's one tort in its 9 Nov captions). Two photos had a passer-by behind and are cut without them. */
+  {
+    name:   "Ginger",
+    photos: [
+      { src: "photos/ginger.jpg", date: "2026-12-04", note: "Face on." },
+      { src: "photos/ginger-2.jpg", date: "2026-12-04" },
+      { src: "photos/ginger-3.jpg", date: "2026-12-04", note: "Stretched out on the ledge." },
+      { video: "videos/ginger.mp4", poster: "photos/ginger-video.jpg", date: "2026-12-04", note: "Calm while being stroked." }
+    ],
+    price:   450,
+    breed:   "Holland Lop",
+    mother:  "tango",
+    father:  "rootbeer",
+    sex:     "",
+    colour:  "Tortoise",
+    dob:     "2026-11-05",
+    listedOn: "2026-12-05",
+    ready:   "",
+    status:  "available",
+    reservedOn: "",
+    soldOn:  "",
+    ear:     "",
+    weights: [],
+    photo:   "photos/ginger.jpg",
+    opensAt: "2026-12-05T18:00:00-07:00",
+    note:    "The only tort of the litter, and the one that takes after the father, Root Beer. Very calm and very fluffy."
+  },
+
+  /* MARIGOLD: William, 4 Dec 2026, 8:46pm, with three photos and a clip: "This is the final rabbit from Tango's litter / This one will go
+     for $450 / It has a more prominent mustache than the other one / And it's also smaller / Overall though, it still has a great
+     temperament". Name Claude's (a flower, beside Sunflower); colour Broken tortoise (white with orange patches and the darker
+     tort shading on the nose and ears, his "mustache"). */
+  {
+    name:   "Marigold",
+    photos: [
+      { src: "photos/marigold.jpg", date: "2026-12-04", note: "Face on, the mustache in view." },
+      { src: "photos/marigold-2.jpg", date: "2026-12-04" },
+      { src: "photos/marigold-3.jpg", date: "2026-12-04" },
+      { video: "videos/marigold.mp4", poster: "photos/marigold-video.jpg", date: "2026-12-04", note: "Calm while being stroked." }
+    ],
+    price:   450,
+    breed:   "Holland Lop",
+    mother:  "tango",
+    father:  "rootbeer",
+    sex:     "",
+    colour:  "Broken tortoise",
+    dob:     "2026-11-05",
+    listedOn: "2026-12-05",
+    ready:   "",
+    status:  "available",
+    reservedOn: "",
+    soldOn:  "",
+    ear:     "",
+    weights: [],
+    photo:   "photos/marigold.jpg",
+    opensAt: "2026-12-05T18:00:00-07:00",
+    note:    "A little smaller, with a more prominent mustache, and a great temperament."
   },
 
   /* Cinnamony and Root Beer's Holland Lops, born 28 Oct 2026: Release A, opening 25 Nov at 6 PM Arizona.
@@ -2003,9 +2071,10 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
-    reservedOn: "",
-    soldOn:  "",
+    status:  "adopted",                        /* his word, 4 Dec 2026, 9:14pm Tucson: "Also, Mochi got sold today"; home the same day (his rule, 27 Oct 2026: "the moment I tell you a rabbit was sold is also meaning it went home"). Before it: the reservation cancelled 29 Nov 2026 (his words that night, 10:48pm) */
+    reservedOn: "2026-12-04",                  /* sold outright, which counts as reserved the same day (his rule, 7 Oct 2026) */
+    soldOn:  "2026-12-04",
+    wentHome: "2026-12-04",
     ear:     "",
     weights: [],
     photo:   "photos/mochi.jpg",
@@ -2794,4 +2863,22 @@ const RABBITS = [
   }
   var next=[T7,TEND].filter(function(t){ return t>now; })[0];
   if(next && next-now<2147000000){ setTimeout(function(){ try{ location.reload(); }catch(e){} }, next-now+1500); }
+})();
+/* COCONUT'S CHRISTMAS SALE (4 Dec 2026). His words, 4 Dec 2026, 9:01pm: "as soon as they launch, I want you to make coconut
+   $180 as a Christmas sale" ("they": Sunflower, Ginger and Marigold, opening 5 Dec 2026 at 6 PM Arizona). By the clock, as the
+   launch-day block above: before 6 PM on 5 Dec Coconut stays at $250 (the launch-day price kept); from 6 PM, $180 with the
+   reason "Christmas sale" and the struck price its first price (his rule of 30 Oct). No last day was given, so none is
+   printed and the sale stands until he says otherwise. The countdown's own reload at that moment brings the new price on the pages that carry it. */
+(function(){
+  if(typeof RABBITS==='undefined'||!Array.isArray(RABBITS)) return;
+  var TX=Date.parse('2026-12-05T18:00:00-07:00'), now=Date.now();
+  if(now>=TX){
+    for(var i=0;i<RABBITS.length;i++){
+      var r=RABBITS[i]; if(!r||r.name!=='Coconut'||r.status!=='available') continue;
+      r.price=180; r.dealOn='2026-12-05'; r.dealTag='Christmas sale'; r.dealNote='Christmas sale'; r.dealNoteEs='Oferta de Navidad';
+      r.dealStays=false; r.dealScope='rabbit'; delete r.dealEnds; delete r.dealBack; delete r.dealThrough;
+    }
+  }
+  /* No timer of its own (review of eea2205, B1): on the pages with the countdown, the openings at the same moment already reload the
+     page with its guards (a request being typed or just sent is never thrown away); elsewhere the price is right at the next load. */
 })();
