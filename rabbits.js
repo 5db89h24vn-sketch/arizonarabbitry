@@ -1915,6 +1915,44 @@ const RABBITS = [
     note:   "Tortoise like Mocha and hard to tell apart: a shade warmer and fluffier on 15 October, one ear down and one out to the side."
   },
 
+  /* SUNFLOWER (4 Dec 2026), from Tango and Root Beer's purebred Holland Lop litter born 5 Nov 2026 (three of four alive, William's word of 10 Nov).
+     William, 4:10pm, with six photos and a clip: the cover is the photo with two flowers on the head; the name Sunflower; $475; his top
+     pick of the litter and his favorite of all the babies raised here so far; the fluffiest of the litter; gentle and calm. The litter is read
+     as the 5 Nov one, the only litter of Tango's old enough, and William was told so the same minute. Sex stays blank until William gives it
+     as a field (the rule). Colour: broken tortoise, William's pick the same evening. Photos dated the day they arrived; no place given, so
+     none printed. THE CLIP: its own sound removed before the pipeline (people talking nearby in a public place), and cut to its first 26
+     seconds, before the lift (passers-by stay only as an out-of-focus blur behind); the whole clip as filmed is kept off the site.
+     The dearest rabbit available, so Sunflower leads the front page (rule of 27 Sept); Snickerdoodle's feature line came off. */
+  {
+    name:   "Sunflower",
+    photos: [
+      { src: "photos/sunflower.jpg", date: "2026-12-04", note: "Two pink flowers on the head." },
+      { src: "photos/sunflower-2.jpg", date: "2026-12-04", note: "Face on." },
+      { src: "photos/sunflower-3.jpg", date: "2026-12-04" },
+      { src: "photos/sunflower-4.jpg", date: "2026-12-04", note: "A leaf on the head." },
+      { src: "photos/sunflower-5.jpg", date: "2026-12-04" },
+      { src: "photos/sunflower-6.jpg", date: "2026-12-04" },
+      { video: "videos/sunflower.mp4", poster: "photos/sunflower-video.jpg", date: "2026-12-04", note: "Calm while being stroked." }
+    ],
+    price:   475,
+    breed:   "Holland Lop",
+    mother:  "tango",
+    father:  "rootbeer",
+    sex:     "",
+    colour:  "Broken tortoise",                /* his pick, 4 Dec 2026, about 6:25pm */
+    dob:     "2026-11-05",
+    listedOn: "2026-12-04",
+    ready:   "",
+    status:  "available",
+    reservedOn: "",
+    soldOn:  "",
+    ear:     "",
+    weights: [],
+    photo:   "photos/sunflower.jpg",
+    feature: true,
+    note:    "My top pick of this litter, and my favorite of all the babies I have raised. The fluffiest of the three, white with soft orange patches, and gentle and calm when handled."
+  },
+
   /* Cinnamony and Root Beer's Holland Lops, born 28 Oct 2026: Release A, opening 25 Nov at 6 PM Arizona.
      Seven offered from the eight born; Cinnabun remains unlisted while William decides whether to keep it.
      Names, prices, colours and descriptions follow Claude's owner-attributed handoff of 24 Nov 2026.
@@ -1944,7 +1982,7 @@ const RABBITS = [
     photo:   "photos/snickerdoodle.jpg",
     opensAt: "2026-11-25T18:00:00-07:00",
     /* feature: true came off at 4:03pm 27 Nov 2026, when Snickerdoodle was reserved: the lead passes to Sprinkles ($420), the dearest rabbit available (rule of 27 Sept). */
-    feature: true, /* Restored 30 Nov 2026 after the cancelled reservation returned Snickerdoodle to availability: the dearest rabbit available again leads (rule of 27 Sept). */
+    /* feature: true, restored 30 Nov 2026, came off on 4 Dec 2026 when Sunflower ($475) was listed: by the rule of 27 Sept the lead passes to the dearest rabbit available. */
     note:    "A warm fawn coat with blue-grey ears, and the only clear white mark on the forehead in the litter."
   },
 

@@ -37,6 +37,9 @@
   "sprinkles": {
    "opensAt": "2026-11-25T18:00:00-07:00"
   },
+  "sunflower": {
+   "opensAt": null
+  },
   "truffle": {
    "opensAt": "2026-11-14T18:00:00-07:00"
   }
