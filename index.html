@@ -6642,7 +6642,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         (n.href?'<a class="ped-prow" href="'+esc(n.href)+'">'+head+'<span class="sr-only">'+(ES?', ver su p\u00e1gina':(dam?', see her page':', see his page'))+'</span><i class="chev" aria-hidden="true"></i></a>'
                :'<div class="ped-prow">'+head+'</div>')+
         pedRecHTML(r)+
-        (srcK?'<a class="ped-srow" href="#from-'+esc(srcK)+'"><span class="ped-sl">'+(ES?'Viene de':'Came from')+'</span><b>'+esc(SOURCES[srcK].name)+'</b><i class="chev" aria-hidden="true"></i></a>':'')+
+        (srcK?'<a class="ped-srow" href="#from-'+esc(srcK)+'"><span class="ped-sl">'+(ES?'Viene de':'Came from')+'</span><b>'+esc(SOURCES[srcK].name)+'</b><i class="chev" aria-hidden="true"></i></a>'
+             :(par&&par.from==='here')?'<a class="ped-srow" href="'+(ES?'/es-about':'/about')+'"><span class="ped-sl">'+(ES?'Viene de':'Came from')+'</span><b>Arizona Rabbits</b><i class="chev" aria-hidden="true"></i></a>':'')+   /* (5 Dec 2026, his words, 2:25pm: "a rabbit came from us; maybe it's best to have came from with our rabbitry on it, as well as an information page on our rabbitry that people can share") a parent born here: Came from Arizona Rabbits, opening the rabbitry's own page (rabbitrypage.py) */
         (kids?'<details class="ped-fam"><summary>'+(dam?'Mother’s family':'Father’s family')+'</summary><ul class="ped-list">'+kids+'</ul></details>':'')+
         (none?'<p class="ped-norec">'+none+'</p>':'')+
         '</section>';
@@ -6890,8 +6891,10 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       vMeta.textContent=p.breed+(p.name?(' \u00B7 '+(hasLitter?roleWord(p):(p.role==='mother'?'Doe (female)':'Buck (male)'))):'');
       if(vFrom){
         var fsrc=(HAVE_SOURCES&&p.from&&SOURCES[p.from]&&SOURCES[p.from].what)?SOURCES[p.from]:null;
-        vFrom.innerHTML=fsrc?('From <a class="chip" href="#from-'+esc(p.from)+'">'+esc(fsrc.name)+'<i class="chev" aria-hidden="true"></i></a>'):'';
-        vFrom.hidden=!fsrc;
+        var fhere=(p.from==='here'), fES=document.documentElement.lang==='es';   /* (5 Dec 2026) born here: From Arizona Rabbits, the rabbitry's own page */
+        vFrom.innerHTML=fsrc?('From <a class="chip" href="#from-'+esc(p.from)+'">'+esc(fsrc.name)+'<i class="chev" aria-hidden="true"></i></a>')
+                       :fhere?((fES?'De ':'From ')+'<a class="chip" href="'+(fES?'/es-about':'/about')+'">Arizona Rabbits<i class="chev" aria-hidden="true"></i></a>'):'';
+        vFrom.hidden=!(fsrc||fhere);
         var vSt=document.getElementById('viewerStory');
         if(vSt){ var es0=document.documentElement.lang==='es', pslug=String(p.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
           vSt.innerHTML=(p.page&&pslug)?((es0?'Su página ':(p.role==='mother'?'Her page ':'His page '))+'<a class="chip" href="'+(es0?'/conejos/':'/rabbits/')+esc(pslug)+'">'+(es0?'Historia, video y árbol':'Story, video and family tree')+'<i class="chev" aria-hidden="true"></i></a>'):'';
