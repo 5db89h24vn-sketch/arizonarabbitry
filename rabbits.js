@@ -299,6 +299,20 @@
       "Projected pickup Mon 30 Nov, afternoon". Only the day and the part
       of the day: never an hour, never a name. It leaves the record the day
       the rabbit goes home (wentHome), when the record says that instead.
+      A FEW DAYS, AND ANY RESERVED RABBIT (5 Dec 2026, your words: "add this
+      data for Poppy seed that it's getting picked up between that date
+      range they said and on the Monday that they will be visiting it";
+      "for any bunny that's reserved, put a progress bar as well that
+      updates every day on their estimated pick up date"; "if it's a
+      range, you can include the earliest day of the range and the last
+      day of the range in the bar"): planPickup works on any reserved
+      rabbit, on a plan or not; for a few days
+      add      planPickupTo: "2026-12-16"     the last of them
+      The record then shows the days left and a bar from the reservation
+      day to the last pickup day, the pickup days marked at its end; it
+      grows a day at a time. For a visit before it goes home
+      set      visitOn: "2026-12-07"  visitPart: "afternoon"
+      shown as "Visit planned Mon 7 Dec, afternoon" until the day passes.
 
    ── WHERE A PHOTO WAS TAKEN (26 Nov 2026, your words: "photo taken how many
       days ago with the exact date of when it was taken and the location of
@@ -2238,7 +2252,12 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "available",
+    status: "reserved",
+    reservedOn: "2026-12-05",                  /* his words, 8:08am 5 Dec 2026: "I want you to mark Poppy seed as reserved" */
+    visitOn:  "2026-12-07",                    /* his words, 8:22am 5 Dec 2026: "on the Monday that they will be visiting it" (the buyer confirmed the Monday visit) */
+    visitPart: "afternoon",                    /* only the part of the day is kept, never an hour */
+    planPickup:   "2026-12-14",                /* the buyer's "Between 14th and 16th" (his words, 8:22am: "it's getting picked up between that date range they said") */
+    planPickupTo: "2026-12-16",
     soldOn: "",
     ear:    "",
     weights: [],
