@@ -1438,7 +1438,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         <button type="button" data-breed-choice="lop" aria-pressed="false"><span class="breed-filter-symbol"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M44 14C59 11 75 17 81 30C85 35 87 43 85 50C88 56 90 61 89 66L86 67L88 69C87 75 83 79 78 82C72 87 62 90 50 89C41 89 34 87 28 84C23 89 15 91 11 85C7 79 8 67 10 56C12 43 18 33 25 26C30 20 36 16 44 14Z M38 28C31 40 30 53 29 64C28 74 24 81 20 84C27 81 32 74 34 65C35 53 34 40 41 29C42 27 40 26 38 28Z M56 48C57 44 61 43 64 45C68 47 67 52 64 54C59 56 55 53 56 48Z"/></svg><span class="breed-filter-count" data-breed-count="lop"></span></span><span class="breed-filter-name">Holland Lop</span></button>
         <button type="button" data-breed-choice="dwarf" aria-pressed="false"><span class="breed-filter-symbol"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M27 35C25 27 25 17 28 12C31 7 37 8 40 13C43 19 43 24 43 29L47 28C46 21 47 13 50 10C54 6 59 8 61 13C63 18 62 24 61 29C74 30 84 37 85 49C89 54 92 61 90 67L87 68L89 70C87 77 81 82 75 85C61 92 42 93 28 87C15 82 9 71 10 57C10 47 18 39 27 35Z M29 32C33 28 38 26 43 27L43 29C38 29 34 31 31 34Z M58 52C59 48 63 47 66 49C70 51 69 56 66 58C61 60 57 57 58 52Z"/></svg><span class="breed-filter-count" data-breed-count="dwarf"></span></span><span class="breed-filter-name">Netherland Dwarf</span></button>
       </div>
-      <p class="breed-filter-note">Counts include crosses and upcoming openings.</p>
+      <p class="breed-filter-note">Counts are the rabbits for sale, crosses included.</p>
       <nav class="breed-page-links" aria-label="Explore each breed"><a href="/holland-lops">About Holland Lops <span aria-hidden="true">›</span></a><a href="/netherland-dwarfs">About Netherland Dwarfs <span aria-hidden="true">›</span></a></nav>
       <div class="gone-row"><button type="button" class="gone-btn" id="goneBtn" aria-pressed="false" aria-controls="goneView"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.2 1.6 6.6c-.3.2-.3.7 0 .9.2.2.6.2.8 0l.4-.4V13c0 .9.7 1.6 1.6 1.6h7.2c.9 0 1.6-.7 1.6-1.6V7.1l.4.4c.2.2.6.2.8 0 .3-.2.3-.7 0-.9L8 1.2Zm0 5.7c-.7-1-2.6-1-2.8.5-.1 1.1 1.3 2.5 2.8 3.6 1.5-1.1 2.9-2.5 2.8-3.6-.2-1.5-2.1-1.5-2.8-.5Z"/></svg><b>23</b> gone home</button></div>
       <p class="sr-only" id="rabbitBreedStatus" role="status" aria-live="polite" aria-atomic="true"></p>
@@ -10762,8 +10762,8 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   try{var saved=sessionStorage.getItem(key);if(/^(all|lop|dwarf)$/.test(saved||''))selected=saved;}catch(e){}
   function family(card){ var r=byAddress[card.getAttribute('data-rid')], breed=String(r&&r.breed||''); return /^Holland Lop\b/i.test(breed)?'lop':(/^Netherland Dwarf\b/i.test(breed)?'dwarf':'other'); }
   function paint(announce){
-    var cards=[].slice.call(rail.children).filter(function(card){return card.classList.contains('bunny');}), counts={all:cards.length,lop:0,dwarf:0}, shown=0;
-    cards.forEach(function(card){ var breed=family(card); if(breed!=='other') counts[breed]++; var match=selected==='all'||selected===breed; card.setAttribute('data-breed-family',breed); card.classList.toggle('breed-filtered-out',!match); if(match) shown++; });
+    var cards=[].slice.call(rail.children).filter(function(card){return card.classList.contains('bunny');}), counts={all:0,lop:0,dwarf:0}, shown=0;
+    cards.forEach(function(card){ var breed=family(card), rec=byAddress[card.getAttribute('data-rid')], sale=!!(rec&&rec.status==='available'); if(sale){ counts.all++; if(breed!=='other') counts[breed]++; } var match=selected==='all'||selected===breed; card.setAttribute('data-breed-family',breed); card.classList.toggle('breed-filtered-out',!match); if(match) shown++; });
     rail.setAttribute('data-breed-filter',selected);
     buttons.forEach(function(button){var key=button.getAttribute('data-breed-choice'), count=button.querySelector('[data-breed-count]'); if(count.textContent!==String(counts[key])) count.textContent=String(counts[key]); button.setAttribute('aria-pressed',key===selected?'true':'false');});
     browser.hidden=cards.length===0;
@@ -10873,6 +10873,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
 .ask-top h3{margin:4px 0 0;font-family:var(--serif);font-weight:500;font-size:21px;line-height:1.25;text-wrap:balance}
 .ask-dlg .ask-x{flex:none;min-height:40px;padding:0 14px;border:0!important;box-shadow:none!important;border-radius:999px;background:var(--paper-2);color:var(--ink);font:600 14.5px/1.2 var(--sans);cursor:pointer}
 .ask-body p{margin:10px 0 0;font-size:16px;line-height:1.5}
+.ask-body .faq-body{padding-bottom:0}
 .ls-pairrec{margin:6px 0 0;font:500 14.5px/1.45 var(--sans);color:var(--ink-soft);text-wrap:pretty}
 </style>
 <script id="r30-script">
@@ -10981,8 +10982,9 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
 })();
 </script>
 <style id="faq-share-css">
-#faq .faq-share-said{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--ink-faint);overflow-wrap:anywhere}
-#faq .faq-share-said:empty{display:none}
+
+.faq-share-said{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--ink-faint);overflow-wrap:anywhere}
+.faq-share-said:empty{display:none}
 </style>
 <script id="faq-share">(function(){
   var es=document.documentElement.lang==='es', base=es?'https://arizonarabbits.com/es':'https://arizonarabbits.com/';
@@ -10990,21 +10992,23 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   if(!canShare&&!canCopy) return;
   [].forEach.call(document.querySelectorAll('#faq details[id^="faq-"]'),function(d){
     var body=d.querySelector('.faq-body'), q=d.querySelector('summary'); if(!body||!q) return;
-    var p=document.createElement('p'), b=document.createElement('button'), s=document.createElement('span'), t;
+    var p=document.createElement('p'), b=document.createElement('button'), s=document.createElement('span');
     p.className='faq-share'; b.type='button'; b.className='chip faq-share-btn'; b.textContent=es?'Compartir esta respuesta':'Share this answer';
+    b.setAttribute('data-faq',d.id); b.setAttribute('data-title',q.textContent.trim()+' \u00B7 Arizona Rabbits');
     s.className='faq-share-said'; s.setAttribute('role','status');
     p.appendChild(b); p.appendChild(s); body.appendChild(p);
-    var url=base+'#'+d.id, title=q.textContent.trim()+' \u00B7 Arizona Rabbits';
-    function say(m,keep){ clearTimeout(t); s.textContent=m; if(m&&!keep) t=setTimeout(function(){ s.textContent=''; },4000); }
+  });
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('.faq-share-btn'); if(!b) return;
+    var s=b.parentNode.querySelector('.faq-share-said'), url=base+'#'+b.getAttribute('data-faq'), title=b.getAttribute('data-title')||'Arizona Rabbits';
+    function say(m,keep){ if(!s) return; clearTimeout(s._t); s.textContent=m; if(m&&!keep) s._t=setTimeout(function(){ s.textContent=''; },4000); }
     function copy(){
       if(!canCopy){ say((es?'Copie este enlace: ':'Copy this link: ')+url,true); return; }
       navigator.clipboard.writeText(url).then(function(){ say(es?'Enlace copiado':'Link copied'); },function(){ say((es?'No se pudo copiar. Este es el enlace: ':'Could not copy. Here is the link: ')+url,true); });
     }
-    b.addEventListener('click',function(){
-      say('');
-      if(canShare){ navigator.share({title:title,url:url}).then(function(){},function(e){ if(e&&e.name==='AbortError') return; copy(); }); return; }
-      copy();
-    });
+    say('');
+    if(canShare){ navigator.share({title:title,url:url}).then(function(){},function(e){ if(e&&e.name==='AbortError') return; copy(); }); return; }
+    copy();
   });
 })();</script>
 </body>

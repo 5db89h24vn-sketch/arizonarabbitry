@@ -1,5 +1,18 @@
 /privacy /terms#privacy 301
 /privacy.html /terms#privacy 301
+# Addresses people and programs guess (6 Dec 2026): each goes to the place on the site that answers it.
+/faq /#faq 301
+/contact /#contact 301
+/available /#available 301
+/prices /#available 301
+/boarding /#boarding 301
+/waitlist /#waitlist 301
+/parents /#producers 301
+/news /updates 301
+/holland-lop /holland-lops 301
+/netherland-dwarf /netherland-dwarfs 301
+/rabbits /#available 301
+/conejos /es#available 301
 # BEGIN EXACT CRAWL RECOVERY (proposed, 2 Dec 2026)
 /photos/biscuit.960.db57dcda.jpg /photos/biscuit.960.716ba3f5.jpg 301
 /photos/toffee.960.08091cd6.jpg /photos/toffee.960.f08e1a76.jpg 301
