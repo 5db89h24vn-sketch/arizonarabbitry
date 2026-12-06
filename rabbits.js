@@ -2895,7 +2895,7 @@ const RABBITS = [
     for(var i=0;i<RABBITS.length;i++){
       var r=RABBITS[i]; if(!r||r.name!=='Coconut'||r.status!=='available') continue;
       r.price=180; r.dealOn='2026-12-05'; r.dealTag='Christmas sale'; r.dealNote='Christmas sale'; r.dealNoteEs='Oferta de Navidad';
-      r.dealStays=false; r.dealScope='rabbit'; delete r.dealEnds; delete r.dealBack; delete r.dealThrough;
+      r.dealStays=false; delete r.dealScope; delete r.dealEnds; delete r.dealBack; delete r.dealThrough;   /* (5 Dec 2026) a sale is not a price that stays, so no dealScope (the rule of 5 Oct) */
     }
   }
   /* No timer of its own (review of eea2205, B1): on the pages with the countdown, the openings at the same moment already reload the
