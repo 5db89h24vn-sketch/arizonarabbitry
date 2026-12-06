@@ -9748,6 +9748,38 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   if(vwEl && 'MutationObserver' in window)
     new MutationObserver(function(){ noOrphans(vwEl); })
       .observe(vwEl,{childList:true,subtree:true,characterData:true});
+  (function(){
+    var C=navigator.connection, done={}, left=6, T=typeof WeakMap==='function'?new WeakMap():null;
+    if(!T || !('IntersectionObserver' in window) || typeof RABBITS==='undefined' || !Array.isArray(RABBITS)) return;
+    if(C && (C.saveData || /(^|-)2g$/.test(String(C.effectiveType||'')))) return;
+    function warm(card){
+      var id=card.getAttribute('data-rid'); if(!id || done[id] || left<=0) return;
+      var r=null; for(var i=0;i<RABBITS.length;i++){ if(RABBITS[i] && addrOf(RABBITS[i])===id){ r=RABBITS[i]; break; } }
+      if(!r) return;
+      var g=galleryFor(r), src=r.photo||(g[0]&&!g[0].video&&g[0].src);
+      if(!src || src===PLACEHOLDER) return;
+      done[id]=1; left--;
+      var pic=document.createElement('picture'), so=document.createElement('source'), im=document.createElement('img');
+      so.setAttribute('type','image/avif'); pic.appendChild(so); pic.appendChild(im);
+      im.setAttribute('fetchpriority','low'); im.decoding='async'; im.alt='';
+      sizeImg(im, src, STAGE_SIZES);
+      if(!im.getAttribute('srcset') && !im.getAttribute('src')) im.setAttribute('src', src);
+    }
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        var c=e.target;
+        if(e.isIntersecting){ if(!T.get(c)) T.set(c, setTimeout(function(){ T.delete(c); if(!document.hidden) warm(c); io.unobserve(c); }, 1000)); }
+        else { var t=T.get(c); if(t){ clearTimeout(t); T.delete(c); } }
+      });
+      if(left<=0) io.disconnect();
+    },{threshold:.5});
+    var seen=typeof WeakSet==='function'?new WeakSet():null, q=0;
+    function scan(){ q=0; if(left<=0 || !seen) return;
+      [].forEach.call(document.querySelectorAll('.bunny[data-rid]'), function(c){ if(!seen.has(c)){ seen.add(c); io.observe(c); } }); }
+    scan();
+    if('MutationObserver' in window) new MutationObserver(function(){ if(!q && left>0) q=setTimeout(scan, 400); })
+      .observe(document.body,{childList:true,subtree:true});
+  })();
 })();
 
 (function(){
