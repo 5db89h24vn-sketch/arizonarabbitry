@@ -252,6 +252,27 @@
       A rabbit on a plan stays on the front page until it is paid off,
       then three days, like a sale.
 
+   ── TWO RABBITS RESERVED TOGETHER, NOT ON A PLAN (7 Dec 2026, your words:
+      "both of these rabbits will be purchased as a pair", "Ginger will
+      receive the 20% discount", "I still want it to look like a standard
+      reservation and not be hidden", and inside each one "how they were
+      purchased and what benefits the buyers got from purchasing both and
+      how much they saved"): reserve both as usual, then on EACH
+      set      pairWith: "Ginger"          the other rabbit's name
+      and on the one that takes the 20%
+      set      pairOff:  20
+      When a deposit moved from another rabbit (your words: "The
+      reservation for Poppy's seed was swapped to Ginger"), on the one it
+      moved to
+      set      depositFrom: "Poppyseed"   depositMovedOn: "2026-12-07"
+      and set the first rabbit back to available. A deposit's amount:
+      set      deposit: 50
+      Both cards stay normal reserved cards. Each record says "Reserved as
+      a pair" (the other one, linked), "Pair saving" (both together, the
+      saving, which one took the 20%, its price before and after) and
+      "Deposit" (or "Deposit from" the rabbit it moved from). Prices come
+      from price: never typed twice.
+
    ── TWO RABBITS, ONE PLAN, AS A PAIR (31 Oct 2026, your words: "Marshmallow
       was taken by the same person who is currently paying for honey ... add
       both of them with separate meters in just one single listing ... Honey,
@@ -1970,14 +1991,18 @@ const RABBITS = [
     dob:     "2026-11-05",
     listedOn: "2026-12-05",
     ready:   "",
-    status:  "available",
-    reservedOn: "",
+    status:  "reserved",                       /* his words, 2:57pm 7 Dec 2026: "They also pledged another $50 for sunflower" and "both of these rabbits will be purchased as a pair" */
+    reservedOn: "2026-12-07",
+    deposit: 50,
+    pairWith: "Ginger",
+    seenOn:  "2026-12-07",                     /* the same message: "They saw both rabbits today" (the day only, never an hour or a name) */
+    planPickup: "2026-12-14",                  /* the same message: "They are planning to purchase in roughly a week when their supplies arrive" */
     soldOn:  "",
     ear:     "",
     weights: [],
     photo:   "photos/sunflower.jpg",
     opensAt: "2026-12-05T18:00:00-07:00",
-    feature: true,
+    /* feature: true came off on 7 Dec 2026 when Sunflower was reserved with Ginger: by the rule of 27 Sept the lead passes to the dearest rabbit available (Snickerdoodle, $450). */
     note:    "My top pick of this litter, and my favorite of all the babies I have raised. The fluffiest of the three, white with soft orange patches, and gentle and calm when handled."
   },
 
@@ -2002,8 +2027,15 @@ const RABBITS = [
     dob:     "2026-11-05",
     listedOn: "2026-12-05",
     ready:   "",
-    status:  "available",
-    reservedOn: "",
+    status:  "reserved",                       /* his words, 2:57pm 7 Dec 2026: "The reservation for Poppy's seed was swapped to Ginger ... with Ginger as final swap" */
+    reservedOn: "2026-12-07",
+    deposit: 50,
+    depositFrom: "Poppyseed",                  /* the $50 first put down on Poppyseed (reserved 5 Dec), moved here 7 Dec */
+    depositMovedOn: "2026-12-07",
+    pairWith: "Sunflower",                     /* "both of these rabbits will be purchased as a pair" */
+    pairOff: 20,                               /* "Ginger will receive the 20% discount" (the pair rule: 20% off a second rabbit) */
+    seenOn:  "2026-12-07",                     /* "They saw both rabbits today" */
+    planPickup: "2026-12-14",                  /* "They are planning to purchase in roughly a week when their supplies arrive" */
     soldOn:  "",
     ear:     "",
     weights: [],
@@ -2076,6 +2108,7 @@ const RABBITS = [
     opensAt: "2026-11-25T18:00:00-07:00",
     /* feature: true came off at 4:03pm 27 Nov 2026, when Snickerdoodle was reserved: the lead passes to Sprinkles ($420), the dearest rabbit available (rule of 27 Sept). */
     /* feature: true, restored 30 Nov 2026, came off on 4 Dec 2026 when Sunflower ($475) was listed: by the rule of 27 Sept the lead passes to the dearest rabbit available. */
+    feature: true,                             /* restored 7 Dec 2026: Sunflower reserved with Ginger, so the dearest rabbit available leads again (rule of 27 Sept) */
     note:    "A warm fawn coat with blue-grey ears, and the only clear white mark on the forehead in the litter."
   },
 
@@ -2263,12 +2296,8 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "reserved",
-    reservedOn: "2026-12-05",                  /* his words, 8:08am 5 Dec 2026: "I want you to mark Poppy seed as reserved" */
-    visitOn:  "2026-12-07",                    /* his words, 8:22am 5 Dec 2026: "on the Monday that they will be visiting it" (the buyer confirmed the Monday visit) */
-    visitPart: "afternoon",                    /* only the part of the day is kept, never an hour */
-    planPickup:   "2026-12-14",                /* the buyer's "Between 14th and 16th" (his words, 8:22am: "it's getting picked up between that date range they said") */
-    planPickupTo: "2026-12-16",
+    status: "available",                       /* his words, 2:57pm 7 Dec 2026: "The reservation for Poppy's seed was swapped to Ginger" (reserved 5 Dec; the deposit moved to Ginger 7 Dec) */
+    reservedOn: "",
     soldOn: "",
     ear:    "",
     weights: [],
