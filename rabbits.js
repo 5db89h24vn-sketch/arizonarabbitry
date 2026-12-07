@@ -313,6 +313,14 @@
       grows a day at a time. For a visit before it goes home
       set      visitOn: "2026-12-07"  visitPart: "afternoon"
       shown as "Visit planned Mon 7 Dec, afternoon" until the day passes.
+      WHEN THE BUYER HAS SEEN IT IN PERSON (6 Dec 2026, your words on
+      Marigold: "they were able to see it today" and "Make sure you mark
+      that they saw it today in person"): on a reserved rabbit
+      set      seenOn: "2026-12-06"           the day they saw it
+      The record then says "Seen in person Sun 6 Dec", above the pickup
+      days. The day only: never an hour, never a name. Type it on your
+      word alone: a planned visit (visitOn) never turns into this by
+      itself, because a visit that was planned may not have happened.
 
    ── WHERE A PHOTO WAS TAKEN (26 Nov 2026, your words: "photo taken how many
       days ago with the exact date of when it was taken and the location of
@@ -2025,8 +2033,11 @@ const RABBITS = [
     dob:     "2026-11-05",
     listedOn: "2026-12-05",
     ready:   "",
-    status:  "available",
-    reservedOn: "",
+    status:  "reserved",                       /* his words, 3:37pm 6 Dec 2026: "Marigold was just spoken for and had the $50 deposit put down on it" */
+    reservedOn: "2026-12-06",
+    seenOn:  "2026-12-06",                     /* the same message: "they were able to see it today" and "Make sure you mark that they saw it today in person" (the day only, never an hour or a name) */
+    planPickup:   "2026-12-11",                /* the same message: "Projected pick up between the 11th and the 12th" */
+    planPickupTo: "2026-12-12",
     soldOn:  "",
     ear:     "",
     weights: [],
