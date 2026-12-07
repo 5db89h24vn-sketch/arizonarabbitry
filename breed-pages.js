@@ -38,7 +38,7 @@
       var breed=sec.getAttribute('data-breed-kind'),rs=records.filter(function(r){return catalog||r.breed===breed;}),ready=rs.filter(function(r){return !locked(r);}),future=rs.filter(locked);
       sec.hidden=!catalog&&breed!==data.breed&&!rs.length;
       var prices=ready.map(rules.priceOf),summary=words.none;
-      if(prices.length){var lo=Math.min.apply(null,prices),hi=Math.max.apply(null,prices);summary=words.count.replace('%d',ready.length)+' · $'+lo+(lo!==hi?words.to+'$'+hi:'');}
+      if(prices.length){var lo=Math.min.apply(null,prices),hi=Math.max.apply(null,prices);summary=(ready.length===1&&words.count1?words.count1:words.count.replace('%d',ready.length))+' · $'+lo+(lo!==hi?words.to+'$'+hi:'');}
       sec.querySelector('[data-breed-summary]').textContent=summary;
       [[sec.querySelector('[data-breed-ready]'),ready,false],[sec.querySelector('[data-breed-future]'),future,true]].forEach(function(row){
         row[0].replaceChildren.apply(row[0],row[1].map(function(r){return card(r,row[2]);}));

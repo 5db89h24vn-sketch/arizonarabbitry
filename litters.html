@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 <meta property="og:image" content="https://arizonarabbits.com/img/og.jpg?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Arizona Rabbits, hand-raised in Tucson, temperament first. Marshmallow, a white Holland Lop cross, sitting on pale sand with a soft green plant behind her, beside the name.">
+<meta property="og:image:alt" content="Arizona Rabbits, hand-raised in Tucson, temperament first. A blue tort Holland Lop sitting on pale sand with a soft green plant behind it, beside the name.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Every litter, with the photo taken the day they were born">
 <meta name="twitter:description" content="A dated record of every litter raised at Arizona Rabbits in Tucson: the photo from the day each one was born, and the ones after as they grow, each with the date it was taken.">
@@ -2962,14 +2962,14 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   function num(n){return n<=10?W[n]:String(n);}
   function names(list){ var f=document.createDocumentFragment(); list.forEach(function(r,i){ if(i) f.appendChild(document.createTextNode(i===list.length-1?(ES?' y ':' and '):', '));
     var a=document.createElement('a'); a.className='xlink'; a.href=BASE+addr.get(r); a.textContent=r.name; f.appendChild(a); }); return f; }
-  var t=ES?('De los '+kits.length+' gazapos de las últimas tres camadas, '+fast.length+(matured?' encontraron hogar en cuatro semanas o menos desde que se publicaron':' ya tienen hogar')+(med===0?', la mitad el mismo día':med<=1?', la mitad a más tardar al día siguiente':med<=7?', la mitad en una semana o menos':'')+(later?'; '+num(later)+' más tarde':'')+'.')
-         :('Of the last three litters’ '+kits.length+' kits, '+fast.length+(matured?' found homes within four weeks of being listed':' already have homes')+(med===0?', half of them the same day':med<=1?', half of them by the next day':med<=7?', half of them within a week':'')+(later?'; '+num(later)+' later':'')+'.');
+  var t=ES?('De los '+kits.length+' conejos de tres camadas recientes, '+fast.length+(matured?' encontraron hogar en cuatro semanas o menos desde que se publicaron':' ya tienen hogar')+(med===0?', la mitad el mismo día':med<=1?', la mitad a más tardar al día siguiente':med<=7?', la mitad en una semana o menos':'')+(later?'; '+num(later)+' más tarde':'')+'.')
+         :('Of the '+kits.length+' rabbits in three recent litters, '+fast.length+(matured?' found homes within four weeks of being listed':' already have homes')+(med===0?', half of them the same day':med<=1?', half of them by the next day':med<=7?', half of them within a week':'')+(later?'; '+num(later)+' later':'')+'.');
   el.textContent=t;
   if(kept.length){ el.appendChild(document.createTextNode(' ')); el.appendChild(names(kept)); el.appendChild(document.createTextNode(ES?(kept.length>1?' se quedan aquí.':' se queda aquí.'):(kept.length>1?' stay here.':' stays here.'))); }
   if(open.length&&open.length<=3){ el.appendChild(document.createTextNode(' ')); el.appendChild(names(open)); el.appendChild(document.createTextNode(ES?(open.length>1?' siguen buscando hogar.':' sigue buscando hogar.'):(open.length>1?' are still looking.':' is still looking.'))); }
   else if(open.length) el.appendChild(document.createTextNode(ES?(' '+open.length+' siguen buscando hogar.'):(' '+open.length+' are still looking.')));
   if(ready.length){ el.appendChild(document.createTextNode(' ')); var ra=document.createElement('a'); ra.className='xlink'; ra.href=ES?'es.html#available':'/#available';
-    ra.textContent=ES?(ready.length+'\u00a0'+(ready.length>1?'están listos':'está listo')+'\u00a0ahora'):(ready.length+'\u00a0'+(ready.length>1?'are ready':'is ready')+'\u00a0now'); el.appendChild(ra); el.appendChild(document.createTextNode('.')); }
+    ra.textContent=ES?(ready.length+'\u00a0de ellos '+(ready.length>1?'están listos':'está listo')+'\u00a0ahora'):(ready.length+'\u00a0of them '+(ready.length>1?'are ready':'is ready')+'\u00a0now'); el.appendChild(ra); el.appendChild(document.createTextNode('.')); }
   el.hidden=false;
 })();
 </script>
@@ -3073,7 +3073,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       var body=a.querySelector('.litter-body'); if(!body) return;
       var kits=RABBITS.filter(function(r){ return r&&r.dob===born; }), cls, text;
       if(kits.length){ var n=kits.filter(function(r){ return r.status==='available'; }).length, kp=kits.some(function(r){ return r.status==='kept'; });
-        cls=n?'open':'hold'; text=n?n+' available':(kp?'None for sale':'All reserved'); }
+        cls=n?'open':'hold'; text=n?n+' available':(kp?'None for sale':(kits.some(function(r){ return r.status==='reserved'; })?'All reserved':'All went home')); }   /* (6 Dec 2026) reserved only while one is waiting to be picked up */
       else{ var h=((a.querySelector('h2')||{}).textContent||'').replace(/\s+/g,' ').trim(),
           m=/\b(\w+) alive\b/i.exec(h)||/\bvive[n]? (\w+)/i.exec(h)||/\b(\w+) (?:estaban )?vivos?\b/i.exec(h)||/\b(\w+) raised\b/i.exec(h)||/^(\w+) born\b/i.exec(h)||/\bsobrevivieron (\w+)/i.exec(h)||/^Nacieron (\w+)/i.exec(h);
         var w=m?m[1].toLowerCase():'', c=/^\d+$/.test(w)?+w:(LCW[w]||0), esL=document.documentElement.lang==='es'; cls='wait';
@@ -3190,9 +3190,9 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
     function joinUnits(s){ return String(s).replace(/(\d+) (?=(?:day|week|month|year))/g,'$1\u00a0').replace(/ old$/,'\u00a0old'); }
     function ageAt(dob,when){
       if(!dob||!when) return '';
-      var a=Date.parse(dob+'T00:00:00'), b=Date.parse(when+'T00:00:00');
+      var a=Date.parse(dob+'T00:00:00Z'), b=Date.parse(when+'T00:00:00Z');   /* (6 Dec 2026) whole days in UTC: a local midnight is an hour short across a clock change */
       if(isNaN(a)||isNaN(b)||b<a) return '';
-      var d=Math.floor((b-a)/86400000);
+      var d=Math.round((b-a)/86400000);
       if(d===0) return 'the day it was born';
       if(d<14)  return d+(d===1?' day old':' days old');
       if(d<56){
@@ -3201,7 +3201,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
                (rem?(', '+rem+' day'+(rem===1?'':'s')):'')+' old';
       }
       var A=new Date(a), B=new Date(b);
-      var mo=(B.getFullYear()-A.getFullYear())*12+(B.getMonth()-A.getMonth())-(B.getDate()<A.getDate()?1:0);
+      var mo=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth())-(B.getUTCDate()<A.getUTCDate()?1:0);
       if(mo<12){
         var h=Math.round(d/30.44*2)/2; if(h>11.5) h=11.5;
         var whole=Math.floor(h);
