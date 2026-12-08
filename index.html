@@ -776,6 +776,8 @@ html[data-sz="larger"] .hero-media>.hero-go>.hero-chip:not(.sale){position:stati
 }
 @media(min-width:981px){html:not([data-sz="larger"]) .hero-media>.hero-go>.hero-chip:not(.sale){position:absolute;left:10px;bottom:8px;min-height:30px;padding:3px 11px;box-shadow:var(--lift-photo)}}
 
+@container (max-width:333.98px){html[lang="es"] .hero-media>.hero-go>#heroWaitlistLabel.hero-chip{position:static;left:auto;bottom:auto;min-height:30px;padding:3px 11px;box-shadow:none}}
+
 @media(max-width:980px){
   .hero .hero-media>.photo-chips .look-chip,.hero .hero-media>.photo-chips .lang-chip,.hero .hero-media>.photo-chips .size-chip,
   .hero .hero-media>.photo-chips.say .look-chip,.hero .hero-media>.photo-chips.say .lang-chip,.hero .hero-media>.photo-chips.say .size-chip,
@@ -6609,12 +6611,13 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       if(!bl||!vGrow||!pa||bl.parentNode!==vGrow.parentNode||pa.parentNode!==vGrow.parentNode) return null;
       famCard=document.createElement('div'); famCard.className='vfam-card'; bl.parentNode.insertBefore(famCard,bl); famCard.appendChild(bl); famCard.appendChild(pa); famCard.appendChild(vGrow); return famCard; }
     function matesHTML(r){ if(!r||!r.dob||!r.mother) return '';
-      var ES=document.documentElement.lang==='es', on={available:1,reserved:1};
+      var ES=document.documentElement.lang==='es', on={available:1,reserved:2,adopted:3,sold:3};   /* (Stage LM, 8 Dec 2026, owner 3:29pm: "Why doesn't it show all of the litter mates?") the whole litter: still here first, then the ones that found a home */
       var m=RABBITS.filter(function(x){ return x&&x!==r&&x.name!==r.name&&x.dob===r.dob&&x.mother===r.mother&&on[x.status]; });
+      m=m.map(function(x,i){ return [on[x.status],i,x]; }).sort(function(a,b){ return a[0]-b[0]||a[1]-b[1]; }).map(function(a){ return a[2]; });
       if(!m.length) return '';
       var open=r.status==='available'&&m.some(function(x){ return x.status==='available'; });
       return '<div class="vmates"><p class="vmates-h"><b>'+(ES?'Sus hermanos de camada':'Its littermates')+'</b>'+(open?(' <span>'+(ES?'Si se lleva dos y paga completo, el segundo tiene un 20% de descuento.':'Take two, paid in full, and the second is 20% off.')+'</span>'):'')+'</p>'+
-        '<div class="vmates-row">'+m.map(function(x){ return '<a class="vmate" href="#r-'+esc(addrOf(x))+'"><span class="vmate-f" aria-hidden="true">'+faceImg(x,44)+'</span><span class="vmate-n">'+esc(x.name)+'</span>'+(x.status==='reserved'?'<span class="vmate-s">'+(ES?'Reservado':'Reserved')+'</span>':'')+'</a>'; }).join('')+'</div></div>'; }
+        '<div class="vmates-row">'+m.map(function(x){ return '<a class="vmate" href="#r-'+esc(addrOf(x))+'"><span class="vmate-f" aria-hidden="true">'+faceImg(x,44)+'</span><span class="vmate-n">'+esc(x.name)+'</span>'+(x.status==='reserved'?'<span class="vmate-s">'+(ES?'Reservado':'Reserved')+'</span>':on[x.status]===3?'<span class="vmate-s">'+(ES?'Encontró hogar':'Found a home')+'</span>':'')+'</a>'; }).join('')+'</div></div>'; }
     function paintTags(list,inAbout){
       if(!vTags) return;
       var home=inAbout?(pedCardEl()||vAboutPanel):(vMeta&&vMeta.parentNode);
