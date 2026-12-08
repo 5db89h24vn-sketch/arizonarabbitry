@@ -10120,7 +10120,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   window.__kickerMarks = marks;   // for the checks only
 })();</script>
 
-<div class="qlook litsheet" id="litSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lsName"><div class="qlook-card"><div class="ql-bar" aria-hidden="true"></div><button type="button" class="ql-x" id="lsX">&#215;</button><div class="ls-pics"><div class="ql-strip" id="lsStrip"></div><button type="button" class="ls-arr l" id="lsPrev" hidden><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="ls-arr r" id="lsNext" hidden><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="ql-dots" id="lsDots" aria-hidden="true"></div><div class="ql-body"><h3 class="ql-name" id="lsName"></h3><p class="ql-meta" id="lsMeta"></p><p class="ls-sub" id="lsSub"></p><p class="ls-ready" id="lsReady"></p><p class="ls-why" id="lsWhy"></p><p class="ls-wait" id="lsWait" hidden></p><div class="ls-acts"><button type="button" class="btn btn-primary" id="lsAlert" aria-haspopup="dialog"></button><a class="chip ls-page" id="lsPage" href="es-litters.html"></a></div></div></div></div>
+<div class="qlook litsheet" id="litSheet" hidden role="dialog" aria-modal="true" aria-labelledby="lsName"><div class="qlook-card"><div class="ql-bar" aria-hidden="true"></div><button type="button" class="ql-share" id="lsShare" hidden><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span class="sr-only" id="lsShareSaid" role="status"></span></button><button type="button" class="ql-x" id="lsX">&#215;</button><div class="ls-pics"><div class="ql-strip" id="lsStrip"></div><button type="button" class="ls-arr l" id="lsPrev" hidden><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><button type="button" class="ls-arr r" id="lsNext" hidden><svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg></button></div><div class="ql-dots" id="lsDots" aria-hidden="true"></div><div class="ql-body"><h3 class="ql-name" id="lsName"></h3><p class="ql-meta" id="lsMeta"></p><p class="ls-sub" id="lsSub"></p><p class="ls-ped" id="lsPed" hidden></p><p class="ls-ready" id="lsReady"></p><p class="ls-why" id="lsWhy"></p><p class="ls-wait" id="lsWait" hidden></p><div class="ls-acts"><button type="button" class="btn btn-primary" id="lsAlert" aria-haspopup="dialog"></button><a class="chip ls-page" id="lsPage" href="es-litters.html"></a></div></div></div></div>
 <div class="qlook alsheet" id="alertSheet" hidden role="dialog" aria-modal="true" aria-labelledby="alT"><div class="qlook-card"><div class="ql-bar" aria-hidden="true"></div><button type="button" class="ql-x" id="alX">&#215;</button><div class="al-body"><h3 class="al-t" id="alT"></h3><p class="al-s" id="alS"></p><div id="alFormBox"></div><p class="al-ok" id="alOk" hidden></p><p class="al-kept" id="alKept" hidden></p></div></div></div>
 <div class="qlook" id="qlook" hidden role="dialog" aria-modal="true" aria-labelledby="qlName"><div class="qlook-card"><div class="ql-bar" aria-hidden="true"></div><button type="button" class="ql-x" id="qlX" aria-label="Cerrar">&#215;</button><div class="ql-strip" id="qlStrip"></div><div class="ql-dots" id="qlDots" aria-hidden="true"></div><div class="ql-body"><div class="ql-head"><h3 class="ql-name" id="qlName"></h3><span class="ql-price" id="qlPrice"></span></div><p class="ql-meta" id="qlMeta"></p><p class="ql-note" id="qlNote"></p><p class="ql-more"><a class="chip" id="qlMore" href="#available">El anuncio<i class="chev" aria-hidden="true"></i></a></p></div></div></div>
 
@@ -11131,6 +11131,81 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
     if(canShare){ navigator.share({title:title,url:url}).then(function(){},function(e){ if(e&&e.name==='AbortError') return; copy(); }); return; }
     copy();
   });
+})();</script>
+<style id="litter-share-css">
+
+.qlook .ql-share{position:sticky;top:10px;margin:10px 62px -54px auto;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--lift-photo);transition:border-color .15s,color .15s,transform .12s ease-out}
+.qlook .ql-share[hidden]{display:none}
+.qlook .ql-share:active{transform:scale(.94)}
+@media(hover:hover){.qlook .ql-share:hover{border-color:var(--brick);color:var(--brick)}}
+.qlook .ql-share svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.qlook .ql-share .tick{display:none}.qlook .ql-share.done .tick{display:block}.qlook .ql-share.done .glyph{display:none}
+
+.ls-ped{margin:8px 0 0}.ls-ped[hidden]{display:none}.ls-ped .ls-ped-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.ls-ped-k{font-size:14px;font-weight:600;color:var(--ink-faint);margin-right:2px}
+.vped-go{margin:4px 0 0}.vped-go[hidden]{display:none}
+</style>
+<script id="litter-share">(function(){
+  var b=document.getElementById('lsShare'), said=document.getElementById('lsShareSaid'), pg=document.getElementById('lsPage'), nm=document.getElementById('lsName');
+  if(!b||!pg||!nm) return;
+  var es=document.documentElement.lang==='es';
+  var canShare=!!navigator.share, canCopy=!!(navigator.clipboard&&navigator.clipboard.writeText);
+  if(!canShare&&!canCopy) return;
+  b.setAttribute('aria-label',es?'Compartir esta camada':'Share this litter'); b.hidden=false;
+  b.addEventListener('click',function(){
+    var m=/#(L\d{4}-\d{2}-\d{2})$/.exec(pg.getAttribute('href')||''); if(!m) return;
+    var url='https://arizonarabbits.com/'+(es?'es-litters':'litters')+'#'+m[1], who=(nm.textContent||'').trim(), title=(who?(es?('Camada de '+who):(who+' litter')):(es?'Una camada':'A litter'))+' · Arizona Rabbits';
+    function copied(t){ b.classList.add('done'); said.textContent=t; setTimeout(function(){ b.classList.remove('done'); said.textContent=''; },1800); }
+    function copy(){ if(!canCopy) return; navigator.clipboard.writeText(url).then(function(){ copied(es?'Enlace copiado':'Link copied'); },function(){ said.textContent=es?'No se pudo copiar el enlace':'Could not copy the link'; }); }
+    if(canShare){ navigator.share({title:title,url:url}).then(function(){},function(e){ if(e&&e.name==='AbortError') return; copy(); }); return; }
+    copy();
+  });
+})();</script>
+<script id="pedigree-reach">(function(){
+  var D=document, es=D.documentElement.lang==='es';
+  function subjects(){ try{ return typeof window.__pedSubjects==='function'?window.__pedSubjects():[]; }catch(e){ return []; } }
+  function hrefFor(key,name){ var L=subjects(), i;
+    for(i=0;i<L.length;i++) if(L[i].kind==='p'&&L[i].id===key) return '#ped-p-'+key;
+    for(i=0;i<L.length;i++) if(L[i].kind==='r'&&name&&L[i].name===name) return '#ped-r-'+L[i].id;
+    return ''; }
+  function chip(href,text){ var a=D.createElement('a'); a.className='chip'; a.href=href; a.textContent=text; var i=D.createElement('i'); i.className='chev'; i.setAttribute('aria-hidden','true'); a.appendChild(i); return a; }
+  function litter(){
+    var sh=D.getElementById('litSheet'), box=D.getElementById('lsPed'), sub=D.getElementById('lsSub'); if(!sh||!box||!sub||sh.hidden) return;
+    box.textContent=''; box.hidden=true;
+    var tiles=sub.querySelectorAll('a.parent[data-parent]'), links=[];
+    [].forEach.call(tiles,function(t,ix){ var key=t.getAttribute('data-parent'), b=t.querySelector('b'), small=t.querySelector('small');
+      var mom=small?/mother|madre/i.test(small.textContent):(ix===0), h=hrefFor(key,b?b.textContent.trim():'');
+      if(h){ var c=chip(h,mom?(es?'Madre':'Mother'):(es?'Padre':'Father')); c.setAttribute('aria-label',mom?(es?'Pedigrí de la madre':'Mother’s pedigree'):(es?'Pedigrí del padre':'Father’s pedigree')); links.push(c); } });
+    if(!links.length) return;
+    var row=D.createElement('span'); row.className='ls-ped-row'; var k=D.createElement('b'); k.className='ls-ped-k'; k.textContent=es?'Pedigríes':'Pedigrees'; row.appendChild(k); links.forEach(function(a){ row.appendChild(a); });   /* (owner 10:53am: conserve vertical space) one row of chips, no sentence */
+    box.appendChild(row); box.hidden=false; }
+  function openAbout(){   /* the Pedigree card sits in the listing's About panel, closed by default: open it the site's own way (its opener); #viewerPed is display:contents, so its card (.vped-card) is what scrolls into view */
+    var pan=D.getElementById('viewerAboutPanel'); if(!pan||!pan.hidden) return;
+    var o=['viewerAbout','viewerAbout2'].map(function(i){ return D.getElementById(i); }).filter(function(e){ return e&&!e.hidden&&e.getClientRects().length; })[0];
+    if(o) o.click(); }
+  function listing(){
+    var ped=D.getElementById('viewerPed'), mix=D.getElementById('viewerMix'); if(!ped||!mix) return;
+    var go=D.getElementById('viewerPedGo');
+    if(!go){ go=D.createElement('p'); go.className='vped-go'; go.id='viewerPedGo';
+      var b=D.createElement('button'); b.type='button'; b.className='chip'; b.textContent=es?'Ver el pedigrí':'See the pedigree';
+      var i=D.createElement('i'); i.className='chev'; i.setAttribute('aria-hidden','true'); b.appendChild(i);
+      b.addEventListener('click',function(){ var p=D.getElementById('viewerPed'); if(!p||p.hidden) return; openAbout();
+        var f=p.querySelector('details.ped-fold'); if(f&&!f.open){ var sm=f.querySelector('summary'); if(sm) sm.click(); else f.open=true; }
+        setTimeout(function(){ ((p.closest&&p.closest('.vped-card'))||p).scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },420); });   /* after the About panel's own opening scroll settles */
+      go.appendChild(b); }
+    var after=D.getElementById('viewerPedFull'); after=(after&&after.parentNode===mix.parentNode)?after:mix;
+    if(go.previousSibling!==after) after.parentNode.insertBefore(go,after.nextSibling);
+    go.hidden=!!(ped.hidden||!ped.textContent.trim());
+    var f=ped.querySelector('details.ped-fold[open]');   /* opened by a pedigree link (#ped-...): bring it into view once */
+    if(f&&!ped._seen){ ped._seen=1; setTimeout(function(){ try{ openAbout(); setTimeout(function(){ ((ped.closest&&ped.closest('.vped-card'))||ped).scrollIntoView({block:'start'}); },60); }catch(e){} },60); }
+    if(!f) ped._seen=0; }
+  function start(){
+    try{ var sh=D.getElementById('litSheet'), sub=D.getElementById('lsSub');
+      if(sh&&'MutationObserver' in window){ var mo=new MutationObserver(function(){ litter(); }); mo.observe(sh,{attributes:true,attributeFilter:['hidden']}); if(sub) mo.observe(sub,{childList:true}); }
+      var ped=D.getElementById('viewerPed');
+      if(ped&&'MutationObserver' in window){ var m2=new MutationObserver(function(){ listing(); }); m2.observe(ped,{attributes:true,attributeFilter:['hidden'],childList:true}); }
+      litter(); listing(); }catch(e){}
+  }
+  if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',start); else start();
 })();</script>
 </body>
 </html>
