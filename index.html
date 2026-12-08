@@ -767,6 +767,15 @@ html[data-sz="larger"] .hero-media>.hero-go>.hero-chip:not(.sale){position:stati
   .hero-media>.hero-go>.hero-chip:not(.sale){position:static;min-height:34px;padding:5px 13px;box-shadow:none}
 }
 
+@container (min-width:240px) and (max-width:333.98px){
+  .hero-media>.photo-chips{position:absolute;top:6px;right:6px;margin:0;z-index:2;gap:6px}
+  .hero .hero-media>.photo-chips .look-chip,.hero .hero-media>.photo-chips .lang-chip,.hero .hero-media>.photo-chips .size-chip{min-height:28px;height:28px;padding:0 6px}
+  .hero-media>.hero-go>.hero-chip:not(.sale){position:absolute;left:6px;bottom:3px;min-height:24px;padding:1px 9px;gap:5px;box-shadow:var(--lift-photo)}
+  .hero-media>.hero-go>.hero-chip:not(.sale) b{font-size:13.5px}
+  .hero-media>.hero-go>.hero-chip:not(.sale) small{font-size:11.5px}
+}
+@media(min-width:981px){html:not([data-sz="larger"]) .hero-media>.hero-go>.hero-chip:not(.sale){position:absolute;left:10px;bottom:8px;min-height:30px;padding:3px 11px;box-shadow:var(--lift-photo)}}
+
 @media(max-width:980px){
   .hero .hero-media>.photo-chips .look-chip,.hero .hero-media>.photo-chips .lang-chip,.hero .hero-media>.photo-chips .size-chip,
   .hero .hero-media>.photo-chips.say .look-chip,.hero .hero-media>.photo-chips.say .lang-chip,.hero .hero-media>.photo-chips.say .size-chip,
