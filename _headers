@@ -88,3 +88,12 @@
   Cache-Control: no-store
 /pedigrees/*
   X-Robots-Tag: noindex
+
+# THE PAGES PROJECT'S OWN ADDRESSES (10 Dec 2026, Stage SR). Cloudflare also serves this whole site at
+# arizonarabbitry.pages.dev, and each preview at <version>.arizonarabbitry.pages.dev. Every page there names
+# arizonarabbits.com as its real address, but a search engine could still list the copy. These two rules are
+# Cloudflare's documented way to keep it out; they match those hosts only, never arizonarabbits.com.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

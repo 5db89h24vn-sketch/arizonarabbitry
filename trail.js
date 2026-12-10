@@ -193,9 +193,10 @@
      and are left alone; a link out to another site keeps its own corner arrow (data-leaves). Nothing here asks a question before a
      tap: a dialog on every link is read less each time it appears (Nielsen Norman Group, "Confirmation Dialogs", 2018). ── */
   var PAGES={'/litters':['Litters page','página de camadas'],'/updates':['News page','página de noticias'],'/terms':['Terms page','página de condiciones'],
-             '/changes':['Site changes page','página de cambios'],'/delivery':['Delivery page','página de entrega'],'/which-rabbit':['Which rabbit page','página Qué conejo']};
+             '/changes':['Site changes page','página de cambios'],'/delivery':['Delivery page','página de entrega'],'/which-rabbit':['Which rabbit page','página Qué conejo'],
+             '/phoenix':['Phoenix page','página de Phoenix']};   /* (10 Dec 2026, Stage SR) the Valley page: the home page's delivery answer links it now, beside the delivery page's link */
   var SAID={'/litters':/\blitters\b|\bcamadas\b/i,'/updates':/\bnews\b|\bnoticias\b/i,'/terms':/\bterms\b|\bcondiciones\b/i,'/changes':/site changes|cambios en el sitio/i,
-            '/delivery':/delivery page|página de entrega/i,'/which-rabbit':/which rabbit|qué conejo/i};
+            '/delivery':/delivery page|página de entrega/i,'/which-rabbit':/which rabbit|qué conejo/i,'/phoenix':/\bphoenix\b/i};
   var GOSEL='a.litterlink,a.chip,a.stamp-link,a.stage-lit,a.lsh-end,a.litrow-main,a.corner-page,.doors a,.faq-more a,.privacy a';
   var goT=0, goObs=null;
   function goCss(){
