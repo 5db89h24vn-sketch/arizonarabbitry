@@ -2336,8 +2336,8 @@ const RABBITS = [
     status: "reserved",                        /* his words, 3:55pm 8 Dec 2026, with the payment screenshot: "$50 deposit received for sage!" */
     reservedOn: "2026-12-08",
     deposit: 50,
-    visitOn:  "2026-12-12",                    /* the same message: a visit planned for Saturday (the hour is not kept) */
-    visitPart: "afternoon",                    /* only the part of the day is kept, never an hour */
+    planPickup: "2026-12-12",                  /* the same message planned Saturday; his words, 10:36pm 9 Dec 2026: "Sage is going to be picked up on Saturday" (the hour is not kept) */
+    planPickupPart: "afternoon",               /* only the part of the day is kept, never an hour */
     soldOn: "",
     ear:    "",
     weights: [],
@@ -2513,6 +2513,8 @@ const RABBITS = [
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
     status: "reserved",
     reservedOn: "2026-12-02",   /* his word, 10:37pm 2 Dec 2026: "It's been reserved" */
+    planPickup:   "2026-12-14",                /* his words, 10:38pm 9 Dec 2026: "Espresso will be anywhere between the 14th and the 19th" */
+    planPickupTo: "2026-12-19",
     soldOn: "",
     ear:    "",
     weights: [],
