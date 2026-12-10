@@ -4573,7 +4573,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     return {iso:iso, part:String(f.planPickupPart||'')};
   }
   function pickBarOf(r){
-    if(!r||r.status!=='reserved'||r.wentHome) return null;
+    if(!r||!waitingHome(r)) return null;   /* (Stage PU) reserved, or sold and not yet home */
     var f=planNextOf(r)?r:(planFirstOf(r)||r), a=String(f.planPickup||''), z=String(f.planPickupTo||a), s0=String(r.reservedOn||r.partsFrom||'');
     var ok=/^\d{4}-\d{2}-\d{2}$/; if(!ok.test(a)||!ok.test(z)||!ok.test(s0)||z<a||a<s0) return null;
     var dn=function(x){ return Date.UTC(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10))/864e5; };
@@ -4592,11 +4592,12 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     return es?'Se va a casa cualquier d\u00eda':'Going home any day now';
   }
   function visitOf(r){
-    var v=String((r&&r.visitOn)||''); if(!r||r.status!=='reserved'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||todayISO()>v) return null;
+    var v=String((r&&r.visitOn)||''); if(!r||!waitingHome(r)||!/^\d{4}-\d{2}-\d{2}$/.test(v)||todayISO()>v) return null;
     return {iso:v, part:String(r.visitPart||'')};
   }
+  function waitingHome(r){ return !!r&&(r.status==='reserved'||(r.status==='sold'&&!r.departed&&!r.wentHome)); }
   function seenOf(r){
-    var v=String((r&&r.seenOn)||''); if(!r||r.status!=='reserved'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||todayISO()<v) return null;
+    var v=String((r&&r.seenOn)||''); if(!r||r.status==='available'||r.status==='kept'||!/^\d{4}-\d{2}-\d{2}$/.test(v)||todayISO()<v) return null;   /* (Stage PU) the seen day stays once sold and after it goes home */
     return {iso:v, part:''};
   }
   function pickupSay(o,es,year){
@@ -7396,11 +7397,13 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       }
       var seen=seenOf(r);   /* (6 Dec 2026) the day its buyer saw it in person: the day only, never an hour or a name */
       if(seen) out.push({label:esP?'Visto en persona':'Seen in person',text:pickupSay(seen,esP,false)});
+      else if(waitingHome(r)) out.push({label:esP?'Visto en persona':'Seen in person',text:esP?'Todav\u00eda no':'Not seen'});   /* (Stage PU) */
       var vis=visitOf(r);   /* (5 Dec 2026) a visit before it goes home: the day and the part of the day, never an hour or a name */
       if(vis) out.push({label:esP?'Visita prevista':'Visit planned',text:pickupSay(vis,esP,false)});
       var pkb=pickBarOf(r), ppk=planPickupOf(r);   /* (26 Nov 2026) the day it is expected to go home, the last line of the plan; (5 Dec 2026) with its progress bar */
       if(pkb) out.push({label:esP?'Recogida prevista':'Projected pickup',text:pickRangeSay(pkb,esP),pick:pkb,es:esP});   /* the days in words, the bar under them with the reservation day at its start and the pickup days at its end */
       else if(ppk) out.push({label:esP?'Recogida prevista':'Projected pickup',text:pickupSay(ppk,esP,true)});
+      else if(waitingHome(r)) out.push({label:esP?'Recogida prevista':'Projected pickup',text:esP?'Sin confirmar':'Unknown'});   /* (Stage PU) */
       if(r.ear) out.push({label:'Ear number',text:String(r.ear)});
       var w=lastWeight(r);
       if(w) out.push({label:'Weight',text:weightText(w),iso:w.on||''});
