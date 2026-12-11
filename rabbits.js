@@ -2065,12 +2065,11 @@ const RABBITS = [
     dob:     "2026-11-05",
     listedOn: "2026-12-05",
     ready:   "",
-    status:  "reserved",                       /* his words, 3:37pm 6 Dec 2026: "Marigold was just spoken for and had the $50 deposit put down on it" */
-    reservedOn: "2026-12-06",
+    status:  "adopted",                        /* his words, 3:49pm 11 Dec 2026: "mark Marigold as picked up and sold" */
+    reservedOn: "2026-12-06",                  /* his words, 3:37pm 6 Dec 2026: "Marigold was just spoken for and had the $50 deposit put down on it" */
     seenOn:  "2026-12-06",                     /* the same message: "they were able to see it today" and "Make sure you mark that they saw it today in person" (the day only, never an hour or a name) */
-    planPickup:   "2026-12-11",                /* the same message: "Projected pick up between the 11th and the 12th" */
-    planPickupTo: "2026-12-12",
-    soldOn:  "",
+    soldOn:  "2026-12-11",                     /* the day he said it; the plan of 6 Dec had been "between the 11th and the 12th" */
+    wentHome: "2026-12-11",
     ear:     "",
     weights: [],
     photo:   "photos/marigold.jpg",
@@ -2208,7 +2207,8 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "available",
+    status:  "reserved",                       /* his words, 3:49pm 11 Dec 2026: "Mark cookie as reserved" */
+    reservedOn: "2026-12-11",
     soldOn:  "",
     ear:     "",
     weights: [],
