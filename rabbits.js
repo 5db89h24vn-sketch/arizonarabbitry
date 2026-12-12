@@ -2212,6 +2212,8 @@ const RABBITS = [
     ready:   "",
     status:  "reserved",                       /* his words, 3:49pm 11 Dec 2026: "Mark cookie as reserved" */
     reservedOn: "2026-12-11",
+    planPickup: "2026-12-24",                  /* his words, 8:05am 12 Dec 2026: "cookie will be picked up on Christmas Eve morning" */
+    planPickupPart: "morning",                 /* only the part of the day is kept, never an hour */
     soldOn:  "",
     ear:     "",
     weights: [],
