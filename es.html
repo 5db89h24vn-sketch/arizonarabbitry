@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.f52c2f950c8d.css">
+<link rel="stylesheet" href="/css/site.37d85aee2d63.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -4597,6 +4597,16 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     var x=pickupSay({iso:k.a,part:''},es,false).split(' '), y=pickupSay({iso:k.z,part:''},es,false).split(' ');
     return x[0]+' '+x[1]+(x[2]!==y[2]?' '+x[2]:'')+(es?' a ':' to ')+y.join(' ')+(k.part?pickupSay({iso:k.z,part:k.part},es,false).slice(y.join(' ').length):'');
   }
+  function homeInSay(r){
+    var k=pickBarOf(r); if(!k||k.past) return '';
+    var es=(document.documentElement.lang||'').slice(0,2)==='es', NB='\u00A0', n=k.left,
+        dn=function(x){ return Date.UTC(+x.slice(0,4),+x.slice(5,7)-1,+x.slice(8,10))/864e5; }, m=n+dn(k.z)-dn(k.a);
+    if(n<0||(n===0&&m>0)) return es?'A casa cualquier'+NB+'d\u00eda':'Home any day'+NB+'now';
+    if(n===0) return es?'A casa'+NB+'hoy':'Home'+NB+'today';
+    if(m>n) return es?('A casa en '+n+' a '+m+NB+'d\u00edas'):('Home in '+n+' to '+m+NB+'days');
+    if(n===1) return es?'A casa'+NB+'ma\u00f1ana':'Home'+NB+'tomorrow';
+    return es?('A casa en '+n+NB+'d\u00edas'):('Home in '+n+NB+'days');
+  }
   function pickLeftSay(k,es){
     if(k.left>1) return es?('Faltan '+k.left+' d\u00edas'):(k.left+' days to go');
     if(k.left===1) return es?'Falta 1 d\u00eda':'1 day to go';
@@ -4924,6 +4934,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var stLabel=stWord+(stDate?' '+stDate:'');
       var stHTML=esc(stWord);
       var stMeta=stDate?'<p class="plan-meta state-meta">'+esc(stWord)+' <span class="pd">'+esc(stDate).replace(' ','\u00A0')+'</span></p>':'';
+      var hIn=homeInSay(r); if(hIn&&stLabel){ stMeta='<p class="plan-meta state-meta home-in homemark">'+esc(hIn)+'</p>'; }   /* (Stage HC) */
       if(r.partsFrom&&!r.paidOff&&r.status!=='available') stLabel='';
       if(typeof locked==='function'&&locked(r)){ var lkm=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(r.opensAt), lkh=+lkm[4], lkt=new Date().toLocaleDateString('en-CA',{timeZone:'America/Phoenix'})===lkm[1]+'-'+lkm[2]+'-'+lkm[3];
         stLabel='Opens '+(lkt?'today':(+lkm[3])+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+lkm[2]-1])+' at '+((lkh%12)||12)+(lkm[5]!=='00'?':'+lkm[5]:'')+(lkh<12?' AM':' PM'); }   /* (Round 193, candidate 2) the label in English, which the Spanish page's patterns translate */
