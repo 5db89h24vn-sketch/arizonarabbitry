@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.a0508dd610ba.css">
+<link rel="stylesheet" href="/css/site.244a74742734.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -7204,11 +7204,10 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       paintPedFull(sets.length===1?ench:null);
       vMix.hidden=!sets.length; vMix.removeAttribute('data-go'); if(!sets.length){ vMix.removeAttribute('aria-label'); return; }
       var ES=document.documentElement.lang==='es';
-      function one(z,pair){ var o=mixOne(z.parts), active=!!(goTo&&z.rabbit), tag=active?'button':'span';
-        var go=active?('<span class="vmix-go">'+(ES?'Padres':'Parents')+' · '+esc(z.name)+'</span>'):'';
-        return '<'+tag+(active?' type="button" data-mix-rabbit="'+esc(addrOf(z.rabbit))+'" aria-label="'+esc((ES?'Padres de ':'Parents of ')+z.name+'. '+mixSay(z.parts))+'"':'')+
-          ' class="'+(pair?'vmix-one ':'')+(active?'vmix-link':'vmix-static')+'" style="--mixcols:'+o.cols+'">'+
-          (pair?'<span class="vmix-who">'+esc(z.name)+'</span>':'')+o.bar+'<span class="vmix-k">'+o.key+go+'</span></'+tag+'>'; }
+      function one(z,pair){ var o=mixOne(z.parts), r0=z.rabbit, active=!!(goTo&&r0&&(r0.mother||r0.father));   /* (Stage FA, owner 1:17pm 12 Dec: a quick button for the parents on every rabbit, "more like a button") */
+        var go=active?('<button type="button" class="chip vmix-gochip" data-mix-rabbit="'+esc(addrOf(r0))+'" aria-label="'+esc((ES?'Padres de ':'Parents of ')+z.name)+'">'+(ES?'Padres':'Parents')+'<i class="chev" aria-hidden="true"></i></button>'):'';
+        return '<span class="'+(pair?'vmix-one ':'')+'vmix-static'+(z.parts.length===1?' vmix-solo':'')+'" style="--mixcols:'+o.cols+'">'+
+          (pair?'<span class="vmix-who">'+esc(z.name)+'</span>':'')+o.bar+'<span class="vmix-k">'+o.key+go+'</span></span>'; }
       if(sets.length===1){ var o=mixOne(sets[0].parts); vMix.style.setProperty('--mixcols',o.cols); vMix.innerHTML=one(sets[0],false); }
       else { vMix.classList.add('vmix-pair'); vMix.innerHTML='<span class="vmix-two">'+sets.map(function(z){ return one(z,true); }).join('')+'</span>'; }
       vMix.setAttribute('aria-label',(ES?'Ascendencia: ':'Ancestry: ')+sets.map(function(z){ return z.name; }).join(ES?' y ':' and '));
@@ -7217,8 +7216,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function pureFrom(r,b){ if(typeof PARENTS==='undefined'||!r) return false; var a=mixOf(r.mother,0), d=mixOf(r.father,0);
       return !!(a&&d&&Object.keys(a).length===1&&Object.keys(d).length===1&&a[b]===1&&d[b]===1); }
     function paintMix(r,w){ if(!w){ var p1=mixFor(r);
-        if(!p1){ var pb=pureParts(r&&r.breed), ps=pb&&pedForRabbit(r); if(pb&&pedFull(ps)){ paintMixSets([{name:r.name,parts:pb}],false,{breed:pb[0][0]}); return; }
-          if(pb&&pureFrom(r,pb[0][0])){ paintMixSets([{name:r.name,parts:pb}],false,null); return; } }
+        if(!p1){ var pb=pureParts(r&&r.breed), ps=pb&&pedForRabbit(r); if(pb&&pedFull(ps)){ paintMixSets([{name:r.name,parts:pb,rabbit:r}],true,{breed:pb[0][0]}); return; }
+          if(pb&&pureFrom(r,pb[0][0])){ paintMixSets([{name:r.name,parts:pb,rabbit:r}],true,null); return; } }
         paintMixSets(p1?[{name:r.name,parts:p1,rabbit:r}]:[],true); return; }
       var a=mixFor(r), b=mixFor(w); if(!a&&!b){ paintMixSets([],false); return; }
       paintMixSets([{name:r.name,parts:a||pureParts(r.breed),rabbit:r},{name:w.name,parts:b||pureParts(w.breed),rabbit:w}].filter(function(z){ return z.parts; }),true); }
@@ -7335,7 +7334,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     }
     function planPaidOf(r){ return pairPaidOf(r); }
     function paintRecord(rec){
-      vWhen.textContent='';
+      vWhen.textContent=''; var moreP=null;   /* (Stage FA) the opened details of a row, under it */
       rec.forEach(function(x,i){
         var b=document.createElement('b'); b.textContent=x.label;
         vWhen.appendChild(b);
@@ -7348,6 +7347,14 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
           if(x.iso) v.appendChild(timeEl(x.iso)); else v.textContent=x.text;
           if(x.chip){ var cv=document.createElement('i'); cv.className='chev'; cv.setAttribute('aria-hidden','true'); v.appendChild(cv); }
           if(x.tail){ var wr=document.createElement('span'); wr.className='rec-pair'; wr.appendChild(v); wr.appendChild(document.createTextNode(' '+x.tail)); v=wr; }
+          if(x.more){   /* (Stage FA, owner 1:14pm 12 Dec: "if there is an option for more details, there can be a more details option") */
+            var mw=document.createElement('span'); mw.className='rec-pair'; mw.appendChild(v); mw.appendChild(document.createTextNode(' '));
+            var mb=document.createElement('button'); mb.type='button'; mb.className='chip rec-more'; mb.setAttribute('aria-expanded','false'); mb.setAttribute('aria-controls','viewerRecMore');
+            mb.appendChild(document.createTextNode(x.more.say)); var mc=document.createElement('i'); mc.className='rec-caret'; mc.setAttribute('aria-hidden','true'); mb.appendChild(mc); mw.appendChild(mb); v=mw;
+            moreP=document.createElement('span'); moreP.className='rec-more-p'; moreP.id='viewerRecMore'; moreP.hidden=true; moreP.textContent=x.more.text;
+            if(x.more.note){ var mn=document.createElement('small'); mn.className='rec-note'; mn.textContent=x.more.note; moreP.appendChild(mn); }
+            (function(btn,box){ btn.addEventListener('click',function(){ var o=btn.getAttribute('aria-expanded')!=='true'; btn.setAttribute('aria-expanded',String(o)); box.hidden=!o; }); })(mb,moreP);
+          }
           if(x.after){
             v.appendChild(document.createTextNode(' '));
             var sfx=document.createElement('span'); sfx.className='rec-door';
@@ -7385,7 +7392,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         } else {
           v=timeEl(x.iso);
         }
-        vWhen.appendChild(v);
+        vWhen.appendChild(v); if(moreP){ vWhen.appendChild(moreP); moreP=null; }
         if(i<rec.length-1) vWhen.appendChild(document.createTextNode(' '));
       });
       vWhen.hidden=!rec.length;
@@ -7423,9 +7430,9 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         var off=(+r.pairOff>0&&+r.pairOff<100)?r:((+rm.pairOff>0&&+rm.pairOff<100)?rm:null);
         if(off&&+r.price>0&&+rm.price>0){
           var oth=off===r?rm:r, was=+off.price, now=Math.round(was*(100-off.pairOff)/100), sum=was+(+oth.price);
-          out.push({label:esP?'Ahorro en pareja':'Pair saving',text:esP?('$'+(now+(+oth.price))+' los dos \u00b7 ahorran $'+(was-now)):('$'+(now+(+oth.price))+' for both \u00b7 saved $'+(was-now)),
+          out[out.length-1].more={say:esP?('Ahorran $'+(was-now)):('Saved $'+(was-now)),text:esP?('$'+(now+(+oth.price))+' los dos \u00b7 ahorran $'+(was-now)):('$'+(now+(+oth.price))+' for both \u00b7 saved $'+(was-now)),
             note:esP?(off.name+' con un '+off.pairOff+' % de descuento por ser el segundo, de $'+was+' a $'+now+'. Por separado, $'+sum+'.')
-                    :(off.name+' '+off.pairOff+'% off as the second rabbit, $'+was+' to $'+now+'. Bought apart, $'+sum+'.')});
+                    :(off.name+' '+off.pairOff+'% off as the second rabbit, $'+was+' to $'+now+'. Bought apart, $'+sum+'.')};
         }
       }
       var dfrom=r.depositFrom?rabbitNamed(r.depositFrom,r):null;
