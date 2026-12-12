@@ -2156,7 +2156,10 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "available",
+    status:  "reserved",                       /* his words, 7:29pm 11 Dec 2026: "Also, sprinkles was just reserved today" */
+    reservedOn: "2026-12-11",
+    planPickup: "2026-12-13",                  /* his words, 7:45pm 11 Dec 2026: picked up on Sunday, in the morning (the hour is not kept) */
+    planPickupPart: "morning",                 /* only the part of the day is kept, never an hour */
     soldOn:  "",
     ear:     "",
     weights: [],
