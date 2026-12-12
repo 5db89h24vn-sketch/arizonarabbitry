@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.f929fb0e3217.css">
+<link rel="stylesheet" href="/css/site.f52c2f950c8d.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -7240,6 +7240,15 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         bornTo.appendChild(lit);
       }
       paintRecord(recordRows(r));
+      placeRecord(r);
+    }
+    var vWhenHome=null;
+    function placeRecord(r){
+      if(!vWhen||!vWhen.parentNode) return;
+      if(!vWhenHome){ vWhenHome=document.createComment(' viewerWhen '); vWhen.parentNode.insertBefore(vWhenHome,vWhen); }
+      var sub=document.querySelector('#viewer .viewer-sub');
+      if(sub&&waitingHome(r)&&!vWhen.hidden){ if(sub.nextSibling!==vWhen) sub.parentNode.insertBefore(vWhen,sub.nextSibling); vWhen.classList.add('when-top'); }
+      else { if(vWhenHome.nextSibling!==vWhen) vWhenHome.parentNode.insertBefore(vWhen,vWhenHome.nextSibling); vWhen.classList.remove('when-top'); }
     }
     function parentRecordRows(p){
       var out=[];
