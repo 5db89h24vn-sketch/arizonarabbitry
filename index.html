@@ -135,7 +135,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.37d85aee2d63.css">
+<link rel="stylesheet" href="/css/site.a0508dd610ba.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -4557,7 +4557,14 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     if(n===1) return es?'A casa'+NB+'ma\u00f1ana':'Home'+NB+'tomorrow';
     return es?('A casa en '+n+NB+'d\u00edas'):('Home in '+n+NB+'days');
   }
+  function goneBarOf(r){
+    if(!r||r.status!=='adopted') return null;
+    var a=String(r.wentHome||r.soldOn||''), s0=String(r.reservedOn||''), ok=/^\d{4}-\d{2}-\d{2}$/;
+    if(!ok.test(a)||!ok.test(s0)||a<s0) return null;
+    return {from:s0, a:a, z:a, part:'', pct:100, win:0, left:0, past:true, done:true};
+  }
   function pickLeftSay(k,es){
+    if(k.done) return es?'Se fue a casa':'Went home';
     if(k.left>1) return es?('Faltan '+k.left+' d\u00edas'):(k.left+' days to go');
     if(k.left===1) return es?'Falta 1 d\u00eda':'1 day to go';
     return es?'Se va a casa cualquier d\u00eda':'Going home any day now';
@@ -7132,7 +7139,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       return n>=14; }
     var vPedFull=null;
     function paintPedFull(ench){ if(!vMix) return;
-      if(!vPedFull){ vPedFull=document.createElement('div'); vPedFull.className='vped-full'; vPedFull.id='viewerPedFull'; vMix.parentNode.insertBefore(vPedFull,vMix.nextSibling);
+      if(!vPedFull){ vPedFull=document.createElement('div'); vPedFull.className='vped-full'; vPedFull.id='viewerPedFull'; var vpA=document.getElementById('viewerWhen'); vpA=(vpA&&vpA.classList.contains('when-top')&&vpA.previousElementSibling===vMix)?vpA:vMix; vpA.parentNode.insertBefore(vPedFull,vpA.nextSibling);   /* (Stage GB) after the record when the record sits under the breed bar */
         vPedFull.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.vpf-i'); if(!b) return; var say=vPedFull.querySelector('.vpf-say'); if(!say) return;
           var on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',on?'true':'false'); say.hidden=!on; }); }
       vMix.classList.toggle('vmix-ench',!!ench); vMix.classList.remove('vmix-shine'); vPedFull.hidden=!ench; vPedFull.innerHTML=''; if(!ench) return;   /* (25 Nov 2026, 4:51pm fix) the shine never outlives the gold bar */
@@ -7257,8 +7264,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function placeRecord(r){
       if(!vWhen||!vWhen.parentNode) return;
       if(!vWhenHome){ vWhenHome=document.createComment(' viewerWhen '); vWhen.parentNode.insertBefore(vWhenHome,vWhen); }
-      var sub=document.querySelector('#viewer .viewer-sub');
-      if(sub&&waitingHome(r)&&!vWhen.hidden){ if(sub.nextSibling!==vWhen) sub.parentNode.insertBefore(vWhen,sub.nextSibling); vWhen.classList.add('when-top'); }
+      var sub=document.querySelector('#viewer .viewer-sub'), mix=document.getElementById('viewerMix'), at=(sub&&mix&&mix.parentNode===sub.parentNode)?mix:sub;   /* (Stage GB, owner 11:43am 12 Dec: "Shouldn't you keep 100% Holland lop at the top though?") what the rabbit is first (name, coat, its breed bar), then the record */
+      if(sub&&r&&r.status!=='available'&&!vWhen.hidden){   /* (Stage GH, owner 10:21am 12 Dec: "move this up as well ... so it's consistent") every rabbit with a record, not only a waiting one */  if(at.nextSibling!==vWhen) at.parentNode.insertBefore(vWhen,at.nextSibling); vWhen.classList.add('when-top'); }
       else { if(vWhenHome.nextSibling!==vWhen) vWhenHome.parentNode.insertBefore(vWhen,vWhenHome.nextSibling); vWhen.classList.remove('when-top'); }
     }
     function parentRecordRows(p){
@@ -7306,7 +7313,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
             if(x.bar.paid>0){ var pf=document.createElement('i'); pf.style.width=x.bar.pct+'%'; pb.appendChild(pf); } v.appendChild(pb);
           }
           if(x.pick){
-            var k=x.pick, pw=document.createElement('span'); pw.className='pk-wrap';
+            var k=x.pick, pw=document.createElement('span'); pw.className='pk-wrap'+(k.done?' pk-done':'');
             var bar=document.createElement('span'); bar.className='pk-bar'; bar.setAttribute('role','progressbar');
             bar.setAttribute('aria-valuemin','0'); bar.setAttribute('aria-valuemax','100'); bar.setAttribute('aria-valuenow',String(k.pct));
             bar.setAttribute('aria-label',x.label); bar.setAttribute('aria-valuetext',pickLeftSay(k,x.es)+', '+x.text);
@@ -7340,7 +7347,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     }
     function recordRows(r){
       var out=[];
-      lifeRows(r).forEach(function(x){ out.push({label:x[0],iso:x[1]}); });
+      var gb=goneBarOf(r), gbEs=(document.documentElement.lang||'').slice(0,2)==='es';   /* (Stage GH, owner 10:21am 12 Dec: "let it so smooth transition and the bar gets kept") */
+      lifeRows(r).forEach(function(x){ if(gb&&x[0]==='Went home'&&x[1]===gb.a) out.push({label:x[0],text:(gbEs?niceDateEs:niceDate)(x[1]),pick:gb,es:gbEs}); else out.push({label:x[0],iso:x[1]}); });
       var pp=planPaidOf(r), esP=document.documentElement.lang==='es';
       if(r.partsFrom&&!r.paidOff&&r.status!=='available'&&pp){
         out.push({label:'Paid so far',text:'$'+pp.paid+(esP?' de $':' of $')+pp.of+(pp.left>0?(esP?' · faltan $':' · $')+pp.left+(esP?'':' to go'):''),bar:pp});
@@ -11197,7 +11205,7 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
         var f=p.querySelector('details.ped-fold'); if(f&&!f.open){ var sm=f.querySelector('summary'); if(sm) sm.click(); else f.open=true; }
         setTimeout(function(){ ((p.closest&&p.closest('.vped-card'))||p).scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },420); });   /* after the About panel's own opening scroll settles */
       go.appendChild(b); }
-    var after=D.getElementById('viewerPedFull'); after=(after&&after.parentNode===mix.parentNode)?after:mix;
+    var after=D.getElementById('viewerPedFull'); after=(after&&after.parentNode===mix.parentNode)?after:mix; var rtop=D.getElementById('viewerWhen'); if(after===mix&&rtop&&rtop.classList.contains('when-top')&&rtop.previousElementSibling===mix) after=rtop;   /* (Stage GB) the breed bar, then the record, then the pedigree */
     if(go.previousSibling!==after) after.parentNode.insertBefore(go,after.nextSibling);
     go.hidden=!!(ped.hidden||!ped.textContent.trim());
     var f=ped.querySelector('details.ped-fold[open]');   /* opened by a pedigree link (#ped-...): bring it into view once */
