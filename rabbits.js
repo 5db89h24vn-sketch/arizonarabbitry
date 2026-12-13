@@ -2338,12 +2338,11 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "reserved",                        /* his words, 3:55pm 8 Dec 2026, with the payment screenshot: "$50 deposit received for sage!" */
-    reservedOn: "2026-12-08",
+    status: "adopted",                         /* his words, 5:16pm 12 Dec 2026: "Sage was just picked up and sold. today" */
+    reservedOn: "2026-12-08",                  /* his words, 3:55pm 8 Dec 2026, with the payment screenshot: "$50 deposit received for sage!" */
     deposit: 50,
-    planPickup: "2026-12-12",                  /* the same message planned Saturday; his words, 10:36pm 9 Dec 2026: "Sage is going to be picked up on Saturday" (the hour is not kept) */
-    planPickupPart: "afternoon",               /* only the part of the day is kept, never an hour */
-    soldOn: "",
+    soldOn: "2026-12-12",                      /* the day he said it, the Saturday planned on 9 Dec */
+    wentHome: "2026-12-12",
     ear:    "",
     weights: [],
     photo:  "photos/sage.jpg",
