@@ -373,7 +373,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.afe6df20b15d.css">
+<link rel="stylesheet" href="/css/site.f2006014d662.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -1668,7 +1668,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         <p class="lede lede-full">Las camadas son pequeñas, y a cada bebé se le carga todos los días. El precio que ve es el precio total. Dos juntos: el segundo tiene 20% de descuento, salvo que un anuncio diga uno por&nbsp;cliente o que pague a&nbsp;plazos.</p>
         <p class="lede-short">El precio que ve es el precio&nbsp;total.<button type="button" class="lede-more" aria-expanded="false" aria-controls="availMore">Más</button></p>
         <div class="avail-more" id="availMore"><p class="lede">Las camadas son pequeñas, y a cada bebé se le carga todos los días. Dos juntos: el segundo tiene 20% de descuento, salvo que un anuncio diga uno por&nbsp;cliente o que pague a&nbsp;plazos.</p>
-        <p class="avail-stamp">Disponibilidad <span data-fact="stamp"><a class="stamp-link" href="es-updates.html#changes" title="Cada cambio, con su fecha"><time id="availStamp" datetime="2026-12-12">actualizada al 12 de diciembre de 2026</time></a></span> <span class="ages-note">Las edades se cuentan desde cada fecha de nacimiento, así que están al día hoy. <a href="#faq-ages">Cómo funciona</a></span></p></div>
+        <p class="avail-stamp">Disponibilidad <span data-fact="stamp"><a class="stamp-link" href="es-updates.html#changes" title="Cada cambio, con su fecha"><time id="availStamp" datetime="2026-12-13">actualizada al 13 de diciembre de 2026</time></a></span> <span class="ages-note">Las edades se cuentan desde cada fecha de nacimiento, así que están al día hoy. <a href="#faq-ages">Cómo funciona</a></span></p></div>
       </div>
       
       <div class="avail-controls"><div class="availability-counts" aria-live="polite" aria-atomic="true"><span class="availability-scope">Todas las razas</span><span class="count" id="count">Llame o escriba para saber de las camadas actuales</span><span class="count-next" id="countNext" hidden></span></div>
@@ -7395,8 +7395,16 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         vWhen.appendChild(v); if(moreP){ vWhen.appendChild(moreP); moreP=null; }
         if(i<rec.length-1) vWhen.appendChild(document.createTextNode(' '));
       });
-      vWhen.hidden=!rec.length;
+      vWhen.hidden=!rec.length; pairFit(); requestAnimationFrame(function(){ requestAnimationFrame(pairFit); });   /* again once placed (placeRecord moves it) */
     }
+    function pairFit(){   /* (Stage UC) a pair row whose last chip has dropped below its first takes the whole record width */
+      vWhen.querySelectorAll('.rec-pair').forEach(function(p){
+        var k=[].filter.call(p.children,function(c){ return c.classList.contains('chip'); }); if(k.length<2) return;
+        p.classList.remove('pair-line'); if(k[k.length-1].offsetTop>k[0].offsetTop+2) p.classList.add('pair-line');
+      });
+    }
+    if(window.ResizeObserver){ var pfF=0; new ResizeObserver(function(){ if(pfF) return;   /* any size change: pairFit is idempotent, so no loop */
+      pfF=requestAnimationFrame(function(){ pfF=0; pairFit(); }); }).observe(vWhen); }
     function timeEl(iso){
       var t=document.createElement('time');
       t.setAttribute('datetime',iso); t.textContent=niceDate(iso);
