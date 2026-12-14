@@ -180,10 +180,12 @@
       reservation the same day, so reservedOn is the sold date too.
       Type it, or leave it out and the build writes it in for you. A
       reservation date you did give stays exactly as you typed it.
-      The rabbit stays on the rail under a dated Sold label for THREE
-      DAYS after that date (19 Sept 2026, your rule: "disappear into the
-      archive after X amount of time after it's sold, like three days"),
-      then leaves the front page on its own. Its litter tile, its archive
+      While it is still here (no wentHome) it stays on the rail under
+      its dated Sold label with the hourglass (13 Dec 2026, your words:
+      "bring back that rabbit that was sold, and we had the hourglass on
+      it"). Once it goes home it stays THREE DAYS more (19 Sept 2026,
+      your rule: "disappear into the archive after X amount of time after
+      it's sold, like three days"), then leaves the front page on its own. Its litter tile, its archive
       entry and its link (index.html#r-<name>) keep the dated record.
 
    ── IF A SOLD RABBIT IS NO LONGER HERE ──
@@ -202,8 +204,8 @@
       Only ever the REAL day it left. The build refuses a went-home
       date before the rabbit was four weeks old, because nothing is
       reserved before four weeks, so an earlier date can only be a typo.
-      It leaves the rail three days after the sold date (or after this
-      date, when there was no sold date), the same rule as Sold.
+      It leaves the rail three days after this date (13 Dec 2026: the
+      three days count from the day it went home).
 
    ── TO MARK ONE ON A PAYMENT PLAN (17 Oct 2026, your rule; called
       "payment plan" since 18 Oct, the name people know; the badge says
@@ -1048,6 +1050,18 @@ const PARENTS = {
     photos: [
       { src: "photos/mother-butterscotch-portrait.jpg", date: "2026-08-23" },   /* her 23 August photo, cut to her face */
       { src: "photos/butterscotch.jpg", date: "2026-08-23" }
+    ]
+  },
+  /* CLEMENTINE, the Lionhead doe (Stage SM, 13 Dec 2026). William, 3:47pm: "this lionhead rabbit has just made its first litter today
+     with Frederick. I want you to find a name for it, and put it on our producer's". The name is Claude's (an orange-and-white doe in his
+     photo; a fruit beside Saffron, Marmalade and Ginger). Bred 25 Oct by Frederick (the Due Dates row of that day). What he has not said
+     (colour, birth date, seller, pedigree) is left out. Her photo: in her nest box the day her first litter was born. */
+  clementine: {
+    role:    "mother",
+    name:    "Clementine",
+    breed:   "Lionhead",
+    photos: [
+      { src: "photos/mother-clementine.jpg", date: "2026-12-13" }
     ]
   }
 };
@@ -2156,11 +2170,10 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "reserved",                       /* his words, 7:29pm 11 Dec 2026: "Also, sprinkles was just reserved today" */
-    reservedOn: "2026-12-11",
-    planPickup: "2026-12-13",                  /* his words, 7:45pm 11 Dec 2026: picked up on Sunday, in the morning (the hour is not kept) */
-    planPickupPart: "morning",                 /* only the part of the day is kept, never an hour */
-    soldOn:  "",
+    status:  "adopted",                        /* his words, 4:37pm 13 Dec 2026: "Also sprinkles was fully paid and picked up. today" */
+    reservedOn: "2026-12-11",                  /* his words, 7:29pm 11 Dec 2026: "Also, sprinkles was just reserved today" */
+    soldOn:  "2026-12-13",                     /* paid in full the day he said it */
+    wentHome: "2026-12-13",
     ear:     "",
     weights: [],
     photo:   "photos/sprinkles.jpg",
@@ -2301,8 +2314,8 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "available",                       /* his words, 2:57pm 7 Dec 2026: "The reservation for Poppy's seed was swapped to Ginger" (reserved 5 Dec; the deposit moved to Ginger 7 Dec) */
-    reservedOn: "",
+    status: "reserved",                        /* his words, 6:49pm 13 Dec 2026: "Also, PoppySeed was just reserved today" (before: reserved 5 Dec, the deposit moved to Ginger 7 Dec, available again) */
+    reservedOn: "2026-12-13",
     soldOn: "",
     ear:    "",
     weights: [],
