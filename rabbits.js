@@ -370,8 +370,10 @@
       and set  keptOn: "2026-10-30"     (the day you decided)
       add      producer: "butterscotch" (its handle in PARENTS below, where
                                          you add it like any parent)
-      and delete its price lines (a producer has no price). Its card leaves
-      the front page at once and it counts in nothing for sale; its listing
+      and delete its price lines (a producer has no price). Its card stays
+      on the front page for three days from keptOn, with its STAYS HERE
+      badge, then leaves it (13 Dec 2026, your words on Meringue: "leave it
+      on the website for 3 days before it disappears"); it counts in nothing for sale; its listing
       stays, as every rabbit's does, with a STAYS HERE badge and a "Stays
       here 30 Oct 2026" line in its record, and its one button opens its
       producer view. Its tile on the litters page says "Stays here".
@@ -1476,6 +1478,194 @@ const BUNDLES = [
 
 const RABBITS = [
 
+  /* (Stage NB, 13 Dec 2026) the litters of 19 and 20 Nov, listed tonight, opening 14 Dec at 6 PM */
+  {
+    name:   "Boba",
+    photos: [
+      { src: "photos/boba.jpg", date: "2026-12-13" },
+      { src: "photos/boba-2.jpg", date: "2026-12-13" },
+      { src: "photos/boba-3.jpg", date: "2026-12-13" },
+      { video: "videos/boba.mp4", poster: "photos/boba-video.jpg", date: "2026-12-13" }
+    ],
+    price:  475,                                /* his words, 13 Dec 2026 */
+    breed:  "Netherland Dwarf",
+    mother: "tajima",
+    father: "maximo",
+    sex:    "",
+    colour: "Black otter",
+    dob:    "2026-11-19",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/boba.jpg",
+    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
+    note:   "Black otter: black on top, with the lighter otter markings around the eyes, chin and belly. The first of the four to be listed."   /* his words 8:33pm: "our first Netherland dwarf that will be posted", "an otter color", "$475"; first picture the cover */
+  },
+
+  {
+    name:   "Sesame",
+    photos: [
+      { src: "photos/sesame.jpg", date: "2026-12-13" },
+      { src: "photos/sesame-2.jpg", date: "2026-12-13" },
+      { video: "videos/sesame.mp4", poster: "photos/sesame-video.jpg", date: "2026-12-13" }
+    ],
+    price:  485,                                /* his words, 13 Dec 2026 */
+    breed:  "Netherland Dwarf",
+    mother: "tajima",
+    father: "maximo",
+    sex:    "",
+    colour: "Broken blue",
+    dob:    "2026-11-19",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/sesame.jpg",
+    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
+    note:   "Broken blue: white with dark markings around the eyes and nose."   /* his words 8:41pm: "our third Netherland dwarf", "$485", "looks like an Oreo"; colour: Broken blue (his answer 8:50pm, and 8:53pm "both of them are broken blues") */
+  },
+
+  {
+    name:   "Plum",
+    photos: [
+      { src: "photos/plum.jpg", date: "2026-12-13" },
+      { src: "photos/plum-2.jpg", date: "2026-12-13" },
+      { src: "photos/plum-3.jpg", date: "2026-12-13" },
+      { video: "videos/plum.mp4", poster: "photos/plum-video.jpg", date: "2026-12-13" }
+    ],
+    price:  500,                                /* his words, 13 Dec 2026 */
+    breed:  "Netherland Dwarf",
+    mother: "tajima",
+    father: "maximo",
+    sex:    "",
+    colour: "Blue otter",
+    dob:    "2026-11-19",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/plum.jpg",
+    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
+    note:   "Blue otter. The highlight of the litter, and the most popular of the four."   /* his words 8:44pm: "our fourth and final Netherland dwarf", "the highlight of the entire litter", "$500", "the most popular of the litter"; colour his answer 8:50pm */
+  },
+
+  {
+    name:   "Meringue",
+    photos: [
+      { src: "photos/meringue.jpg", date: "2026-12-13" },
+      { src: "photos/meringue-2.jpg", date: "2026-12-13" },
+      { src: "photos/meringue-3.jpg", date: "2026-12-13" },
+      { src: "photos/meringue-4.jpg", date: "2026-12-13" },
+      { video: "videos/meringue.mp4", poster: "photos/meringue-video.jpg", date: "2026-12-13" }
+    ],
+    breed:  "Netherland Dwarf",
+    mother: "tajima",
+    father: "maximo",
+    sex:    "",
+    colour: "Broken blue",
+    dob:    "2026-11-19",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "kept",                            /* his words, 8:38pm 13 Dec 2026: "This one is not for sale" */
+    keptOn: "2026-12-13",                      /* on the front page for three days from today (his words: "leave it on the website for 3 days before it disappears") */
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/meringue.jpg",
+    note:   "Broken blue. Staying here as a future producer, for its symmetrical markings. Not for sale."   /* his words 8:38pm: "our second Netherland dwarf", "not for sale", "our future producer because of its symmetrical markings"; colour his answer 8:50pm */
+  },
+
+  {
+    name:   "Cinnabun",
+    photos: [
+      { src: "photos/cinnabun.jpg", date: "2026-11-24", place: "La Encantada, Tucson" },
+      { src: "photos/cinnabun-2.jpg", date: "2026-11-24", place: "La Encantada, Tucson" },
+      { video: "videos/cinnabun.mp4", poster: "photos/cinnabun-video.jpg", date: "2026-11-24", place: "La Encantada, Tucson" }
+    ],
+    breed:  "Holland Lop",
+    mother: "lop",
+    father: "rootbeer",
+    sex:    "",
+    colour: "Smoke pearl",
+    dob:    "2026-10-28",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "kept",                            /* his words, 9:07pm 13 Dec 2026: "the rabbits that I will be keeping", shown with Meringue and leaving the front page at the same time */
+    keptOn: "2026-12-13",                      /* on the front page for three days from today (his words: "leave it on the website for 3 days before it disappears") */
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/cinnabun.jpg",
+    note:   "Smoke pearl, from Snickerdoodle's litter. Staying here with me. Not for sale."   /* his words 9:12pm: "Here is Cinnabon, use that first one as the cover" (spelled Cinnabun, the name on record for this kit since his 24 Nov handoff), "It was from the litter with snickerdoodle" (Lop x Rootbeer, 28 Oct 2026); photos and clip shot 24 Nov 2026 by the clip's own creation date, the same shoot as Snickerdoodle's (IMG_2289 to 2291); colour worked out against the litter: sable point siblings carry the point gene and Snickerdoodle (blue tortoise) shows dilute, so the blue sable point, smoke pearl, fits on paper */
+  },
+
+  {
+    name:   "Macaron",
+    photos: [
+      { src: "photos/macaron.jpg", date: "2026-12-13" },
+      { src: "photos/macaron-2.jpg", date: "2026-12-13" },
+      { src: "photos/macaron-3.jpg", date: "2026-12-13" },
+      { src: "photos/macaron-4.jpg", date: "2026-12-13" },
+      { video: "videos/macaron.mp4", poster: "photos/macaron-video.jpg", date: "2026-12-13" }
+    ],
+    price:  450,                                /* his words, 13 Dec 2026 */
+    breed:  "Holland Lop",
+    mother: "smorri",
+    father: "rootbeer",
+    sex:    "",
+    colour: "Tortoise",
+    dob:    "2026-11-20",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/macaron.jpg",
+    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
+    note:   "Tortoise. A natural in front of the camera: a new pose in every photo."   /* his words 8:47pm: "our fancy Holland lop", "fancy poses ... clearly a natural", "$450", "From Smory's litter"; colour worked out against the pedigree (his 8:50pm answer: research it by the standards) */
+  },
+
+  {
+    name:   "Dumpling",
+    photos: [
+      { src: "photos/dumpling.jpg", date: "2026-12-13" },
+      { src: "photos/dumpling-2.jpg", date: "2026-12-13" },
+      { src: "photos/dumpling-3.jpg", date: "2026-12-13" },
+      { src: "photos/dumpling-4.jpg", date: "2026-12-13" },
+      { src: "photos/dumpling-5.jpg", date: "2026-12-13" },
+      { video: "videos/dumpling.mp4", poster: "photos/dumpling-video.jpg", date: "2026-12-13" }
+    ],
+    price:  475,                                /* his words, 13 Dec 2026 */
+    breed:  "Holland Lop",
+    mother: "smorri",
+    father: "rootbeer",
+    sex:    "",
+    colour: "Sable point",
+    dob:    "2026-11-20",
+    listedOn: "2026-12-13",
+    ready:  "",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/dumpling.jpg",
+    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
+    note:   "Sable point. The chunkiest rabbit I have ever raised, and the highlight of its litter."   /* his words 8:47pm: "my favorite holland lop", "$475", "the chunkiest that I ever produced", "the highlight of its litter"; colour his read 8:50pm ("looks like a sable point"), consistent with the pedigree */
+  },
+
   {
     name:   "Teddy",
     photos: [
@@ -2092,7 +2282,7 @@ const RABBITS = [
   },
 
   /* Cinnamony and Root Beer's Holland Lops, born 28 Oct 2026: Release A, opening 25 Nov at 6 PM Arizona.
-     Seven offered from the eight born; Cinnabun remains unlisted while William decides whether to keep it.
+     Seven offered from the eight born; Cinnabun, the eighth, is kept here (his words, 9:07pm 13 Dec 2026) and shown from 13 Dec.
      Names, prices, colours and descriptions follow Claude's owner-attributed handoff of 24 Nov 2026.
      Sex remains blank until William supplies it. Cocoa's third photo is held for its crop/privacy conflict;
      Cookie's unsupported lookout description is omitted. Original clips from 24 Nov added after byte-exact recovery on 25 Nov. */

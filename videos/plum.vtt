@@ -1,0 +1,11 @@
+WEBVTT
+
+NOTE
+Automated caption assessment, 13 December 2026: small.en with voice activity detection
+found no speech in this clip's audio (without the filter the model returned only
+low-confidence fragments, not used). Direct listening was unavailable.
+Clip SHA256: 520546ee31dfed3d1bdeaf27c735c6d94614f3d763588967fa09d23ccf8e9491
+Clip length: 60.400 seconds; the caption starts at time zero.
+
+00:00:00.000 --> 10:00:00.000
+[No talking, just background sound]

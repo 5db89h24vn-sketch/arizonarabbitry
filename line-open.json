@@ -1,6 +1,9 @@
 {
  "rule": "available, a price above 0; opensAt or null (open now); written from rabbits.js by lineopen.py",
  "rabbits": {
+  "boba": {
+   "opensAt": "2026-12-14T18:00:00-07:00"
+  },
   "cocoa": {
    "opensAt": "2026-11-25T18:00:00-07:00"
   },
@@ -10,14 +13,26 @@
   "crumb": {
    "opensAt": "2026-11-25T18:00:00-07:00"
   },
+  "dumpling": {
+   "opensAt": "2026-12-14T18:00:00-07:00"
+  },
   "licorice": {
    "opensAt": "2026-11-14T18:00:00-07:00"
+  },
+  "macaron": {
+   "opensAt": "2026-12-14T18:00:00-07:00"
   },
   "malbec": {
    "opensAt": "2026-11-14T18:00:00-07:00"
   },
   "pepper": {
    "opensAt": "2026-11-25T18:00:00-07:00"
+  },
+  "plum": {
+   "opensAt": "2026-12-14T18:00:00-07:00"
+  },
+  "sesame": {
+   "opensAt": "2026-12-14T18:00:00-07:00"
   },
   "snickerdoodle": {
    "opensAt": "2026-11-25T18:00:00-07:00"
