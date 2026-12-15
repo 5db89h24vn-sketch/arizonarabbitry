@@ -424,6 +424,20 @@
       ignored by the site: one per customer comes first.
       Leave it out and the usual rule for two applies.
 
+   ── A NEW RABBIT'S FIRST WEEK: THE 20% WAITS (your standard, 14 Dec 2026:
+      "make this a standard as well to have the week hold on the 20%") ──
+      Every rabbit with opensAt holds the 20% for two new rabbits for one
+      week from that moment, by itself. To set another day, write
+        pairOffFrom: "2026-12-21T18:00:00-07:00",
+      Two new rabbits together are full price until then; the list for a
+      second rabbit shows them with a countdown to the day. A new rabbit
+      with an older one has the 20% from the start, always on the older one
+      ("so that the other rabbits have a fighting chance").
+      A launch can also be one new rabbit per person at first:
+        onePerUntil: "2026-12-14T19:00:00-07:00",
+      Until then two new rabbits cannot be taken together; a new rabbit
+      with an older one can. Its listing says all of it, with the days.
+
    ── TO ADD A NEW RABBIT ──
       Copy any block between { and }, including the comma at the end,
       paste it in, and change the details.
@@ -1501,7 +1515,8 @@ const RABBITS = [
     ear:    "",
     weights: [],
     photo:  "photos/boba.jpg",
-    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    onePerUntil: "2026-12-14T19:00:00-07:00",   /* the launch (his words, 8:44pm 13 Dec 2026): "For the first hour of posting, it will be limited to one rabbit per person" */
+    pairOffFrom: "2026-12-21T18:00:00-07:00",   /* "a 20% discount for a second rabbit will not apply for the first week" */
     opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
     note:   "Black otter: black on top, with the lighter otter markings around the eyes, chin and belly. The first of the four to be listed."   /* his words 8:33pm: "our first Netherland dwarf that will be posted", "an otter color", "$475"; first picture the cover */
   },
@@ -1527,13 +1542,15 @@ const RABBITS = [
     ear:    "",
     weights: [],
     photo:  "photos/sesame.jpg",
-    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    onePerUntil: "2026-12-14T19:00:00-07:00",   /* the launch (his words, 8:44pm 13 Dec 2026): "For the first hour of posting, it will be limited to one rabbit per person" */
+    pairOffFrom: "2026-12-21T18:00:00-07:00",   /* "a 20% discount for a second rabbit will not apply for the first week" */
     opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
     note:   "Broken blue: white with dark markings around the eyes and nose."   /* his words 8:41pm: "our third Netherland dwarf", "$485", "looks like an Oreo"; colour: Broken blue (his answer 8:50pm, and 8:53pm "both of them are broken blues") */
   },
 
   {
     name:   "Plum",
+    feature: true,                             /* 14 Dec 2026: the dearest rabbit available leads (rule of 27 Sept); William 8:05am: "why is our hero not updated with the new rabbits?" */
     photos: [
       { src: "photos/plum.jpg", date: "2026-12-13" },
       { src: "photos/plum-2.jpg", date: "2026-12-13" },
@@ -1554,7 +1571,8 @@ const RABBITS = [
     ear:    "",
     weights: [],
     photo:  "photos/plum.jpg",
-    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    onePerUntil: "2026-12-14T19:00:00-07:00",   /* the launch (his words, 8:44pm 13 Dec 2026): "For the first hour of posting, it will be limited to one rabbit per person" */
+    pairOffFrom: "2026-12-21T18:00:00-07:00",   /* "a 20% discount for a second rabbit will not apply for the first week" */
     opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
     note:   "Blue otter. The highlight of the litter, and the most popular of the four."   /* his words 8:44pm: "our fourth and final Netherland dwarf", "the highlight of the entire litter", "$500", "the most popular of the litter"; colour his answer 8:50pm */
   },
@@ -1632,7 +1650,8 @@ const RABBITS = [
     ear:    "",
     weights: [],
     photo:  "photos/macaron.jpg",
-    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    onePerUntil: "2026-12-14T19:00:00-07:00",   /* the launch (his words, 8:44pm 13 Dec 2026): "For the first hour of posting, it will be limited to one rabbit per person" */
+    pairOffFrom: "2026-12-21T18:00:00-07:00",   /* "a 20% discount for a second rabbit will not apply for the first week" */
     opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
     note:   "Tortoise. A natural in front of the camera: a new pose in every photo."   /* his words 8:47pm: "our fancy Holland lop", "fancy poses ... clearly a natural", "$450", "From Smory's litter"; colour worked out against the pedigree (his 8:50pm answer: research it by the standards) */
   },
@@ -1661,7 +1680,8 @@ const RABBITS = [
     ear:    "",
     weights: [],
     photo:  "photos/dumpling.jpg",
-    onePer: true,                              /* the launch (his words, 8:44pm 13 Dec 2026): one rabbit per person at the opening; the 20% for a second does not apply (Stage LR bounds both in time) */
+    onePerUntil: "2026-12-14T19:00:00-07:00",   /* the launch (his words, 8:44pm 13 Dec 2026): "For the first hour of posting, it will be limited to one rabbit per person" */
+    pairOffFrom: "2026-12-21T18:00:00-07:00",   /* "a 20% discount for a second rabbit will not apply for the first week" */
     opensAt: "2026-12-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
     note:   "Sable point. The chunkiest rabbit I have ever raised, and the highlight of its litter."   /* his words 8:47pm: "my favorite holland lop", "$475", "the chunkiest that I ever produced", "the highlight of its litter"; colour his read 8:50pm ("looks like a sable point"), consistent with the pedigree */
   },
@@ -2200,7 +2220,7 @@ const RABBITS = [
     deposit: 50,
     pairWith: "Ginger",
     seenOn:  "2026-12-07",                     /* the same message: "They saw both rabbits today" (the day only, never an hour or a name) */
-    planPickup: "2026-12-14",                  /* the same message: "They are planning to purchase in roughly a week when their supplies arrive" */
+    planPickup: "2026-12-18",                  /* his word, 12:06pm 14 Dec 2026: "sunflower and ginger are going according to this", the pickup on the 18th (was 14 Dec, "in roughly a week") */
     soldOn:  "",
     ear:     "",
     weights: [],
@@ -2239,7 +2259,7 @@ const RABBITS = [
     pairWith: "Sunflower",                     /* "both of these rabbits will be purchased as a pair" */
     pairOff: 20,                               /* "Ginger will receive the 20% discount" (the pair rule: 20% off a second rabbit) */
     seenOn:  "2026-12-07",                     /* "They saw both rabbits today" */
-    planPickup: "2026-12-14",                  /* "They are planning to purchase in roughly a week when their supplies arrive" */
+    planPickup: "2026-12-18",                  /* his word, 12:06pm 14 Dec 2026: with Sunflower, the pickup on the 18th (was 14 Dec) */
     soldOn:  "",
     ear:     "",
     weights: [],
@@ -2293,7 +2313,13 @@ const RABBITS = [
       { src: "photos/snickerdoodle-2.jpg", date: "2026-11-24", place: "La Encantada, Tucson", note: "Face on, ears down, the white mark on the forehead." },
       { video: "videos/snickerdoodle.mp4", poster: "photos/snickerdoodle-video.jpg", date: "2026-11-24", place: "La Encantada, Tucson" }
     ],
-    price:   450,
+    price:   425,                              /* his words, 3:59pm 14 Dec 2026: "make snickerdoodle $425 just so it doesn't clash with the new bunnies and shows more separation"; shown as a markdown like the others (his answer, about 4:20pm) */
+    wasPrice: 450,                             /* the first price, listed 25 Nov 2026 */
+    dealOn:   "2026-12-14",
+    dealTag:  "Priced apart",
+    dealNote: "Priced apart from our new litters",
+    dealStays: true,
+    dealScope: "rabbit",
     breed:   "Holland Lop",
     mother:  "lop",
     father:  "rootbeer",
@@ -2311,7 +2337,7 @@ const RABBITS = [
     opensAt: "2026-11-25T18:00:00-07:00",
     /* feature: true came off at 4:03pm 27 Nov 2026, when Snickerdoodle was reserved: the lead passes to Sprinkles ($420), the dearest rabbit available (rule of 27 Sept). */
     /* feature: true, restored 30 Nov 2026, came off on 4 Dec 2026 when Sunflower ($475) was listed: by the rule of 27 Sept the lead passes to the dearest rabbit available. */
-    feature: true,                             /* restored 7 Dec 2026: Sunflower reserved with Ginger, so the dearest rabbit available leads again (rule of 27 Sept) */
+    /* feature: true, restored 7 Dec 2026, came off on 14 Dec 2026 when Plum ($500) was listed: by the rule of 27 Sept the lead passes to the dearest rabbit available. */
     note:    "A warm fawn coat with blue-grey ears, and the only clear white mark on the forehead in the litter."
   },
 
@@ -3155,4 +3181,17 @@ const RABBITS = [
   }
   /* No timer of its own (review of eea2205, B1): on the pages with the countdown, the openings at the same moment already reload the
      page with its guards (a request being typed or just sent is never thrown away); elsewhere the price is right at the next load. */
+})();
+/* COCONUT AT $150 FROM THE 14 DEC LAUNCH (his words, 3:59pm 14 Dec 2026: "Also on the launch ... I also want to make coconut $150";
+   the reason, his answer about 4:20pm: "Older rabbit, healthy", his rule of 30 Oct for an older rabbit with no health issue). From
+   6 PM on 14 Dec the Christmas sale above gives way to a price that stays, this rabbit's own (no Sale mark), the struck price still
+   its first, $350. */
+(function(){
+  if(typeof RABBITS==='undefined'||!Array.isArray(RABBITS)) return;
+  if(Date.now()<Date.parse('2026-12-14T18:00:00-07:00')) return;
+  for(var i=0;i<RABBITS.length;i++){
+    var r=RABBITS[i]; if(!r||r.name!=='Coconut'||r.status!=='available') continue;
+    r.price=150; r.dealOn='2026-12-14'; r.dealKind='age'; r.dealTag='Older, healthy'; r.dealNote='Older than our new litters, and healthy';
+    r.dealNoteEs='Mayor que nuestras camadas nuevas, y con buena salud'; r.dealStays=true; r.dealScope='rabbit'; delete r.dealEnds; delete r.dealBack; delete r.dealThrough;
+  }
 })();
