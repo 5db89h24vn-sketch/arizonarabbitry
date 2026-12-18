@@ -254,26 +254,11 @@
       A rabbit on a plan stays on the front page until it is paid off,
       then three days, like a sale.
 
-   ── TWO RABBITS RESERVED TOGETHER, NOT ON A PLAN (7 Dec 2026, your words:
-      "both of these rabbits will be purchased as a pair", "Ginger will
-      receive the 20% discount", "I still want it to look like a standard
-      reservation and not be hidden", and inside each one "how they were
-      purchased and what benefits the buyers got from purchasing both and
-      how much they saved"): reserve both as usual, then on EACH
-      set      pairWith: "Ginger"          the other rabbit's name
-      and on the one that takes the 20%
-      set      pairOff:  20
-      When a deposit moved from another rabbit (your words: "The
-      reservation for Poppy's seed was swapped to Ginger"), on the one it
-      moved to
-      set      depositFrom: "Poppyseed"   depositMovedOn: "2026-12-07"
-      and set the first rabbit back to available. A deposit's amount:
-      set      deposit: 50
-      Both cards stay normal reserved cards. Each record says "Reserved as
-      a pair" (the other one, linked), "Pair saving" (both together, the
-      saving, which one took the 20%, its price before and after) and
-      "Deposit" (or "Deposit from" the rabbit it moved from). Prices come
-      from price: never typed twice.
+   ── TWO RABBITS RESERVED TOGETHER, NOT ON A PLAN ──
+      Set pairWith on each to the other rabbit’s name. Where applicable,
+      pairOff is on the discounted record. A transferred deposit uses
+      depositFrom and depositMovedOn. Keep private payment amounts,
+      customer details and source evidence outside public data.
 
    ── TWO RABBITS, ONE PLAN, AS A PAIR (31 Oct 2026, your words: "Marshmallow
       was taken by the same person who is currently paying for honey ... add
@@ -2215,13 +2200,12 @@ const RABBITS = [
     dob:     "2026-11-05",
     listedOn: "2026-12-05",
     ready:   "",
-    status:  "reserved",                       /* his words, 2:57pm 7 Dec 2026: "They also pledged another $50 for sunflower" and "both of these rabbits will be purchased as a pair" */
+    status:  "adopted",
     reservedOn: "2026-12-07",
-    deposit: 50,
     pairWith: "Ginger",
-    seenOn:  "2026-12-07",                     /* the same message: "They saw both rabbits today" (the day only, never an hour or a name) */
-    planPickup: "2026-12-18",                  /* his word, 12:06pm 14 Dec 2026: "sunflower and ginger are going according to this", the pickup on the 18th (was 14 Dec, "in roughly a week") */
-    soldOn:  "",
+    seenOn:  "2026-12-07",
+    soldOn:  "2026-12-16",
+    wentHome: "2026-12-16",
     ear:     "",
     weights: [],
     photo:   "photos/sunflower.jpg",
@@ -2251,16 +2235,13 @@ const RABBITS = [
     dob:     "2026-11-05",
     listedOn: "2026-12-05",
     ready:   "",
-    status:  "reserved",                       /* his words, 2:57pm 7 Dec 2026: "The reservation for Poppy's seed was swapped to Ginger ... with Ginger as final swap" */
+    status:  "adopted",
     reservedOn: "2026-12-07",
-    deposit: 50,
-    depositFrom: "Poppyseed",                  /* the $50 first put down on Poppyseed (reserved 5 Dec), moved here 7 Dec */
-    depositMovedOn: "2026-12-07",
-    pairWith: "Sunflower",                     /* "both of these rabbits will be purchased as a pair" */
-    pairOff: 20,                               /* "Ginger will receive the 20% discount" (the pair rule: 20% off a second rabbit) */
-    seenOn:  "2026-12-07",                     /* "They saw both rabbits today" */
-    planPickup: "2026-12-18",                  /* his word, 12:06pm 14 Dec 2026: with Sunflower, the pickup on the 18th (was 14 Dec) */
-    soldOn:  "",
+    pairWith: "Sunflower",
+    pairOff: 20,
+    seenOn:  "2026-12-07",
+    soldOn:  "2026-12-16",
+    wentHome: "2026-12-16",
     ear:     "",
     weights: [],
     photo:   "photos/ginger.jpg",
