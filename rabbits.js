@@ -1660,7 +1660,9 @@ const RABBITS = [
     dob:    "2026-11-20",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "available",
+    status: "reserved",                       /* Owner, seen at 13:29 Arizona 18 Dec 2026, message time not shown: "I want you to mark dumpling as seen and reserved today" */
+    reservedOn: "2026-12-18",
+    seenOn: "2026-12-18",
     soldOn: "",
     ear:    "",
     weights: [],
