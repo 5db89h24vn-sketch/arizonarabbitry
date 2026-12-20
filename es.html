@@ -1231,6 +1231,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   #available .avail-head{margin-bottom:14px}
 }
 </style>
+<style id="cards279">.viewer-when .rec-band{grid-column:1/-1;display:block;min-width:0}.viewer-when .rec-band.rb-first{margin-top:5px;padding-top:8px;border-top:1px solid var(--paper-2)}.viewer-when .rec-band+.rec-band{margin-top:5px}.rb-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.rb-line>b{font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}.rb-done{white-space:nowrap;color:var(--ink)}.rb-next{margin-left:auto;white-space:nowrap;font-weight:600;color:var(--hold)}.rb-bar{position:relative;display:block;height:6px;margin:6px 0 4px;border-radius:3px;background:var(--hold-line)}.rb-bar>i{position:absolute;left:0;top:0;bottom:0;min-width:6px;max-width:calc(100% - 6px);border-radius:3px;background:var(--hold)}.rb-bar>i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--hold);box-shadow:0 0 0 2px var(--card)}</style>
 </head>
 <body>
 
@@ -7405,6 +7406,19 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function paintRecord(rec){
       vWhen.textContent=''; var moreP=null;   /* (Stage FA) the opened details of a row, under it */
       rec.forEach(function(x,i){
+        if(x.band){   /* (Site Idea 279) label and done fact left, next step right, the bar with its end dot under them */
+          var bw=document.createElement('span'); bw.className='rec-band rb-'+x.band+(x.first?' rb-first':'');
+          var ln=document.createElement('span'); ln.className='rb-line';
+          var lb=document.createElement('b'); lb.textContent=x.label; ln.appendChild(lb); ln.appendChild(document.createTextNode(' '));
+          var dn=document.createElement('span'); dn.className='rb-done'; dn.textContent=x.done; ln.appendChild(dn);
+          if(x.next){ ln.appendChild(document.createTextNode(' ')); var nx=document.createElement('span'); nx.className='rb-next'; nx.textContent=x.next; ln.appendChild(nx); }
+          bw.appendChild(ln);
+          if(typeof x.pct==='number'){ var rb=document.createElement('span'); rb.className='rb-bar'; rb.setAttribute('role','progressbar');
+            rb.setAttribute('aria-valuemin','0'); rb.setAttribute('aria-valuemax','100'); rb.setAttribute('aria-valuenow',String(Math.max(0,Math.min(100,x.pct))));
+            rb.setAttribute('aria-label',x.label); rb.setAttribute('aria-valuetext',x.done+(x.next?', '+x.next:''));
+            var fi=document.createElement('i'); fi.style.width=Math.max(0,Math.min(100,x.pct))+'%'; rb.appendChild(fi); bw.appendChild(rb); }
+          vWhen.appendChild(bw); if(i<rec.length-1) vWhen.appendChild(document.createTextNode(' ')); return;
+        }
         var b=document.createElement('b'); b.textContent=x.label;
         vWhen.appendChild(b);
         vWhen.appendChild(document.createTextNode(' '));
@@ -7484,12 +7498,21 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var gb=goneBarOf(r), gbEs=(document.documentElement.lang||'').slice(0,2)==='es';   /* (Stage GH, owner 10:21am 12 Dec: "let it so smooth transition and the bar gets kept") */
       lifeRows(r).forEach(function(x){ if(gb&&x[0]==='Went home'&&x[1]===gb.a) out.push({label:x[0],text:(gbEs?niceDateEs:niceDate)(x[1]),pick:gb,es:gbEs}); else out.push({label:x[0],iso:x[1]}); });
       var pp=planPaidOf(r), esP=document.documentElement.lang==='es';
+      var bd=[], dayS=function(iso){ return pickupSay({iso:iso,part:''},esP,false).replace(/^\S+ /,''); };
+      var hasMoney=function(){ return bd.some(function(x){ return x.band==='money'; }); };
+      if(waitingHome(r)&&r.partsFrom&&r.paidOff){ out=out.filter(function(x){ return x.label!=='Paid off'; });
+        bd.push({band:'money',label:esP?'Pago':'Payment',done:(esP?'Pagado por completo el ':'Paid in full ')+dayS(r.paidOff),next:'',pct:100}); }
+      else if(waitingHome(r)&&r.status==='sold'&&r.soldOn&&!r.partsFrom){ out=out.filter(function(x){ return x.label!=='Sold, paid in full'; });
+        bd.push({band:'money',label:esP?'Pago':'Payment',done:(esP?'Pagado por completo el ':'Paid in full ')+dayS(r.soldOn),next:'',pct:100}); }
       if(r.partsFrom&&!r.paidOff&&r.status!=='available'&&pp){
-        out.push({label:'Paid so far',text:'$'+pp.paid+(esP?' de $':' of $')+pp.of+(pp.left>0?(esP?' · faltan $':' · $')+pp.left+(esP?'':' to go'):''),bar:pp});
+        if(!waitingHome(r)) out.push({label:'Paid so far',text:'$'+pp.paid+(esP?' de $':' of $')+pp.of+(pp.left>0?(esP?' · faltan $':' · $')+pp.left+(esP?'':' to go'):''),bar:pp});   /* gone home and still paying: its card is unchanged for now */
+        else bd.push({band:'money',label:esP?'Pagos':'Payments',done:'$'+pp.paid+(esP?' pagados':' paid'),
+          next:pp.left>0?(r.planDue?('$'+pp.left+(esP?' para el ':' by ')+dayS(r.planDue)):(esP?'faltan $'+pp.left:'$'+pp.left+' to go')):'',pct:pp.pct});
       } else if(r.partsFrom&&!r.paidOff&&r.status!=='available'&&typeof r.planPct==='number'&&r.planPct>=0&&r.planPct<=100){
-        out.push({label:'Paid so far',text:Math.round(r.planPct)+(document.documentElement.lang==='es'?' %':'%')});
+        if(!waitingHome(r)) out.push({label:'Paid so far',text:Math.round(r.planPct)+(document.documentElement.lang==='es'?' %':'%')});
+        else bd.push({band:'money',label:esP?'Pagos':'Payments',done:Math.round(r.planPct)+(esP?' % pagado':'% paid'),next:'',pct:Math.round(r.planPct)});
       }
-      if(r.partsFrom&&!r.paidOff&&r.status!=='available'&&r.planDue){ out.push({label:'Paid off by',iso:r.planDue}); }
+      if(r.partsFrom&&!r.paidOff&&r.status!=='available'&&r.planDue&&!(pp&&pp.left>0&&waitingHome(r))){ out.push({label:'Paid off by',iso:r.planDue}); }   /* (279) with an amount left, the day rides on the money bar */
       var pmate=planNextOf(r)||planFirstOf(r);
       if(pmate&&r.partsFrom&&!r.paidOff&&r.status!=='available'){
         var pfirst=planNextOf(r)?r:pmate, pof=+pfirst.planTotal||+pfirst.price||0;
@@ -7516,8 +7539,11 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       if(+r.deposit>0&&(r.status==='reserved'||r.status==='sold')){
         if(dfrom) out.push({label:esP?'Dep\u00f3sito de':'Deposit from',text:dfrom.name,href:'#r-'+addrOf(dfrom),chip:true,
           title:(esP?'La ficha de ':'The listing of ')+dfrom.name,tail:'\u00b7 $'+r.deposit});
-        else if(!r.partsFrom&&r.status==='reserved'&&+r.price>+r.deposit){ var dpo=+r.price, dpp=Math.round(+r.deposit); out.push({label:esP?'Dep\u00f3sito':'Deposit',text:'$'+dpp+(esP?' de $':' of $')+dpo+(esP?' \u00b7 faltan $':' \u00b7 $')+(dpo-dpp)+(esP?'':' to go'),bar:{paid:dpp,of:dpo,left:dpo-dpp,pct:Math.round(dpp*100/dpo)}}); }
-        else out.push({label:esP?'Dep\u00f3sito':'Deposit',text:'$'+r.deposit});
+        var dpo=+r.price||0, dpp=Math.round(+r.deposit); if(rm&&!pmate&&+r.pairOff>0&&+r.pairOff<100) dpo=Math.round(dpo*(100-r.pairOff)/100);
+        if(!hasMoney()&&waitingHome(r)&&r.status==='reserved'&&dpo>dpp){ var dpd=String(r.depositOn||r.reservedOn||''), dated=!dfrom&&!r.partsFrom&&/^\d{4}-\d{2}-\d{2}$/.test(dpd);
+          bd.push({band:'money',label:r.partsFrom?(esP?'Pagos':'Payments'):(esP?'Dep\u00f3sito':'Deposit'),done:'$'+dpp+(esP?' pagados':' paid')+(dated?' '+dayS(dpd):''),
+            next:r.partsFrom?(esP?'faltan $'+(dpo-dpp):'$'+(dpo-dpp)+' to go'):('$'+(dpo-dpp)+(esP?' al recoger':' at pickup')),pct:Math.round(dpp*100/dpo)}); }
+        else if(!dfrom&&!hasMoney()) out.push({label:esP?'Dep\u00f3sito':'Deposit',text:'$'+r.deposit});
       }
       var seen=seenOf(r);   /* (6 Dec 2026) the day its buyer saw it in person: the day only, never an hour or a name */
       if(seen) out.push({label:esP?'Visto en persona':'Seen in person',text:pickupSay(seen,esP,false)});
@@ -7525,13 +7551,15 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var vis=visitOf(r);   /* (5 Dec 2026) a visit before it goes home: the day and the part of the day, never an hour or a name */
       if(vis) out.push({label:esP?'Visita prevista':'Visit planned',text:pickupSay(vis,esP,false)});
       var pkb=pickBarOf(r), ppk=planPickupOf(r);   /* (26 Nov 2026) the day it is expected to go home, the last line of the plan; (5 Dec 2026) with its progress bar */
-      if(pkb) out.push({label:esP?'Recogida prevista':'Projected pickup',text:pickRangeSay(pkb,esP),pick:pkb,es:esP});   /* the days in words, the bar under them with the reservation day at its start and the pickup days at its end */
+      if(pkb) bd.push({band:'time',label:esP?'Recogida':'Pickup',done:pickRangeSay(pkb,esP),pct:pkb.pct,
+        next:pkb.left>1?(esP?('Faltan '+pkb.left+' d\u00edas'):(pkb.left+' days to go')):(pkb.left===1?(esP?'Falta 1 d\u00eda':'1 day to go'):(esP?'Cualquier d\u00eda':'Any day now'))});   /* the days in words, the bar under them with the reservation day at its start and the pickup days at its end */
       else if(ppk) out.push({label:esP?'Recogida prevista':'Projected pickup',text:pickupSay(ppk,esP,true)});
-      else if(waitingHome(r)) out.push({label:esP?'Recogida prevista':'Projected pickup',text:esP?'Sin confirmar':'Unknown'});   /* (Stage PU) */
+      else if(waitingHome(r)) out.push({label:esP?'Recogida prevista':'Projected pickup',text:esP?'Sin confirmar':'Not set'});   /* (279) a plain fact while there is no day: no empty bar */   /* (Stage PU) */
       if(r.ear) out.push({label:'Ear number',text:String(r.ear)});
       var w=lastWeight(r);
       if(w) out.push({label:'Weight',text:weightText(w),iso:w.on||''});
-      return out;
+      bd.sort(function(a,b){ return (a.band==='money'?0:1)-(b.band==='money'?0:1); }); if(bd.length&&out.length) bd[0].first=true;
+      return out.concat(bd);
     }
     function lastWeight(r){
       var ws=(r.weights||[]).filter(function(w){ return w&&((+w.lb)||(+w.oz)); });
