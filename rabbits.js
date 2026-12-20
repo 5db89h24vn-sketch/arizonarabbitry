@@ -2477,8 +2477,9 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
-    reservedOn: "",
+    status:  "reserved",                       /* his words, 3:57pm 19 Dec 2026: "make it's so that pepper shows it was reserved. yesterday with a $200 deposit ... they chose to do 200. How much is contributed towards the price of a rabbit so similar to a payment plan scale" (an earlier reservation was cancelled 29 Nov 2026) */
+    reservedOn: "2026-12-18",
+    deposit: 200,
     soldOn:  "",
     ear:     "",
     weights: [],
@@ -2732,6 +2733,7 @@ const RABBITS = [
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
     status: "reserved",
     reservedOn: "2026-12-02",   /* his word, 10:37pm 2 Dec 2026: "It's been reserved" */
+    deposit: 50,                               /* his words, about 10:37pm 2 Dec 2026: $50 deposit received, $300 due at pickup; shown as the paid-so-far bar by his word, 4:00pm 19 Dec 2026: "for every rabbit that has a $50 deposit, show the same payment scale" */
     planPickup:   "2026-12-14",                /* his words, 10:38pm 9 Dec 2026: "Espresso will be anywhere between the 14th and the 19th" */
     planPickupTo: "2026-12-19",
     soldOn: "",
