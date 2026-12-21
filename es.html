@@ -1232,6 +1232,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 }
 </style>
 <style id="cards279">.viewer-when .rec-band{grid-column:1/-1;display:block;min-width:0}.viewer-when .rec-band.rb-first{margin-top:5px;padding-top:8px;border-top:1px solid var(--paper-2)}.viewer-when .rec-band+.rec-band{margin-top:5px}.rb-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.rb-line>b{font-size:10.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}.rb-done{white-space:nowrap;color:var(--ink)}.rb-next{margin-left:auto;white-space:nowrap;font-weight:600;color:var(--hold)}.rb-bar{position:relative;display:block;height:6px;margin:6px 0 4px;border-radius:3px;background:var(--hold-line)}.rb-bar>i{position:absolute;left:0;top:0;bottom:0;min-width:6px;max-width:calc(100% - 6px);border-radius:3px;background:var(--hold)}.rb-bar>i::after{content:"";position:absolute;right:-6px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--hold);box-shadow:0 0 0 2px var(--card)}</style>
+<style id="disp8">.pk-ends{flex-wrap:wrap;gap:0 8px}.pk-ends>span{white-space:nowrap}.pk-ends>span:last-child{margin-left:auto}@media (max-width:359px){.vped-card .ped-sum>.ped-ic{display:none}}</style>
 </head>
 <body>
 
@@ -6875,7 +6876,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var t=pedTree(s), open=pedOpenNext; pedOpenNext=false;
       var two=[t.sire,t.dam].filter(Boolean);
       var faces=two.map(function(n){ return pedFace(n,'','26px'); }).join('');
-      var names=two.map(function(n){ return '<b>'+esc(n.rec.name||'')+'</b>'; }).join(' and ');
+      var names=two.map(function(n){ return '<b>'+esc(n.rec.name||'')+'</b>'; }).join(' and\u00a0');
       var me={name:s.name,ear:s.ear,weight:s.weight,reg:''};
       pedCardEl();
       vPed.innerHTML='<details class="ped-fold"'+(open?' open':'')+'><summary><span class="ped-sum"><span class="ped-ic" aria-hidden="true">'+PED_IC+'</span><span class="ped-st"><small>Pedigree</small>'+
@@ -10897,7 +10898,7 @@ html:not(.pick) #rail.grid-compact .lkcover-at{display:none}
   if(!rail||!group) return;
   var key='ar-rabbit-grid-columns', preferred=0,   /* (27 Nov 2026, Site Ideas 222) 0: no choice yet, the width decides */
   buttons=[].slice.call(group.querySelectorAll('[data-grid-choice]'));
-  var fitQ=0; function fitSoon(){ if(fitQ) return; fitQ=1; (window.requestAnimationFrame||function(f){ return setTimeout(f,16); })(function(){ fitQ=0; fitLabels(); }); } function fitLabels(){ rail.classList.add('lbl-measure'); var cards=[].slice.call(rail.querySelectorAll('.bunny')), m=null; for(var i=0;i<cards.length&&!m;i++){ var x=cards[i].querySelector('.bunny-media'); if(x&&x.offsetWidth>0) m=x; } rail.classList.toggle('lbl-compact',!!m&&m.offsetWidth<170); cards.forEach(function(c){ c.classList.remove('lbl-t1','lbl-t2'); c.removeAttribute('data-lbl-tight'); }); if(rail.classList.contains('lbl-compact')) cards.forEach(function(c){ var a=c.querySelector('.bunny-media>.pedmark'), b=c.querySelector('.bunny-media>.shots'); if(!a||!b||!a.offsetWidth||!b.offsetWidth) return; var md=a.parentNode, hit=function(){ var k=(md.getBoundingClientRect().width/(md.offsetWidth||1))||1; return (b.getBoundingClientRect().left-a.getBoundingClientRect().right)/k<3; }; if(hit()){ c.classList.add('lbl-t1'); if(hit()){ c.classList.add('lbl-t2'); if(hit()) c.setAttribute('data-lbl-tight','overflow'); } } }); void rail.offsetWidth; rail.classList.remove('lbl-measure'); } try{ if(window.ResizeObserver){ var ro=new ResizeObserver(fitSoon); ro.observe(rail); var watch=function(){ [].forEach.call(rail.querySelectorAll('.bunny-media>.pedmark,.bunny-media>.shots,.bunny-media>.status'),function(e){ ro.observe(e); }); }; watch(); if(window.MutationObserver) new MutationObserver(function(){ watch(); fitSoon(); }).observe(rail,{childList:true,subtree:false,attributes:true,attributeFilter:['data-breed-filter','data-grid-columns']}); } }catch(e){} window.addEventListener('resize',fitLabels); document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-breed-choice],[data-grid-choice]')) setTimeout(fitLabels,0); });
+  var fitQ=0; function fitSoon(){ if(fitQ) return; fitQ=1; (window.requestAnimationFrame||function(f){ return setTimeout(f,16); })(function(){ fitQ=0; fitLabels(); }); } function fitLabels(){ rail.classList.add('lbl-measure'); var cards=[].slice.call(rail.querySelectorAll('.bunny')), m=null; for(var i=0;i<cards.length&&!m;i++){ var x=cards[i].querySelector('.bunny-media'); if(x&&x.offsetWidth>0) m=x; } rail.classList.toggle('lbl-compact',!!m&&(m.offsetWidth<170||(rail.getAttribute('data-grid-columns')==='4'&&m.offsetWidth<215))); cards.forEach(function(c){ c.classList.remove('lbl-t1','lbl-t2'); c.removeAttribute('data-lbl-tight'); }); if(rail.classList.contains('lbl-compact')) cards.forEach(function(c){ var a=c.querySelector('.bunny-media>.pedmark'), b=c.querySelector('.bunny-media>.shots'); if(!a||!b||!a.offsetWidth||!b.offsetWidth) return; var md=a.parentNode, hit=function(){ var k=(md.getBoundingClientRect().width/(md.offsetWidth||1))||1; return (b.getBoundingClientRect().left-a.getBoundingClientRect().right)/k<3; }; if(hit()){ c.classList.add('lbl-t1'); if(hit()){ c.classList.add('lbl-t2'); if(hit()) c.setAttribute('data-lbl-tight','overflow'); } } }); void rail.offsetWidth; rail.classList.remove('lbl-measure'); } try{ if(window.ResizeObserver){ var ro=new ResizeObserver(fitSoon); ro.observe(rail); var watch=function(){ [].forEach.call(rail.querySelectorAll('.bunny-media>.pedmark,.bunny-media>.shots,.bunny-media>.status'),function(e){ ro.observe(e); }); }; watch(); if(window.MutationObserver) new MutationObserver(function(){ watch(); fitSoon(); }).observe(rail,{childList:true,subtree:false,attributes:true,attributeFilter:['data-breed-filter','data-grid-columns']}); } }catch(e){} window.addEventListener('resize',fitLabels); document.addEventListener('click',function(e){ if(e.target.closest&&e.target.closest('[data-breed-choice],[data-grid-choice]')) setTimeout(fitLabels,0); });
   function valid(value){ value=String(value); return /^(2|3|4)$/.test(value)?+value:2; }
   try{ var saved=localStorage.getItem(key); if(saved) preferred=valid(saved); }catch(e){}
   function apply(){
@@ -10906,7 +10907,7 @@ html:not(.pick) #rail.grid-compact .lkcover-at{display:none}
     if(pop&&dk&&!wide&&group.parentNode!==pop) pop.insertBefore(group,dk); else if(wide&&home&&group.parentNode!==home) home.appendChild(group);
     rail.setAttribute('data-grid-columns',String(columns));  /* (17 Dec 2026, QUEUE 86/87) grid: no sideways arrows; small photos: compact labels, recomputed on every change */ if(rail.parentElement) rail.parentElement.classList.add('rail-is-grid'); fitLabels();
     rail.classList.toggle('grid-compact',columns>2&&!wide);   /* (Site Ideas 222) from a tablet's width up the card keeps everything */
-    buttons.forEach(function(button){ var n=+button.getAttribute('data-grid-choice'); button.hidden=n===4&&!wide; button.setAttribute('aria-pressed',n===columns?'true':'false'); });
+    buttons.forEach(function(button){ var n=+button.getAttribute('data-grid-choice'); button.hidden=n===4&&vw<700; button.setAttribute('aria-pressed',n===columns?'true':'false'); });
     group.hidden=false;
     if(focused&&buttons.indexOf(focused)!==-1&&focused.hidden){ buttons.filter(function(b){return +b.getAttribute('data-grid-choice')===columns;})[0].focus(); }
   }
@@ -10999,11 +11000,18 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   .rabbit-breed-filters .breed-filter-name{order:2;display:block;min-width:0;white-space:normal;overflow-wrap:normal;text-wrap:balance;text-align:left}
   .rabbit-breed-filters .breed-filter-count{order:3;flex:none;min-width:0;font-size:13px}
   
+  .rabbit-breed-filters.m,.rabbit-breed-filters.m *{transition:none!important}   
   .rabbit-breed-filters.fit button{flex:1 0 auto}
   .rabbit-breed-filters.fit .breed-filter-name{white-space:nowrap}
   .rabbit-breed-filters.fit button.two .breed-filter-name{white-space:normal;width:min-content}
   .rabbit-breed-filters.fit.tight button{padding:5px 6px;gap:4px;font-size:12px}
   .rabbit-breed-filters.fit.tight .breed-filter-symbol svg{width:19px;height:19px}
+  .rabbit-breed-filters.stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .rabbit-breed-filters.stack button{flex:initial;flex-direction:column;gap:3px;padding:7px 4px 8px;border-radius:16px;font-size:12px;line-height:1.2}
+  .rabbit-breed-filters.stack .breed-filter-symbol{display:inline-flex}
+  .rabbit-breed-filters.stack .breed-filter-symbol svg{order:0;width:30px;height:30px}
+  .rabbit-breed-filters.stack .breed-filter-name{order:0;overflow-wrap:anywhere;text-align:center}
+  .rabbit-breed-filters.stack .breed-filter-count{order:0;min-width:19px}
 }
 @media(max-width:599px){
   .bunnies>.bunny>.bunny-body{padding-top:11px;padding-bottom:12px}
@@ -11024,20 +11032,21 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   if(!window.ResizeObserver||!window.matchMedia) return;
   var mq=matchMedia('(min-width:340px) and (max-width:599px)');
   function len(b){ var n=b.querySelector('.breed-filter-name'); return n?n.textContent.trim().length:0; }
-  function fit(g){
+  function fit(g){ g.classList.add('m'); try{ fit0(g); } finally{ void g.offsetWidth; g.classList.remove('m'); } }   /* (QUEUE 8 E) measure with transitions off: see .m */
+  function fit0(g){
     var bs=[].slice.call(g.querySelectorAll('button'));
-    g.classList.remove('tight'); bs.forEach(function(b){ b.classList.remove('two'); });
+    g.classList.remove('tight','stack'); bs.forEach(function(b){ b.classList.remove('two'); });
     if(!mq.matches||!bs.length||!g.clientWidth){ g.classList.remove('fit'); return; }
     g.classList.add('fit');
     var over=function(){ return g.scrollWidth>g.clientWidth+0.5; };
     var multi=bs.filter(function(b){ var n=b.querySelector('.breed-filter-name'); return !!n&&/\s/.test(n.textContent.trim()); }).sort(function(a,b){ return len(b)-len(a); });
     for(var i=0;i<multi.length&&over();i++) multi[i].classList.add('two');
     if(over()) g.classList.add('tight');
-    if(over()){ g.classList.remove('fit','tight'); bs.forEach(function(b){ b.classList.remove('two'); }); }
+    if(over()){ g.classList.remove('fit','tight'); bs.forEach(function(b){ b.classList.remove('two'); }); g.classList.add('stack'); }   /* (QUEUE 8 F) no row fits: the stacked tile, as under 340 px */
   }
   function watch(g){
     if(g.__fitOn) return; g.__fitOn=true;
-    var w=-1, ro=new ResizeObserver(function(){ var n=g.clientWidth; if(n===w) return; w=n; fit(g); });
+    var w=-1, raf=0, ro=new ResizeObserver(function(){ var n=g.clientWidth; if(n===w) return; w=n; if(raf) return; raf=requestAnimationFrame(function(){ raf=0; fit(g); }); });   /* (QUEUE 8 G) fit on the next frame, once: fitting inside the callback resized the observed row again */
     ro.observe(g);
     new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ if(ms[i].type==='childList'||ms[i].target.classList.contains('breed-filter-name')||ms[i].type==='characterData'){ w=g.clientWidth; fit(g); return; } } }).observe(g,{childList:true,subtree:true,characterData:true});
     fit(g);
