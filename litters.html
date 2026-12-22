@@ -611,8 +611,18 @@ a.parent{align-items:flex-start}
 .wall{margin-top:44px}
 .wall h2{font-family:var(--serif);font-weight:500;font-size:21px;margin-bottom:4px}
 .wallhead{font-family:var(--serif);font-weight:500;font-size:15.5px;margin-top:22px}
-.wallhead a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
-@media(hover:hover){.wallhead a:hover{color:var(--brick-dk);border-color:var(--brick)}}
+.wallhead a{position:relative;display:flex;flex-direction:column;align-items:flex-start;color:var(--ink);text-decoration:none}
+.wallhead a::before{content:'';position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+.wallhead .wh-date>span{border-bottom:1px solid var(--line)}
+.wallhead .wh-go{display:inline-flex;align-items:center;gap:6px;font-family:var(--sans);font-size:14px;line-height:1.4;
+  color:var(--brick-dk);white-space:nowrap}
+.wallhead .wh-go::after{content:'';flex:none;width:7px;height:7px;border-right:1.5px solid currentColor;
+  border-bottom:1.5px solid currentColor;transform:rotate(-45deg)}
+.wallhead .wh-date>span,.wallhead .wh-go{transition:color .15s,border-color .15s}
+@media(min-width:360px){:lang(en) .wallhead a{flex-flow:row wrap;align-items:baseline;justify-content:space-between;column-gap:14px}}
+@media(min-width:480px){.wallhead a{flex-flow:row wrap;align-items:baseline;justify-content:space-between;column-gap:14px}}
+@media(min-width:700px){.wallhead a,:lang(en) .wallhead a{display:inline-flex;justify-content:flex-start;column-gap:18px}}
+@media(hover:hover){.wallhead a:hover .wh-date>span{color:var(--brick-dk);border-color:var(--brick)}.wallhead a:hover .wh-go{color:var(--brick)}}
 .wt-main{display:block;color:inherit;text-decoration:none}
 
 .wt a:focus-visible{outline-offset:-3px}
@@ -3083,7 +3093,10 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
           var lead='';
           if(hasLitter){
             var la=document.createElement('a');la.href='#'+lid;
-            la.textContent=lead+'Born '+full(d);head.appendChild(la);
+            var ld=document.createElement('span');ld.className='wh-date';
+            var lt=document.createElement('span');lt.textContent=lead+'Born '+full(d);ld.appendChild(lt);
+            var lg=document.createElement('span');lg.className='wh-go';lg.textContent='See this litter';
+            la.appendChild(ld);la.appendChild(document.createTextNode(' '));la.appendChild(lg);head.appendChild(la);
           }else head.textContent=lead+'Born '+full(d);
           wall.appendChild(head);
         }
@@ -3109,7 +3122,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
           if(pic){ pic.appendChild(im); main.appendChild(pic); } else main.appendChild(im);
           main.appendChild(b);main.appendChild(sm);
           tile.appendChild(main);
-          if(hasLitter){
+          if(hasLitter&&dobs.length===1){
             var lit=document.createElement('a');lit.className='wt-lit';
             lit.href='#'+lid;lit.textContent='See this litter \u2192';
             tile.appendChild(lit);
