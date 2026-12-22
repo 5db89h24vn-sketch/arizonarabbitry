@@ -3937,7 +3937,9 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       M3={Jan:'ene',Feb:'feb',Mar:'mar',Apr:'abr',May:'may',Jun:'jun',Jul:'jul',Aug:'ago',Sep:'sept',Oct:'oct',Nov:'nov',Dec:'dic'};
     return String(t).replace(/^the litter born (\d+) ([A-Z][a-z]+)$/,function(_,d,m){ return 'la camada nacida el '+d+' de '+(M[m]||m); })
       .replace(/^the ([A-Z][a-z]+(?: [A-Z][a-z]+)?) crosses born (\d+) ([A-Z][a-z]{2})$/,function(_,b,d,m){ return 'las cruzas de '+b+' nacidas el '+d+' '+(M3[m]||m); })
-      .replace(/^the ([A-Z][a-z]+(?: [A-Z][a-z]+)?)s born (\d+) ([A-Z][a-z]{2})$/,function(_,b,d,m){ return 'los '+b+' nacidos el '+d+' '+(M3[m]||m); }); }
+      .replace(/^the ([A-Z][a-z]+(?: [A-Z][a-z]+)?)s born (\d+) ([A-Z][a-z]{2})$/,function(_,b,d,m){ return 'los '+b+' nacidos el '+d+' '+(M3[m]||m); })
+      .replace(/^the ([A-Z][a-z]+) litter$/,function(_,m){ return M[m]?'la camada de '+M[m]:_; })
+      .replace(/^every litter$/,'todas las camadas'); }
   function waitingText(n, label){
     if(document.documentElement.lang==='es') return (n===1?'<b>1 persona</b> espera ':'<b>'+n+' personas</b> esperan ')+esLabel(label)+'.';   /* (27 Nov 2026) said in Spanish here: the page's dictionary only reached the label, so the line read half in English */
     return (n===1?'<b>1 person</b> is':'<b>'+n+' people</b> are')+' waiting on '+tieLastWords(label)+'.';
