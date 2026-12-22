@@ -1630,7 +1630,9 @@ const RABBITS = [
     dob:    "2026-11-20",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "available",
+    status: "reserved",                       /* his words in the website chat, read at 12:14pm Arizona on 22 Dec 2026: "Macaron was just reserved for $50, so make sure you update that ASAP on the website" */
+    reservedOn: "2026-12-22",                 /* the day he said it: "just reserved" */
+    deposit: 50,                               /* the same message: "reserved for $50" */
     soldOn: "",
     ear:    "",
     weights: [],
