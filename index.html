@@ -2749,8 +2749,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       <p class="vback" id="viewerBackP" hidden></p>
       <div class="viewer-head"><h2 id="viewer-name" tabindex="-1"></h2><span class="vprice"><span class="price" id="viewerPrice"></span></span><a class="vhistlink" id="viewerHistLink" href="#viewerWhyPanel" hidden>Price history</a><p class="vsale" id="viewerSaleLine" hidden></p></div>
 
-      <div class="viewer-sub"><p class="viewer-meta" id="viewerMeta"></p><ul class="viewer-tags" id="viewerTags" hidden></ul></div><div class="vmix" id="viewerMix" role="group" hidden></div><div class="vcm" id="viewerComing" hidden></div>
-      <p class="vready" id="viewerReady" hidden></p>
+      <p class="vready" id="viewerReady" hidden></p><div class="viewer-sub"><p class="viewer-meta" id="viewerMeta"></p><ul class="viewer-tags" id="viewerTags" hidden></ul></div><div class="vmix" id="viewerMix" role="group" hidden></div><div class="vcm" id="viewerComing" hidden></div>
+      
       <p class="vlast" id="viewerLast" hidden></p>
       <div class="viewer-mark" id="viewerMark" hidden></div>
       <div class="vmoney" id="viewerMoney" hidden>
@@ -11231,7 +11231,7 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   function xmas(){
     var v=D.getElementById('viewerReady'); if(!v) return;
     var x=D.getElementById('viewerXmas');
-    if(!x){ x=D.createElement('p'); x.className='vxmas'; x.id='viewerXmas'; x.hidden=true; x.textContent=ES?XMAS_ES:XMAS_EN; v.insertAdjacentElement('afterend',x); }
+    if(!x){ x=D.createElement('p'); x.className='vxmas'; x.id='viewerXmas'; x.hidden=true; x.textContent=ES?XMAS_ES:XMAS_EN; var vm=D.getElementById('viewerMoney'); if(vm&&vm.parentNode) vm.parentNode.insertBefore(x,vm); else v.insertAdjacentElement('afterend',x); }   /* (22 Dec 2026) the state line moved up under the name; the December note stays with the deposit lines */
     var t=today(), y=t.slice(0,4), on=t>=y+'-12-01'&&t<=y+'-12-24', txt=(v.textContent||'').trim();
     var show=on&&!v.hidden&&!v.classList.contains('vlock')&&!!txt&&!/\d/.test(txt);
     if(x.hidden===show) x.hidden=!show;
