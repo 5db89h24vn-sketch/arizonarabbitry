@@ -8856,7 +8856,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var t=ev.target; if(!t||!t.closest) return;
       if(t.closest('.partschip')){ window.payOpenNext=true; return; }
       var lk=t.closest('.bunny-link'), card=lk&&lk.closest('.bunny'), pm=card&&card.querySelector('.planmark, .plan-meta, .partsline');   /* (Round 193g) the offer's line too */
-      if(pm){ var b=pm.getBoundingClientRect(); if(ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom) window.payOpenNext=true; }
+      if(pm){ var b=pm.getBoundingClientRect(); if(b.width>0&&b.height>0&&ev.clientX>=b.left&&ev.clientX<=b.right&&ev.clientY>=b.top&&ev.clientY<=b.bottom) window.payOpenNext=true; }
     },true);
     if(vMark) vMark.addEventListener('click',function(ev){
       var bt=ev.target.closest&&ev.target.closest('.markmore'); if(!bt||!vMark.contains(bt)) return;
