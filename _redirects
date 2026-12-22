@@ -13,6 +13,17 @@
 /netherland-dwarf /netherland-dwarfs 301
 /rabbits /#available 301
 /conejos /es#available 301
+# The Spanish pages by the address people type (22 Dec 2026): /es/ and the page's name opens that page in Spanish.
+/es/litters /es-litters 301
+/es/updates /es-updates 301
+/es/terms /es-terms 301
+/es/changes /es-changes 301
+/es/about /es-about 301
+/es/delivery /es-delivery 301
+/es/which-rabbit /es-which-rabbit 301
+/es/holland-lops /es-holland-lops 301
+/es/netherland-dwarfs /es-netherland-dwarfs 301
+/es/phoenix /es-phoenix 301
 # BEGIN EXACT CRAWL RECOVERY (proposed, 2 Dec 2026)
 /photos/biscuit.960.db57dcda.jpg /photos/biscuit.960.716ba3f5.jpg 301
 /photos/toffee.960.08091cd6.jpg /photos/toffee.960.f08e1a76.jpg 301
