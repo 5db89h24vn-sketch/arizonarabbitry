@@ -1633,6 +1633,7 @@ const RABBITS = [
     status: "reserved",                       /* his words in the website chat, read at 12:14pm Arizona on 22 Dec 2026: "Macaron was just reserved for $50, so make sure you update that ASAP on the website" */
     reservedOn: "2026-12-22",                 /* the day he said it: "just reserved" */
     deposit: 50,                               /* the same message: "reserved for $50" */
+    planPickup: "2026-12-23",                  /* his words in the website chat, read between 12:41pm and 12:46pm Arizona on 22 Dec 2026: "the drop off for macaron is for tomorrow" (he brings Macaron to them; planPickup is the record's one line for the day a rabbit goes home; no part of the day was given) */
     soldOn: "",
     ear:    "",
     weights: [],
