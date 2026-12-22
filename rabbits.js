@@ -2914,16 +2914,18 @@ const RABBITS = [
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
     ],
-    price:  250,                               /* launch-day price kept (his word, 24 Nov 2026); before it, 5 Nov 2026, 10:23pm: "make both white rabbits $285 each" (9:50pm: $300) */
+    price:  150,                               /* the price it was listed at when it sold: $150 from 6 PM on 14 Dec 2026 (his words, 3:59pm 14 Dec: "I also want to make coconut $150"; the reason, about 4:20pm: "Older rabbit, healthy"). Written into the record on 21 Dec 2026, because the clock blocks at the foot of this file act only on an available rabbit. Before it: $180 from 5 Dec (Christmas sale); $250 from 25 Nov (launch-day price kept, his word, 24 Nov 2026); 5 Nov 2026, 10:23pm: "make both white rabbits $285 each" (9:50pm: $300) */
     wasPrice: 350,                             /* the first price, 22 Oct 2026 ("Make every single one 350") */
-    dealOn:   "2026-11-25",
-    dealTag:  "Launch-day price",
+    dealOn:   "2026-12-14",
+    dealKind: "age",
+    dealTag:  "Older, healthy",
     dealStays: true,
     dealScope: "rabbit",
     /* A SPECIAL, HIS WORDS 5 Nov 2026, 9:50pm and 9:51pm: "both of our white rabbits go down to $300 each ...
        This is basically a special because I need to clear up stock for all of these upcoming babies." No last
        day given, so none is printed; the SALE mark says it is a special. The two together are $500: BUNDLES, above. */
-    dealNote: "Our launch-day price for Coconut, kept",
+    dealNote: "Older than our new litters, and healthy",
+    dealNoteEs: "Mayor que nuestras camadas nuevas, y con buena salud",
     breed:  "Holland Lop cross",
     mother: "lop",
     father: "angora",
@@ -2932,9 +2934,11 @@ const RABBITS = [
     dob:    "2026-09-27",
     listedOn: "2026-10-22",
     ready:  "",
-    status:  "available",                      /* reservation cancelled: his words, 29 Nov 2026, 10:48pm: "Remove our four reserved rabbits. They got canceled" (Snickerdoodle, Mochi, Pepper, Coconut) */
-    reservedOn: "",
-    soldOn: "",
+    status:  "adopted",                        /* his words, 6:48pm 21 Dec 2026: "Mark coconut as sold ... today" and "It was picked up and seen today as well" (picked up means it went home that day). Before: available again from 29 Nov 2026, the reservation cancelled (his words, 10:48pm: "Remove our four reserved rabbits. They got canceled": Snickerdoodle, Mochi, Pepper, Coconut) */
+    reservedOn: "2026-12-21",                  /* sold outright counts as reserved the same day (the rule of 7 Oct) */
+    soldOn: "2026-12-21",                      /* the day he said it */
+    wentHome: "2026-12-21",                    /* the same message: "picked up ... today" */
+    seenOn:  "2026-12-21",                     /* the same message: "seen today" (the day only, never an hour or a name) */
     ear:    "",
     weights: [],
     photo:  "photos/coconut.jpg",
