@@ -4979,7 +4979,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         (partsLine(r)?'<p class="parts partsline">'+partsLine(r)+'</p>':'')+
         ((r.status==='available'&&noPlan(r))?'<p class="noplan">'+(document.documentElement.lang==='es'?'Sin plan de\u00a0pagos':'No payment\u00a0plan')+'</p>':'')+   /* (Round 193) no payment plan: said on the line the chip stands on */
         (pmk?'<p class="plan-meta">'+pmh+'</p>':'')+(stLabel?stMeta:'')+
-        '<p class="meta">'+meta+'</p>'+lastLine215(dealHTML(r,false),r)+(gsCan(r)?growHTML(r,false).replace(/<span class="grow-txt grow-open">[\s\S]*?<\/span>/,''):growHTML(r,false))+   /* (26 Nov 2026) "Open to reserve" / "Buy outright" is said by the button under it; a card with no button keeps the words */
+        '<p class="meta">'+meta+'</p>'+   /* (22 Dec 2026, his words: "don't have any extra spacing from here on out", "if people want to see more information, they can just look at the rabbit by clicking it") no card-only line here: a drop's reason, a promised drop, a pair price and "The last of its litter" are said in the listing, and the struck price stays on the price row */
+        (gsCan(r)?growHTML(r,false).replace(/<span class="grow-txt grow-open">[\s\S]*?<\/span>/,''):growHTML(r,false))+   /* (26 Nov 2026) "Open to reserve" / "Buy outright" is said by the button under it; a card with no button keeps the words */
         '<p class="desc">'+esc(r.note)+'</p>'+
         (gsCan(r)?gsCardHTML(r):
         (open?'<p class="cta-note">Asking is free. $50 reserves&nbsp;it.</p>':'')+
