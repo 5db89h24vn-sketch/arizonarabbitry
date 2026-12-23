@@ -1477,6 +1477,145 @@ const BUNDLES = [
 
 const RABBITS = [
 
+/* the same five without their clips, for a first release if the clips are not ready */
+  {
+    name:   "Taro",
+    photos: [
+      { src: "photos/taro.jpg", date: "2026-12-22" },
+      { src: "photos/taro-2.jpg", date: "2026-12-22" },
+      { src: "photos/taro-3.jpg", date: "2026-12-22" },
+      { src: "photos/taro-4.jpg", date: "2026-12-22" }
+    ],
+    price:  400,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "Make it $400" */
+    breed:  "Holland Lop cross",
+    mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
+    father: "rootbeer",
+    sex:    "",
+    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-11-26",
+    listedOn: "2026-12-23",
+    ready:  "23 Dec",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/taro.jpg",
+    pairOffFrom: "2026-12-23T10:00:00-07:00",   /* his words: "the 20% discount can also work for this litter": the 20% for a second rabbit works on two of these five from the opening (this sets aside, for this litter, the week hold he made standard on 14 Dec 2026) */
+    opensAt: "2026-12-23T10:00:00-07:00",           /* his words: "All the bunnies will go live 10AM tomorrow!" and "post them tonight and make sure you have a countdown tied to them"; no onePerUntil: "And people can buy more than one" */
+    note:   "As far as a plush coat goes, this one is my personal favorite. It has very good density overall."   /* his two sentences, the exclamation mark and the opening And taken off; the name is the keeper's, his to change */
+  },
+
+  {
+    name:   "Fig",
+    photos: [
+      { src: "photos/fig.jpg", date: "2026-12-22" },
+      { src: "photos/fig-2.jpg", date: "2026-12-22" },
+      { src: "photos/fig-3.jpg", date: "2026-12-22" },
+      { src: "photos/fig-4.jpg", date: "2026-12-22" }
+    ],
+    price:  375,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "it will be $375" */
+    breed:  "Holland Lop cross",
+    mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
+    father: "rootbeer",
+    sex:    "",
+    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-11-26",
+    listedOn: "2026-12-23",
+    ready:  "23 Dec",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/fig.jpg",
+    pairOffFrom: "2026-12-23T10:00:00-07:00",   /* his words: "the 20% discount can also work for this litter": the 20% for a second rabbit works on two of these five from the opening (this sets aside, for this litter, the week hold he made standard on 14 Dec 2026) */
+    opensAt: "2026-12-23T10:00:00-07:00",           /* his words: "All the bunnies will go live 10AM tomorrow!" and "post them tonight and make sure you have a countdown tied to them"; no onePerUntil: "And people can buy more than one" */
+    note:   "Stretched out long on the ledge in its photos, one ear up in three of the four."   /* the keeper's, from the four photos only (he said nothing about this one beyond the price): what a reader can see, so the three grey ones can be told apart; the name is the keeper's, his to change */
+  },
+
+  {
+    name:   "Hazelnut",
+    photos: [
+      { src: "photos/hazelnut.jpg", date: "2026-12-22" },
+      { src: "photos/hazelnut-2.jpg", date: "2026-12-22" },
+      { src: "photos/hazelnut-3.jpg", date: "2026-12-22" },
+      { src: "photos/hazelnut-4.jpg", date: "2026-12-22" }
+    ],
+    price:  400,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "It will be $400" */
+    breed:  "Holland Lop cross",
+    mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
+    father: "rootbeer",
+    sex:    "",
+    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-11-26",
+    listedOn: "2026-12-23",
+    ready:  "23 Dec",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/hazelnut.jpg",
+    pairOffFrom: "2026-12-23T10:00:00-07:00",   /* his words: "the 20% discount can also work for this litter": the 20% for a second rabbit works on two of these five from the opening (this sets aside, for this litter, the week hold he made standard on 14 Dec 2026) */
+    opensAt: "2026-12-23T10:00:00-07:00",           /* his words: "All the bunnies will go live 10AM tomorrow!" and "post them tonight and make sure you have a countdown tied to them"; no onePerUntil: "And people can buy more than one" */
+    note:   "Very beautiful coat, and a dense build overall."   /* his sentence; the name is the keeper's, his to change */
+  },
+
+  {
+    name:   "Oolong",
+    photos: [
+      { src: "photos/oolong.jpg", date: "2026-12-22" },
+      { src: "photos/oolong-2.jpg", date: "2026-12-22" },
+      { src: "photos/oolong-3.jpg", date: "2026-12-22" }
+    ],
+    price:  375,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "It will be for 375" */
+    breed:  "Holland Lop cross",
+    mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
+    father: "rootbeer",
+    sex:    "",
+    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-11-26",
+    listedOn: "2026-12-23",
+    ready:  "23 Dec",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/oolong.jpg",
+    pairOffFrom: "2026-12-23T10:00:00-07:00",   /* his words: "the 20% discount can also work for this litter": the 20% for a second rabbit works on two of these five from the opening (this sets aside, for this litter, the week hold he made standard on 14 Dec 2026) */
+    opensAt: "2026-12-23T10:00:00-07:00",           /* his words: "All the bunnies will go live 10AM tomorrow!" and "post them tonight and make sure you have a countdown tied to them"; no onePerUntil: "And people can buy more than one" */
+    note:   "Its ears stand out to the sides in every photo."   /* the keeper's, from the three photos only (he said nothing about this one beyond the price); the name is the keeper's, his to change */
+  },
+
+  {
+    name:   "Caramel",
+    photos: [
+      { src: "photos/caramel.jpg", date: "2026-12-22" },
+      { src: "photos/caramel-2.jpg", date: "2026-12-22" },
+      { src: "photos/caramel-3.jpg", date: "2026-12-22" },
+      { src: "photos/caramel-4.jpg", date: "2026-12-22" },
+      { src: "photos/caramel-5.jpg", date: "2026-12-22" },
+      { src: "photos/caramel-6.jpg", date: "2026-12-22" },
+      { src: "photos/caramel-7.jpg", date: "2026-12-22" }
+    ],
+    price:  400,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "This is going to be the last bunny. and it will be for $400." */
+    breed:  "Holland Lop cross",
+    mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
+    father: "rootbeer",
+    sex:    "",
+    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-11-26",
+    listedOn: "2026-12-23",
+    ready:  "23 Dec",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/caramel.jpg",
+    pairOffFrom: "2026-12-23T10:00:00-07:00",   /* his words: "the 20% discount can also work for this litter": the 20% for a second rabbit works on two of these five from the opening (this sets aside, for this litter, the week hold he made standard on 14 Dec 2026) */
+    opensAt: "2026-12-23T10:00:00-07:00",           /* his words: "All the bunnies will go live 10AM tomorrow!" and "post them tonight and make sure you have a countdown tied to them"; no onePerUntil: "And people can buy more than one" */
+    note:   "Smaller than its twin sibling, with a much more contrasting coat, which makes it appear very special."   /* his sentences; he did not say which rabbit the twin is, so none is named; the name is the keeper's, his to change */
+  },
+
+
   /* (Stage NB, 13 Dec 2026) the litters of 19 and 20 Nov, listed tonight, opening 14 Dec at 6 PM */
   {
     name:   "Boba",
@@ -3195,4 +3334,18 @@ const RABBITS = [
     r.price=150; r.dealOn='2026-12-14'; r.dealKind='age'; r.dealTag='Older, healthy'; r.dealNote='Older than our new litters, and healthy';
     r.dealNoteEs='Mayor que nuestras camadas nuevas, y con buena salud'; r.dealStays=true; r.dealScope='rabbit'; delete r.dealEnds; delete r.dealBack; delete r.dealThrough;
   }
+})();
+
+(function(){
+  if(typeof RABBITS==='undefined'||!Array.isArray(RABBITS)) return;
+  var at=Date.parse('2026-12-23T10:00:00-07:00');
+  [{"name": "Malbec", "before": 360, "first": 385, "next": {"price": 350, "dealOn": "2026-12-23", "dealTag": "In line with the new litter", "dealNote": "Priced in line with our new rabbits", "dealNoteEs": "Precio a la par de nuestros conejos nuevos", "dealScope": "rabbit", "repriced": [{"on": "2026-11-17", "was": 385}, {"on": "2026-12-23", "was": 360}]}}, {"name": "Licorice", "before": 350, "first": 375, "next": {"price": 225, "dealOn": "2026-12-23", "dealTag": "A dislocated claw, priced for the vet", "dealNote": "One outer claw is dislocated, so the price is low: the difference is for the vet", "dealNoteEs": "Tiene dislocada una de las uñas de afuera, así que el precio es bajo: la diferencia es para el veterinario", "dealScope": "rabbit", "dealKind": "health", "note": "Black: soft black all over, the belly the same as the back. Long in profile, head up, on 13 November, and held up to show its belly in the clip. Licorice was playing in its cage and dislocated one of its outer claws. The claw is still attached and doesn't bother Licorice one bit. For a pet rabbit, not a digging one, it doesn't affect daily life.", "repriced": [{"on": "2026-11-17", "was": 375}, {"on": "2026-12-23", "was": 350}]}}].forEach(function(change){
+    RABBITS.forEach(function(r){
+      if(!r||r.name!==change.name||r.dob!=='2026-10-21'||r.status!=='available'||r.price!==change.before||r.wasPrice!==change.first||r.dealOn!=='2026-11-17'||r.dealStays!==true) return;
+      Object.keys(change.next).forEach(function(k){
+        var prior=r[k];
+        Object.defineProperty(r,k,{enumerable:true,configurable:true,get:function(){return Date.now()>=at?change.next[k]:prior;}});
+      });
+    });
+  });
 })();
