@@ -1671,12 +1671,12 @@ const RABBITS = [
     dob:    "2026-11-19",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "reserved",                        /* his words in his phone chat with Claude (not the website chat), read between 7:30pm and 7:35pm Arizona on 22 Dec 2026: "Mark sesame as reserved" and "Well, it’s gonna be on a payment plan" */
+    status: "adopted",                         /* his words, 4:45pm Arizona on 23 Dec 2026, in the website chat: "Sesame just got dropped off today" */
     reservedOn: "2026-12-22",                  /* the day he said it; the same message: "They already paid 100" and "Today" */
     partsFrom: "2026-12-22",                   /* on a payment plan from its first payment, which came in today (the same message) */
     planPaid: 100,                             /* the same message: "They already paid 100" (the plan is for the price, $485) */
-    planPickup: "2026-12-23",                  /* the same message: "They haven’t seen it yet, and they will be seeing it tomorrow. Tomorrow will be dropped off" (he brings Sesame to them; planPickup is the record's one line for the day a rabbit goes home; no part of the day was given; no seenOn, because they have not seen it yet) */
     soldOn: "",
+    wentHome: "2026-12-23",                    /* the same message */
     ear:    "",
     weights: [],
     photo:  "photos/sesame.jpg",
