@@ -4,7 +4,7 @@ NOTE
 Automated caption assessment, 22 December 2026: silero voice detection, Whisper (base.en and large-v3-turbo) and
 NVIDIA Parakeet TDT 0.6b v2 on the clip's own sound. Two remarks by people passing by. The second is the same in every reading; in the first, "it" was heard by one recognizer and "he" by the other.
 Direct listening was unavailable.
-Clip SHA256: 117d1ba754de9cfa8ffba1cba6179ba6c34b0a73e92ad50c35fcbbf7ddb9e1ca
+Clip SHA256: 5c6d0079489ee4d43f5a73b70b84ddcc83002ab74a954a1bb1139f6ab47b4773
 Clip length: 52.300 seconds; the captions start at time zero.
 
 00:00:00.000 --> 00:00:06.900

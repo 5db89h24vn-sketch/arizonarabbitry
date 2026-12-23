@@ -1,0 +1,17 @@
+WEBVTT
+
+NOTE
+Automated caption assessment, 22 December 2026: silero voice detection, Whisper (base.en and large-v3-turbo) and
+NVIDIA Parakeet TDT 0.6b v2 on the clip's own sound. One sentence at the start; the recognizers agree on "right here" and "the two Holland Lops" and differ on the small words between.
+Direct listening was unavailable.
+Clip SHA256: 358678c37de44a0cfba3ec10e0aa6a1e508a20d5bd19e331947c02658bdac6c7
+Clip length: 58.133 seconds; the captions start at time zero.
+
+00:00:00.000 --> 00:00:00.900
+[Background sound]
+
+00:00:00.900 --> 00:00:03.700
+Right here is going to be the two Holland Lops.
+
+00:00:03.700 --> 10:00:00.000
+[No talking, just background sound]
