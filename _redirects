@@ -55,8 +55,15 @@
 /Fig /rabbits/fig 301
 /hazelnut /rabbits/hazelnut 301
 /Hazelnut /rabbits/hazelnut 301
-/oolong /rabbits/oolong 301
-/Oolong /rabbits/oolong 301
+/almond /rabbits/almond 301
+/Almond /rabbits/almond 301
+# posted as Oolong for its first hours (23 Dec 2026): the old name opens the same rabbit
+/oolong /rabbits/almond 301
+/Oolong /rabbits/almond 301
+/rabbits/oolong /rabbits/almond 301
+/conejos/oolong /conejos/almond 301
+/r/oolong /r/almond 301
+/img/share-oolong.jpg /img/share-almond.jpg 301
 /caramel /rabbits/caramel 301
 /Caramel /rabbits/caramel 301
 /boba /rabbits/boba 301

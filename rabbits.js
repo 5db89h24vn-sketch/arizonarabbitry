@@ -1563,7 +1563,7 @@ const RABBITS = [
   },
 
   {
-    name:   "Oolong",
+    name:   "Almond",                         /* posted as Oolong for its first hours on 23 Dec 2026; his words, about 3:55am: "Do you think oolong sounds a little weird", "Just make sure all the names complement how each rabbit looks" */
     photos: [
       { src: "photos/oolong.jpg", date: "2026-12-22" },
       { src: "photos/oolong-2.jpg", date: "2026-12-22" },

@@ -1,6 +1,9 @@
 {
  "rule": "available, a price above 0; opensAt or null (open now); written from rabbits.js by lineopen.py",
  "rabbits": {
+  "almond": {
+   "opensAt": "2026-12-23T10:00:00-07:00"
+  },
   "boba": {
    "opensAt": "2026-12-14T18:00:00-07:00"
   },
@@ -24,9 +27,6 @@
   },
   "malbec": {
    "opensAt": "2026-11-14T18:00:00-07:00"
-  },
-  "oolong": {
-   "opensAt": "2026-12-23T10:00:00-07:00"
   },
   "plum": {
    "opensAt": "2026-12-14T18:00:00-07:00"
