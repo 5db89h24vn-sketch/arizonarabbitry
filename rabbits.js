@@ -1699,8 +1699,11 @@ const RABBITS = [
     dob:    "2026-11-19",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "available",
-    soldOn: "",
+    status: "adopted",                         /* his words, 12:33pm Arizona on 23 Dec 2026, in the website chat: "Plum got sold it was seen today in person, basically bought on the spot for its full price" */
+    reservedOn: "2026-12-23",                  /* sold outright counts as reserved the same day (the rule of 7 Oct) */
+    soldOn: "2026-12-23",                      /* the day he said it */
+    wentHome: "2026-12-23",                    /* the same message */
+    seenOn:  "2026-12-23",                     /* the same message (the day only) */
     ear:    "",
     weights: [],
     photo:  "photos/plum.jpg",
