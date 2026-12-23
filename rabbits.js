@@ -1639,7 +1639,10 @@ const RABBITS = [
     dob:    "2026-11-19",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "available",
+    status: "reserved",                        /* his words, 1:37pm Arizona on 23 Dec 2026, in the website chat; then: Tuesday, the 29th, pick up: "Boba got reserved! $100 down" */
+    reservedOn: "2026-12-23",                  /* the day he said it */
+    deposit: 100,                              /* the same message */
+    planPickup: "2026-12-29",                  /* the same message (the day only) */
     soldOn: "",
     ear:    "",
     weights: [],
