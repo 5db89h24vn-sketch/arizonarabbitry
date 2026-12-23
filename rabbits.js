@@ -1477,14 +1477,15 @@ const BUNDLES = [
 
 const RABBITS = [
 
-/* the same five without their clips, for a first release if the clips are not ready */
+/* the five from Butterscotch and Root Beer's litter, with their clips (23 Dec 2026) */
   {
     name:   "Taro",
     photos: [
       { src: "photos/taro.jpg", date: "2026-12-22" },
       { src: "photos/taro-2.jpg", date: "2026-12-22" },
       { src: "photos/taro-3.jpg", date: "2026-12-22" },
-      { src: "photos/taro-4.jpg", date: "2026-12-22" }
+      { src: "photos/taro-4.jpg", date: "2026-12-22" },
+      { video: "videos/taro.mp4", poster: "photos/taro-video.jpg", date: "2026-12-22" }
     ],
     price:  400,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "Make it $400" */
     breed:  "Holland Lop cross",
@@ -1511,7 +1512,8 @@ const RABBITS = [
       { src: "photos/fig.jpg", date: "2026-12-22" },
       { src: "photos/fig-2.jpg", date: "2026-12-22" },
       { src: "photos/fig-3.jpg", date: "2026-12-22" },
-      { src: "photos/fig-4.jpg", date: "2026-12-22" }
+      { src: "photos/fig-4.jpg", date: "2026-12-22" },
+      { video: "videos/fig.mp4", poster: "photos/fig-video.jpg", date: "2026-12-22" }
     ],
     price:  375,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "it will be $375" */
     breed:  "Holland Lop cross",
@@ -1538,7 +1540,8 @@ const RABBITS = [
       { src: "photos/hazelnut.jpg", date: "2026-12-22" },
       { src: "photos/hazelnut-2.jpg", date: "2026-12-22" },
       { src: "photos/hazelnut-3.jpg", date: "2026-12-22" },
-      { src: "photos/hazelnut-4.jpg", date: "2026-12-22" }
+      { src: "photos/hazelnut-4.jpg", date: "2026-12-22" },
+      { video: "videos/hazelnut.mp4", poster: "photos/hazelnut-video.jpg", date: "2026-12-22" }
     ],
     price:  400,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "It will be $400" */
     breed:  "Holland Lop cross",
@@ -1564,7 +1567,8 @@ const RABBITS = [
     photos: [
       { src: "photos/oolong.jpg", date: "2026-12-22" },
       { src: "photos/oolong-2.jpg", date: "2026-12-22" },
-      { src: "photos/oolong-3.jpg", date: "2026-12-22" }
+      { src: "photos/oolong-3.jpg", date: "2026-12-22" },
+      { video: "videos/oolong.mp4", poster: "photos/oolong-video.jpg", date: "2026-12-22" }
     ],
     price:  375,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "It will be for 375" */
     breed:  "Holland Lop cross",
@@ -1594,7 +1598,8 @@ const RABBITS = [
       { src: "photos/caramel-4.jpg", date: "2026-12-22" },
       { src: "photos/caramel-5.jpg", date: "2026-12-22" },
       { src: "photos/caramel-6.jpg", date: "2026-12-22" },
-      { src: "photos/caramel-7.jpg", date: "2026-12-22" }
+      { src: "photos/caramel-7.jpg", date: "2026-12-22" },
+      { video: "videos/caramel.mp4", poster: "photos/caramel-video.jpg", date: "2026-12-22" }
     ],
     price:  400,                                /* his words in his phone chat with Claude, 22 Dec 2026, about 9:10pm to 9:30pm Arizona: "This is going to be the last bunny. and it will be for $400." */
     breed:  "Holland Lop cross",

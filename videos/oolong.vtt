@@ -1,0 +1,11 @@
+WEBVTT
+
+NOTE
+Automated caption assessment, 22 December 2026: silero voice detection, Whisper (base.en and large-v3-turbo) and
+NVIDIA Parakeet TDT 0.6b v2 on the clip's own sound. No speech found.
+Direct listening was unavailable.
+Clip SHA256: 84c1af06e5b9dffca3c734d91a27f07ec4bf6a3675b6396d21be70837a4ae1c9
+Clip length: 42.933 seconds; the captions start at time zero.
+
+00:00:00.000 --> 10:00:00.000
+[No talking, just background sound]
