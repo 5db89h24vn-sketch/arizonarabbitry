@@ -1674,7 +1674,8 @@ const RABBITS = [
     status: "adopted",                         /* his words, 4:45pm Arizona on 23 Dec 2026, in the website chat: "Sesame just got dropped off today" */
     reservedOn: "2026-12-22",                  /* the day he said it; the same message: "They already paid 100" and "Today" */
     partsFrom: "2026-12-22",                   /* on a payment plan from its first payment, which came in today (the same message) */
-    planPaid: 100,                             /* the same message: "They already paid 100" (the plan is for the price, $485) */
+    planPaid: 150,                             /* his words, 4:51pm Arizona on 23 Dec 2026, in the website chat: "sesame is still on the payment plan and I also received 50 more dollars. Projected payoff date: January 20 for sesame" (it was 100) */
+    planDue: "2027-01-20",                     /* the same message */
     soldOn: "",
     wentHome: "2026-12-23",                    /* the same message */
     ear:    "",
