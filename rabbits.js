@@ -1610,8 +1610,10 @@ const RABBITS = [
     dob:    "2026-11-26",
     listedOn: "2026-12-23",
     ready:  "23 Dec",
-    status: "available",
-    soldOn: "",
+    status: "adopted",                         /* his words, 3:07pm Arizona on 23 Dec 2026, in the website chat: "Caramel was paid in full today. And taken home" */
+    reservedOn: "2026-12-23",                  /* sold outright counts as reserved the same day (the rule of 7 Oct) */
+    soldOn: "2026-12-23",                      /* the day he said it */
+    wentHome: "2026-12-23",                    /* the same message */
     ear:    "",
     weights: [],
     photo:  "photos/caramel.jpg",
