@@ -40,6 +40,30 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 <script data-lang-redirect>(function(){try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('es-litters.html'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2})/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
 
 <script>window.arErr=[];addEventListener('error',function(e){try{if(e&&e.filename&&arErr.length<3)arErr.push([String(e.filename),e.lineno|0,e.colno|0])}catch(x){}})</script>
+<script id="keep-place">(function(){
+  /* THE PLACE A READER LEFT, IN CHROME (23 Dec 2026). Closing a listing, a sheet or a litter's picture steps back to the address
+     under it. When that address names a part of this page (#available, #L2026-12-07), Chrome 158 then scrolls to that part
+     instead of leaving the page alone, so a card opened far down the list closed at the top of it. For a moment after the step
+     back that part's own landing line (scroll-margin) is set to where it already is, so the scroll goes nowhere; anything that
+     still moves the page is undone. It ends by itself, at the first touch, wheel or key, or when the address moves on. Safari
+     keeps the place, so this runs in Chrome's family only. */
+  if(!navigator.userAgentData||!window.navigation||!navigation.addEventListener) return;
+  var W=window, D=document, H=D.documentElement, on=false, y=0, h='', el=null, sm='', t=0, seen=0, step='';
+  navigation.addEventListener('navigate',function(e){ step=e.navigationType; });   /* heard before popstate: only a step back or forward is held, never a link that means to go somewhere */
+  function over(){ return !!(D.body&&D.body.classList.contains('locked')); }
+  function free(){ if(!on) return; on=false; clearTimeout(t); el.style.scrollMarginTop=sm; el=null; W.removeEventListener('scroll',keep,true); }
+  function keep(){ if(!on) return; if(location.hash!==h){ free(); return; } if(Math.abs(W.pageYOffset-y)>40) W.scrollTo({left:W.pageXOffset,top:y,behavior:'instant'}); }
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(n){ W.addEventListener(n,function(){ free(); seen=over()?Date.now():0; },{capture:true,passive:true}); });   /* a tap on the close button unlocks the page before the step back */
+  W.addEventListener('popstate',function(){
+    var was=step==='traverse'&&(over()||Date.now()-seen<1000), id=''; step=''; free(); seen=0;
+    if(!was) return;                                 /* nothing was open over the page */
+    try{ id=decodeURIComponent((location.hash||'').slice(1)); }catch(e){}
+    if(!id||!(el=D.getElementById(id))) return;      /* the address names no part of the page: Chrome leaves it alone */
+    on=true; y=W.pageYOffset; h=location.hash; sm=el.style.scrollMarginTop;
+    el.style.scrollMarginTop=(el.getBoundingClientRect().top-(parseFloat(getComputedStyle(H).scrollPaddingTop)||0))+'px';
+    W.addEventListener('scroll',keep,{capture:true,passive:true}); t=setTimeout(free,900);
+  },true);
+})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <script>document.documentElement.classList.add('js')</script>
 <script>(function(){ var R=document.documentElement;
