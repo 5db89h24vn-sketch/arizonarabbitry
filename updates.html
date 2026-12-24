@@ -214,6 +214,21 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(30px,5vw,40px);
 .edition li{margin-bottom:8px}
 
 .edition.brief ul{margin:6px 0 0 20px}
+.edition{position:relative}
+.pshare{position:absolute;top:10px;right:10px;z-index:2;display:none;place-items:center;width:44px;height:44px;padding:0;margin:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;
+  box-shadow:none;-webkit-tap-highlight-color:transparent;transition:border-color .15s,color .15s,transform .12s ease-out}
+.can-share .pshare{display:grid}
+.pshare svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pshare .tick,.pshare.done .glyph{display:none}
+.pshare.done .tick{display:block}
+.pshare:active{transform:scale(.94)}
+@media(hover:hover){.pshare:hover{border-color:var(--brick);color:var(--brick)}}
+.pshare.done{color:var(--moss);border-color:var(--moss)}
+.pshare:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
+.pshare>span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.edition>.pshare{top:12px;right:12px}
+.edition>time.updated[id]{max-width:calc(100% - 40px);scroll-margin-top:34px}
 .edition.brief li{margin-bottom:11px;line-height:1.5}
 .edition.brief li b{color:var(--ink)}
 .edition.brief .newscta{margin-top:20px}
@@ -1026,7 +1041,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
   <div class="wrap">
 
             <article class="edition brief" data-week="2026-12-21">
-      <time class="updated" datetime="2026-12-24">Updated 24 December 2026</time>
+      <time class="updated" id="w-2026-12-21" datetime="2026-12-24">Updated 24 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-12-21" data-share-title="Week of December 21 · Arizona Rabbits" aria-label="Share the week of December 21"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of December 21</h2>
       <ul>
         <li><time datetime="2026-12-24">24 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">nine</a>, $225 to $425. Reserved: <a class="xlink" href="/#r-boba">Boba</a>, <a class="xlink" href="/#r-dumpling">Dumpling</a>, <a class="xlink" href="/#r-cookie">Cookie</a> and <a class="xlink" href="/#r-pepper">Pepper</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 35.</li>
@@ -1040,7 +1055,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-12-14">
-      <time class="updated" datetime="2026-12-19">Updated 19 December 2026</time>
+      <time class="updated" id="w-2026-12-14" datetime="2026-12-19">Updated 19 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-12-14" data-share-title="Week of December 14 · Arizona Rabbits" aria-label="Share the week of December 14"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of December 14</h2>
       <ul>
         <li><time datetime="2026-12-19">19 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">ten</a>, $150 to $500. Reserved: <a class="xlink" href="/#r-dumpling">Dumpling</a>, <a class="xlink" href="/#r-cookie">Cookie</a>, <a class="xlink" href="/#r-pepper">Pepper</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 29.</li>
@@ -1052,7 +1067,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-12-07">
-      <time class="updated" datetime="2026-12-13">Updated 13 December 2026</time>
+      <time class="updated" id="w-2026-12-07" datetime="2026-12-13">Updated 13 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-12-07" data-share-title="Week of December 7 · Arizona Rabbits" aria-label="Share the week of December 7"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of December 7</h2>
       <ul>
         <li><time datetime="2026-12-13">13 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">twelve</a>, $180 to $500. On a payment plan: <a class="xlink" href="/#r-poppyseed">Poppyseed</a>. Reserved: <a class="xlink" href="/#r-sunflower">Sunflower</a>, <a class="xlink" href="/#r-ginger">Ginger</a>, <a class="xlink" href="/#r-cookie">Cookie</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 26.</li>
@@ -1064,7 +1079,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-11-30">
-      <time class="updated" datetime="2026-12-06">Updated 6 December 2026</time>
+      <time class="updated" id="w-2026-11-30" datetime="2026-12-06">Updated 6 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-11-30" data-share-title="Week of November 30 · Arizona Rabbits" aria-label="Share the week of November 30"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of November 30</h2>
       <ul>
         <li><time datetime="2026-12-06">6 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">13</a>, $180 to $475. Reserved: <a class="xlink" href="/#r-marigold">Marigold</a>, <a class="xlink" href="/#r-poppyseed">Poppyseed</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Went home: 23.</li>
@@ -1076,7 +1091,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-11-23">
-      <time class="updated" datetime="2026-11-29">Updated 29 November 2026</time>
+      <time class="updated" id="w-2026-11-23" datetime="2026-11-29">Updated 29 November 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-11-23" data-share-title="Week of November 23 · Arizona Rabbits" aria-label="Share the week of November 23"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of November 23</h2>
       <ul>
         <li><time datetime="2026-11-29">29 Nov</time> <b>Where things stand.</b> Available: <a class="xlink" href="/litters#L2026-10-28">the seven of 28 October</a> $400 to $450; <a class="xlink" href="/litters#L2026-10-21">the six of 21 October</a> $320 to $345; <a class="xlink" href="/#r-coconut">Coconut</a> $250. Went home: 22.</li>
@@ -1089,7 +1104,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-11-16">
-      <time class="updated" datetime="2026-11-18">Updated 18 November 2026</time>
+      <time class="updated" id="w-2026-11-16" datetime="2026-11-18">Updated 18 November 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-11-16" data-share-title="Week of November 16 · Arizona Rabbits" aria-label="Share the week of November 16"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of November 16</h2>
       <ul>
         <li><time datetime="2026-11-18">18 Nov</time> <b>Fox's litter did not make it.</b> The last of the three died on 17 November. <a class="xlink" href="/litters#L2026-10-24">The litter</a>.</li>
@@ -1102,7 +1117,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-11-09">
-      <time class="updated" datetime="2026-11-15">Updated 15 November 2026</time>
+      <time class="updated" id="w-2026-11-09" datetime="2026-11-15">Updated 15 November 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-11-09" data-share-title="Week of November 9 · Arizona Rabbits" aria-label="Share the week of November 9"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of November 9</h2>
       <ul>
         <li><time datetime="2026-11-15">15 Nov</time> <b>Where things stand.</b> Available: <a class="xlink" href="/litters#L2026-10-21">the seven of 21 October</a> $375 to $400; <a class="xlink" href="/#r-coconut">Coconut</a> $285. Reserved: <a class="xlink" href="/#r-chai">Chai</a> and <a class="xlink" href="/#r-juniper">Juniper</a>. Went home: <a class="xlink" href="/#r-blueberry">Blueberry</a>, <a class="xlink" href="/#r-snowcone">Snowcone</a> and 17 more.</li>
@@ -1119,7 +1134,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-11-02">
-      <time class="updated" datetime="2026-11-07">Updated 7 November 2026</time>
+      <time class="updated" id="w-2026-11-02" datetime="2026-11-07">Updated 7 November 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-11-02" data-share-title="Week of November 2 · Arizona Rabbits" aria-label="Share the week of November 2"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of November 2</h2>
       <ul>
         <li><time datetime="2026-11-07">7 Nov</time> <b>Two whites, now $440 together.</b> The special on <a class="xlink" href="/#r-coconut">Coconut</a> and <a class="xlink" href="/#r-snowcone">Snowcone</a> drops from $500 to $440 for the two: $130 off their $570.</li>
@@ -1136,7 +1151,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-10-26">
-      <time class="updated" datetime="2026-10-31">Updated 31 October 2026</time>
+      <time class="updated" id="w-2026-10-26" datetime="2026-10-31">Updated 31 October 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-10-26" data-share-title="Week of October 26 · Arizona Rabbits" aria-label="Share the week of October 26"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of October 26</h2>
       <ul>
         <li><time datetime="2026-10-31">31 Oct</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#r-coconut">Coconut</a> and <a class="xlink" href="/#r-snowcone">Snowcone</a> $350 each; <a class="xlink" href="/#r-pecan">Pecan</a> $40. Went home: <a class="xlink" href="/#r-marshmallow">Marshmallow</a>, <a class="xlink" href="/#r-oatmeal">Oatmeal</a> and 14 more.</li>
@@ -1157,7 +1172,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-10-19">
-      <time class="updated" datetime="2026-10-25">Updated 25 October 2026</time>
+      <time class="updated" id="w-2026-10-19" datetime="2026-10-25">Updated 25 October 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-10-19" data-share-title="Week of October 19 · Arizona Rabbits" aria-label="Share the week of October 19"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of October 19</h2>
       <ul>
         <li><time datetime="2026-10-25">25 Oct</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#r-coconut">Coconut</a> and <a class="xlink" href="/#r-snowcone">Snowcone</a> $350 each; <a class="xlink" href="/#r-butterscotch">Butterscotch</a> $260; <a class="xlink" href="/#r-marshmallow">Marshmallow</a> $180. Sold: nine. Went home: <a class="xlink" href="/#r-teddy">Teddy</a>, <a class="xlink" href="/#r-sundae">Sundae</a>, <a class="xlink" href="/#r-cloud">Cloud</a>, <a class="xlink" href="/#r-honey">Honey</a>, <a class="xlink" href="/#r-maple">Maple</a>, <a class="xlink" href="/#r-nutmeg">Nutmeg</a> and <a class="xlink" href="/#r-oatmeal">Oatmeal</a>.</li>
@@ -1178,7 +1193,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-10-12">
-      <time class="updated" datetime="2026-10-18">Updated 18 October 2026</time>
+      <time class="updated" id="w-2026-10-12" datetime="2026-10-18">Updated 18 October 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-10-12" data-share-title="Week of October 12 · Arizona Rabbits" aria-label="Share the week of October 12"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of October 12</h2>
       <ul>
         <li><time datetime="2026-10-18">18 Oct</time> <b>Where things stand.</b> Available: Marshmallow $350; Butterscotch $300. On a payment plan: Pecan. Reserved: Nutmeg. Sold: Teddy, Sundae, Cloud, Biscuit, Toffee, Maple, Latte and Mocha. Went home: Honey.</li>
@@ -1191,7 +1206,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-10-05">
-      <time class="updated" datetime="2026-10-11">Updated 11 October 2026</time>
+      <time class="updated" id="w-2026-10-05" datetime="2026-10-11">Updated 11 October 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-10-05" data-share-title="Week of October 5 · Arizona Rabbits" aria-label="Share the week of October 5"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of October 5</h2>
       <ul>
         <li><time datetime="2026-10-11">11 Oct</time> <b>Cinnamony's seven left the nest box.</b> Five fawn, two white. Some fawns have white on their heads, a first for me. On sale from 25 October. <a class="xlink" href="/litters#L2026-09-27">The litter</a>.</li>
@@ -1210,7 +1225,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-09-28">
-      <time class="updated" datetime="2026-10-04">Updated 4 October 2026</time>
+      <time class="updated" id="w-2026-09-28" datetime="2026-10-04">Updated 4 October 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-09-28" data-share-title="Week of September 28 · Arizona Rabbits" aria-label="Share the week of September 28"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of September 28</h2>
       <ul>
         <li><time datetime="2026-10-04">4 Oct</time> <b>A second purebred Holland Lop litter.</b> Six born today to Tango, a broken orange doe, and Root Beer. Two did not make it. <a class="xlink" href="/litters#L2026-10-04">The litter</a>.</li>
@@ -1231,7 +1246,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-09-21">
-      <time class="updated" datetime="2026-09-27">Updated 27 September 2026</time>
+      <time class="updated" id="w-2026-09-21" datetime="2026-09-27">Updated 27 September 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-09-21" data-share-title="Week of September 21 · Arizona Rabbits" aria-label="Share the week of September 21"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of September 21</h2>
       <ul>
         <li><time datetime="2026-09-27">27 Sep</time> <b>Where things stand.</b> Available: Marshmallow $375; Honey, Biscuit, Toffee and Pecan $350 each. Sold: Teddy, Butterscotch, Sundae, Cloud and Maple.</li>
@@ -1252,7 +1267,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-09-14">
-      <time class="updated" datetime="2026-09-19">Updated 19 September 2026</time>
+      <time class="updated" id="w-2026-09-14" datetime="2026-09-19">Updated 19 September 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-09-14" data-share-title="Week of September 14 · Arizona Rabbits" aria-label="Share the week of September 14"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of September 14</h2>
       <ul>
         <li><time datetime="2026-09-19">19 Sep</time> <b>Butterscotch is $300.</b> Down from $375. Instagram hit 100 followers, so $75 off. <a class="xlink" href="/#r-butterscotch">Her listing</a>.</li>
@@ -1270,7 +1285,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-09-07">
-      <time class="updated" datetime="2026-09-12">Updated 12 September 2026</time>
+      <time class="updated" id="w-2026-09-07" datetime="2026-09-12">Updated 12 September 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-09-07" data-share-title="Week of September 7 · Arizona Rabbits" aria-label="Share the week of September 7"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of September 7</h2>
       <ul>
         <li><time datetime="2026-09-12">12 Sep</time> <b>The August litter on video.</b> Thirty-seven seconds of all six at two weeks, out of the nest box and in hand. <a class="xlink" href="/litters#L2026-08-27">Watch it</a>.</li>
@@ -1288,7 +1303,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
 <article class="edition brief" data-week="2026-08-31">
-      <time class="updated" datetime="2026-09-06">Updated 6 September 2026</time>
+      <time class="updated" id="w-2026-08-31" datetime="2026-09-06">Updated 6 September 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-08-31" data-share-title="Week of August 31 · Arizona Rabbits" aria-label="Share the week of August 31"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of August 31</h2>
       <ul>
         <li><time datetime="2026-09-06">6 Sep</time> <b>How long do they live?</b> 8 to 12 years with good care. Most don't get there. <a class="xlink" href="/#faq-life">The studies</a>.</li>
@@ -1310,7 +1325,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
     </article>
 
     <article class="edition brief" data-week="2026-08-24">
-      <time class="updated" datetime="2026-08-30">Updated 30 August 2026</time>
+      <time class="updated" id="w-2026-08-24" datetime="2026-08-30">Updated 30 August 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-08-24" data-share-title="Week of August 24 · Arizona Rabbits" aria-label="Share the week of August 24"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of August 24</h2>
       <ul>
         <li><time datetime="2026-08-30">30 Aug</time> <b>Available rabbits come first.</b> The front
@@ -1815,5 +1830,6 @@ if(a&&a.id){ var go=function(){ var el=document.getElementById(a.id); if(!el) re
     window.scrollTo(0,Math.max(0,q.top+scrollY+a.f*q.height)); H.style.scrollBehavior=b; };
   if(document.readyState==='complete'){ go(); } else addEventListener('load',function(){ go(); setTimeout(function(){ go(); try{ history.scrollRestoration='auto'; }catch(e){} },350); }); }
 })();</script>
+<script>(function(){var can=!!navigator.share,copy=!!(navigator.clipboard&&navigator.clipboard.writeText);if(!can&&!copy)return;var root=document.documentElement,es=root.lang==='es';root.classList.add('can-share');document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.pshare');if(!b)return;var url=b.getAttribute('data-share-url'),title=b.getAttribute('data-share-title'),said=b.querySelector('span');if(can){navigator.share({title:title,url:url})['catch'](function(){});return;}navigator.clipboard.writeText(url).then(function(){b.classList.add('done');if(said)said.textContent=es?'Enlace copiado':'Link copied';setTimeout(function(){b.classList.remove('done');if(said)said.textContent='';},1800);})['catch'](function(){if(said)said.textContent=es?'No se pudo copiar el enlace':'Could not copy the link';});});})();</script>
 </body>
 </html>

@@ -101,6 +101,23 @@ a{color:var(--brick-dk)}
 .back .chev{transform:rotate(135deg);margin:0 2px 0 0}
 .photo{margin:6px 0 0;border-radius:14px;overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
 .photo img{display:block;width:100%;height:100%;object-fit:cover}
+.pwrap{position:relative;margin:6px 0 0}
+.pwrap>.photo{margin:0}
+.pshare{position:absolute;top:10px;right:10px;z-index:2;display:none;place-items:center;width:44px;height:44px;padding:0;margin:0;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;line-height:1;cursor:pointer;-webkit-appearance:none;appearance:none;
+  box-shadow:0 1px 2px rgba(20,14,10,.18),0 4px 12px rgba(20,14,10,.20);-webkit-tap-highlight-color:transparent;transition:border-color .15s,color .15s,transform .12s ease-out}
+.can-share .pshare{display:grid}
+.pshare svg{display:block;width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pshare .tick,.pshare.done .glyph{display:none}
+.pshare.done .tick{display:block}
+.pshare:active{transform:scale(.94)}
+@media(hover:hover){.pshare:hover{border-color:var(--brick);color:var(--brick)}}
+.pshare.done{color:#57694F;border-color:#57694F}
+.pshare:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
+.pshare>span{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.can-share .pshare.pv{display:none}
+[data-look="dim"] .pshare{box-shadow:0 1px 3px rgba(0,0,0,.34)}
+[data-look="dim"] .pshare.done{color:#A3B595;border-color:#A3B595}
 h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,44px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 6px;text-wrap:balance}
 .facts{margin:0;color:var(--ink-soft);font-size:16px}
 .state{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 0}
@@ -130,7 +147,7 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,44px);line-
 <header class="top"><a class="brand" href="/"><svg viewBox="9.82 7.24 82.18 83.01" aria-hidden="true" focusable="false"><path d="M22 88 C12 87 9 81 10 71 C10 56 22 43 37 43 C44 43 49 45 54 49 L59 41 C53 30 45 13 49 8 C55 3 64 24 67 34 C69 24 73 13 78 14 C84 16 77 34 73 41 C84 42 92 48 92 55 C92 62 85 66 78 66 C79 71 77 76 74 79 C83 79 88 84 86 88 L55 88 C44 91 31 91 22 88 Z" fill="currentColor"/></svg><span>Arizona Rabbits<small>Tucson</small></span></a><a class="cta-sm" href="sms:+15202702827">Text William</a></header>
 <a class="back" href="/#available"><i class="chev" aria-hidden="true"></i>All the rabbits</a>
 <main>
-<figure class="photo"><picture><source type="image/avif" srcset="/photos/sesame.320.14cec3f7.avif 320w, /photos/sesame.640.14cec3f7.avif 640w, /photos/sesame.960.14cec3f7.avif 960w, /photos/sesame.1280.14cec3f7.avif 1280w, /photos/sesame.1600.14cec3f7.avif 1600w" sizes="(min-width:720px) 680px, 100vw"><img src="/photos/sesame.960.14cec3f7.jpg" srcset="/photos/sesame.160.14cec3f7.jpg 160w, /photos/sesame.320.14cec3f7.jpg 320w, /photos/sesame.640.14cec3f7.jpg 640w, /photos/sesame.960.14cec3f7.jpg 960w, /photos/sesame.1280.14cec3f7.jpg 1280w" sizes="(min-width:720px) 680px, 100vw" width="1280" height="960" alt="Sesame, broken blue Netherland Dwarf" fetchpriority="high"></picture></figure>
+<div class="pwrap"><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/rabbits/sesame" data-share-title="Sesame · Arizona Rabbits" aria-label="Share Sesame"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button><figure class="photo"><picture><source type="image/avif" srcset="/photos/sesame.320.14cec3f7.avif 320w, /photos/sesame.640.14cec3f7.avif 640w, /photos/sesame.960.14cec3f7.avif 960w, /photos/sesame.1280.14cec3f7.avif 1280w, /photos/sesame.1600.14cec3f7.avif 1600w" sizes="(min-width:720px) 680px, 100vw"><img src="/photos/sesame.960.14cec3f7.jpg" srcset="/photos/sesame.160.14cec3f7.jpg 160w, /photos/sesame.320.14cec3f7.jpg 320w, /photos/sesame.640.14cec3f7.jpg 640w, /photos/sesame.960.14cec3f7.jpg 960w, /photos/sesame.1280.14cec3f7.jpg 1280w" sizes="(min-width:720px) 680px, 100vw" width="1280" height="960" alt="Sesame, broken blue Netherland Dwarf" fetchpriority="high"></picture></figure></div>
 <h1>Sesame</h1>
 <p class="facts">Netherland Dwarf · Broken blue · Born 19 Nov 2026</p>
 <p class="state"><span class="badge gone">Went home 23 Dec 2026</span></p>
@@ -143,5 +160,6 @@ h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,44px);line-
 </div>
 <script src="/rabbits.js" defer></script>
 <script src="/now.js" defer></script>
+<script>(function(){var can=!!navigator.share,copy=!!(navigator.clipboard&&navigator.clipboard.writeText);if(!can&&!copy)return;var root=document.documentElement,es=root.lang==='es';root.classList.add('can-share');document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.pshare');if(!b)return;var url=b.getAttribute('data-share-url'),title=b.getAttribute('data-share-title'),said=b.querySelector('span');if(can){navigator.share({title:title,url:url})['catch'](function(){});return;}navigator.clipboard.writeText(url).then(function(){b.classList.add('done');if(said)said.textContent=es?'Enlace copiado':'Link copied';setTimeout(function(){b.classList.remove('done');if(said)said.textContent='';},1800);})['catch'](function(){if(said)said.textContent=es?'No se pudo copiar el enlace':'Could not copy the link';});});var fig=document.querySelector('figure.photo'),pb=document.querySelector('.pshare');if(fig&&pb&&window.MutationObserver){new MutationObserver(function(){pb.classList.toggle('pv',!!fig.querySelector('video'));}).observe(fig,{childList:true});}})();</script>
 </body>
 </html>
