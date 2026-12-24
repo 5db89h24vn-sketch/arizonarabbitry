@@ -131,6 +131,7 @@
         var what=el.getAttribute('data-now');
         el.textContent=(what==='count')?w.count:(what==='range')?w.range:w.both;
         if(what==='count'&&w.none){ var b=el.closest('a.btn'); if(b) b.hidden=true; }
+        if(what==='count-range'&&w.none){ var k=el.closest('a.kbl'); if(k){ k.removeAttribute('href'); k.classList.add('none'); } }   /* (24 Dec 2026, Site Ideas 303) a kind with none left is not a link */
       });
     }
     fill(D);
@@ -141,7 +142,8 @@
 
   /* ---- (27 Nov 2026, Site Ideas 228 and 227, approved that morning) a rabbit's own page: its photos, the two buttons, and,
      for a rabbit that went home, who is still here. Written from the record when the page opens, like the state above. */
-  var CSS='.thumbs{display:flex;gap:8px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}'+
+  var CSS='.thumbs-bar{display:flex;align-items:center;gap:12px;margin:10px 0 0}.thumbs-bar .thumbs{flex:1 1 auto;min-width:0;margin:0}.thumb-n{flex:none;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}'+
+    '.thumbs{display:flex;gap:8px;margin:10px 0 0;overflow-x:auto;scrollbar-width:none}.thumbs::-webkit-scrollbar{display:none}'+
     '.thumb{position:relative;flex:none;width:64px;height:64px;padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--paper-2);cursor:pointer}'+
     '.thumb img{display:block;width:100%;height:100%;object-fit:cover}.thumb.on{border-color:var(--brick)}'+
     '.thumb.clip i{position:absolute;inset:0;margin:auto;width:24px;height:24px;border-radius:50%;background:rgba(24,20,18,.72)}'+
@@ -174,7 +176,13 @@
           fig.innerHTML=p.video?('<video src="'+escA(abs(p.video))+'" poster="'+escA(abs(p.poster))+'" controls playsinline autoplay muted></video>')
                                :('<img src="'+escA(abs(p.src))+'" alt="'+escA(r.name)+'">'); });
         row.appendChild(b); });
-      fig.insertAdjacentElement('afterend',row);
+      /* (24 Dec 2026, Site Ideas 308, After A) where you are: "1 / 4" beside the small photos, and the chosen one kept in view */
+      var bar=D.createElement('div'), num=D.createElement('span'), said=hid(''); bar.className='thumbs-bar'; num.className='thumb-n'; num.setAttribute('aria-hidden','true'); said.setAttribute('role','status');
+      function where(i,say){ num.textContent=(i+1)+' / '+shots.length; if(say) said.textContent=(ES?'Elemento ':'Item ')+(i+1)+(ES?' de ':' of ')+shots.length; }
+      [].forEach.call(row.children,function(x,i){ x.addEventListener('click',function(){ where(i,true);
+        var l=x.offsetLeft-row.offsetLeft, r2=l+x.offsetWidth; if(l<row.scrollLeft) row.scrollLeft=Math.max(0,l-8); else if(r2>row.scrollLeft+row.clientWidth) row.scrollLeft=r2-row.clientWidth+8; }); });
+      where(0,false); bar.appendChild(row); bar.appendChild(num); bar.appendChild(said);
+      fig.insertAdjacentElement('afterend',bar);
     }
     /* 228: the two buttons, and a row to the full listing */
     var opens=r.opensAt&&Date.parse(r.opensAt)>Date.now();

@@ -835,8 +835,9 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 
 @media(pointer:coarse){html[data-sz="smaller"] .nav .brand{position:relative}html[data-sz="smaller"] .nav .brand::after{content:'';position:absolute;left:0;right:0;top:-3px;bottom:-3px}}
 </style>
+<style id="n24-skip">.skipc{position:absolute;left:16px;top:-90px;z-index:300;display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:9px;background:var(--brick-fill,#A0522D);color:#fff;font-weight:600;font-size:16px;text-decoration:none}.skipc:focus{top:10px;outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}#content:focus{outline:none}</style>
 </head>
-<body>
+<body><a class="skipc" href="#content">Skip to content</a>
 
 <header id="top">
   <div class="wrap">
@@ -856,7 +857,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
       <button type="button" class="look-cap" data-look-switch><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg><span class="look-off">Dark mode</span><span class="look-on">Light mode</span></button> <button type="button" class="size-cap" data-size-open aria-haspopup="dialog" aria-expanded="false" aria-controls="szPop"><span class="sz-glyph" aria-hidden="true"></span><span class="size-tip">Text size</span></button>
       <a class="lang-link" href="es-updates.html" hreflang="es" lang="es" data-lang-switch><svg class="globe" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9s1.3-6.4 3.7-9z"/></svg>Español</a>
     </nav>
-    <h1>News</h1>
+    <h1 id="content" tabindex="-1">News</h1>
     
     <p class="lede">What is actually happening here, a week at a time. New litters, who is
     available, and anything about the rabbits worth telling you. Each week's entry grows as
@@ -1044,7 +1045,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
       <time class="updated" id="w-2026-12-21" datetime="2026-12-24">Updated 24 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-12-21" data-share-title="Week of December 21 · Arizona Rabbits" aria-label="Share the week of December 21"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of December 21</h2>
       <ul>
-        <li><time datetime="2026-12-24">24 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">nine</a>, $225 to $425. Reserved: <a class="xlink" href="/#r-boba">Boba</a>, <a class="xlink" href="/#r-dumpling">Dumpling</a>, <a class="xlink" href="/#r-cookie">Cookie</a> and <a class="xlink" href="/#r-pepper">Pepper</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 35.</li>
+        <li><time datetime="2026-12-24">24 Dec</time> <b>Where things stand.</b> <a class="xlink" href="/#available">Available: nine</a>, $225 to $425. Reserved: <a class="xlink" href="/#r-boba">Boba</a>, <a class="xlink" href="/#r-dumpling">Dumpling</a>, <a class="xlink" href="/#r-cookie">Cookie</a> and <a class="xlink" href="/#r-pepper">Pepper</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 35.</li>
         <li><time datetime="2026-12-22">22 Dec</time> <b>Tesla's first litter.</b> Odyssey is the father. <a class="xlink" href="/litters#L2026-12-22">Their birth record and nest photo</a>.</li>
         <li><time datetime="2026-12-22">22 Dec</time> <b>Clementine did not have a litter.</b> She made a nest on 13 December and sat in it; no babies were born, and that litter's page is removed.</li>
       </ul>
@@ -1058,7 +1059,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
       <time class="updated" id="w-2026-12-14" datetime="2026-12-19">Updated 19 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-12-14" data-share-title="Week of December 14 · Arizona Rabbits" aria-label="Share the week of December 14"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of December 14</h2>
       <ul>
-        <li><time datetime="2026-12-19">19 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">ten</a>, $150 to $500. Reserved: <a class="xlink" href="/#r-dumpling">Dumpling</a>, <a class="xlink" href="/#r-cookie">Cookie</a>, <a class="xlink" href="/#r-pepper">Pepper</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 29.</li>
+        <li><time datetime="2026-12-19">19 Dec</time> <b>Where things stand.</b> <a class="xlink" href="/#available">Available: ten</a>, $150 to $500. Reserved: <a class="xlink" href="/#r-dumpling">Dumpling</a>, <a class="xlink" href="/#r-cookie">Cookie</a>, <a class="xlink" href="/#r-pepper">Pepper</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 29.</li>
       </ul>
       <p class="newscta">
         <a class="btn btn-primary" href="/#available">See who is available</a>
@@ -1070,7 +1071,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
       <time class="updated" id="w-2026-12-07" datetime="2026-12-13">Updated 13 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-12-07" data-share-title="Week of December 7 · Arizona Rabbits" aria-label="Share the week of December 7"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of December 7</h2>
       <ul>
-        <li><time datetime="2026-12-13">13 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">twelve</a>, $180 to $500. On a payment plan: <a class="xlink" href="/#r-poppyseed">Poppyseed</a>. Reserved: <a class="xlink" href="/#r-sunflower">Sunflower</a>, <a class="xlink" href="/#r-ginger">Ginger</a>, <a class="xlink" href="/#r-cookie">Cookie</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 26.</li>
+        <li><time datetime="2026-12-13">13 Dec</time> <b>Where things stand.</b> <a class="xlink" href="/#available">Available: twelve</a>, $180 to $500. On a payment plan: <a class="xlink" href="/#r-poppyseed">Poppyseed</a>. Reserved: <a class="xlink" href="/#r-sunflower">Sunflower</a>, <a class="xlink" href="/#r-ginger">Ginger</a>, <a class="xlink" href="/#r-cookie">Cookie</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Sold: <a class="xlink" href="/#r-truffle">Truffle</a>. Went home: 26.</li>
       </ul>
       <p class="newscta">
         <a class="btn btn-primary" href="/#available">See who is available</a>
@@ -1082,7 +1083,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
       <time class="updated" id="w-2026-11-30" datetime="2026-12-06">Updated 6 December 2026</time><button class="pshare" type="button" data-share-url="https://arizonarabbits.com/updates#w-2026-11-30" data-share-title="Week of November 30 · Arizona Rabbits" aria-label="Share the week of November 30"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.6l4.6 4.6L19 7.8"/></svg><span role="status"></span></button>
       <h2>Week of November 30</h2>
       <ul>
-        <li><time datetime="2026-12-06">6 Dec</time> <b>Where things stand.</b> Available: <a class="xlink" href="/#available">13</a>, $180 to $475. Reserved: <a class="xlink" href="/#r-marigold">Marigold</a>, <a class="xlink" href="/#r-poppyseed">Poppyseed</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Went home: 23.</li>
+        <li><time datetime="2026-12-06">6 Dec</time> <b>Where things stand.</b> <a class="xlink" href="/#available">Available: 13</a>, $180 to $475. Reserved: <a class="xlink" href="/#r-marigold">Marigold</a>, <a class="xlink" href="/#r-poppyseed">Poppyseed</a> and <a class="xlink" href="/#r-espresso">Espresso</a>. Went home: 23.</li>
       </ul>
       <p class="newscta">
         <a class="btn btn-primary" href="/#available">See who is available</a>

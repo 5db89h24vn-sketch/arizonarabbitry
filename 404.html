@@ -169,6 +169,17 @@ html[data-look="dim"]{color-scheme:dark;
     style="color:var(--brick-dk);font-weight:600">(520) 270-2827</a></small>
 </main>
 
+<script>
+(function(){ /* an address that is plainly Spanish gets this page in Spanish; the phone's own language is never used to guess */
+  if(!/^\/(es(?:[-.\/]|$)|conejos(?:[.\/]|$))/i.test(location.pathname)) return;
+  var D=document, b=D.querySelector('.box'); if(!b) return;
+  D.documentElement.lang='es'; D.title='P\u00e1gina no encontrada \u00b7 Arizona Rabbits';
+  b.querySelector('h1').textContent='P\u00e1gina no encontrada';
+  b.querySelector('p').textContent='El enlace cambi\u00f3 o no existe. Puede ver los conejos en la p\u00e1gina\u00a0principal.';
+  var a=b.querySelectorAll('.row a'); a[0].textContent='Ver conejos'; a[0].href='/es#available'; a[1].textContent='Camadas'; a[1].href='/es-litters';
+  var s=b.querySelector('small'), t=s.querySelector('a'); s.textContent=''; s.appendChild(D.createTextNode('Llame o escriba al ')); s.appendChild(t); s.appendChild(D.createTextNode('.')); s.appendChild(D.createElement('br')); s.appendChild(D.createTextNode('Las llamadas son en\u00a0ingl\u00e9s.'));
+})();
+</script>
 <script src="/trail.js?v=0bd2f099" defer></script>
 </body>
 </html>

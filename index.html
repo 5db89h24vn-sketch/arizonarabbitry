@@ -1054,6 +1054,21 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 @media(max-width:399px){.wl-row,.alert-row,#viewerComing .vcm-form{flex-wrap:wrap}.wl-row input[type=email],.alert-row input[type=email],#viewerComing .vcm-form input[type=email]{flex:1 1 100%}.wl-row .btn,.alert-row .alert-btn,#viewerComing .vcm-form .btn{flex:1 1 100%}}
 @media(max-width:459px){:lang(es) .wl-row,:lang(es) .alert-row,:lang(es) #viewerComing .vcm-form{flex-wrap:wrap}:lang(es) .wl-row input[type=email],:lang(es) .alert-row input[type=email],:lang(es) #viewerComing .vcm-form input[type=email]{flex:1 1 100%}:lang(es) .wl-row .btn,:lang(es) .alert-row .alert-btn,:lang(es) #viewerComing .vcm-form .btn{flex:1 1 100%}}
 </style>
+<style id="n24-home">
+.faq-n{flex:none;font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums;padding-right:4px}.faq-n[hidden]{display:none}
+.gs-zlink{display:inline-flex;align-items:center;gap:8px;min-height:32px;text-align:left;text-decoration:none}
+.gs-zlink::before{content:"";flex:none;width:7px;height:7px;margin:-4px 3px 0 2px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
+.gs-zlink[aria-expanded="true"]::before{margin-top:4px;transform:rotate(-135deg)}
+.reach li.reach-mail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+.reach li.reach-mail a{margin-right:0;padding-right:4px}
+.reach-copy{min-width:64px;min-height:48px;margin-right:-8px;padding:0 8px;border:0;border-radius:8px;background:none;color:#EFC9AE;font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.reach-copy[hidden]{display:none}.reach-copy.done{text-decoration:none;color:#fff}
+.reach-copy:focus-visible{outline:2px solid #EFC9AE;outline-offset:-2px}
+.avail-head>div:first-child{position:relative}
+.fshare{position:absolute;right:0;top:-13px;z-index:1;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--brick-dk);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.fshare[hidden]{display:none}.fshare svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.fshare:focus-visible{outline:2px solid var(--brick);outline-offset:0;border-radius:8px}
+</style>
 </head>
 <body>
 
@@ -1492,6 +1507,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     <div class="avail-head">
       <div>
         <p class="kicker">Available</p>
+        <button type="button" class="fshare" id="breedShare" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><span>Share</span></button><span class="sr-only" id="breedShareSaid" role="status"></span>
         <h2 style="margin-bottom:8px">Meet the rabbits</h2>
         <p class="lede lede-full">Litters are small, and every baby is handled daily. The price you see
         is the whole&nbsp;price. Two together: the second is 20%&nbsp;off, unless a listing says otherwise or you pay on a payment&nbsp;plan.</p>
@@ -1852,7 +1868,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   </div>
   <div class="wrap">
     
-    <div class="faq-find" role="search"><label class="sr-only" for="faqQ">Find an answer</label><svg class="faq-find-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="faqQ" class="faq-q" type="search" placeholder="Find an answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></div>
+    <div class="faq-find" role="search"><label class="sr-only" for="faqQ">Find an answer</label><svg class="faq-find-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="faqQ" class="faq-q" type="search" placeholder="Find an answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><span class="faq-n" id="faqN" aria-hidden="true" hidden></span><span class="sr-only" id="faqNSay" role="status"></span></div>
     <p class="faq-none" id="faqNone" role="status" hidden>No answer here has those words. Text me, and I'll answer it.</p>
     
     <p class="faq-near" id="faqNear" hidden><span id="faqNearSay" role="status"></span> <button type="button" class="mini" id="faqExact">Use my exact words</button></p>
@@ -2557,7 +2573,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 
         <li class="pair"><a href="sms:+15202702827?&amp;body=Hi%20William%2C%20I%20saw%20your%20rabbits%20on%20arizonarabbits.com."><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.6 3.6c-.5.4-1.4 0-1.4-.7V5.5z"/></svg></span><span class="rt"><b>Text</b><span class="num">(520)&nbsp;270-2827</span><small>Fastest. Fine for a first&nbsp;message.</small></span></a><a href="tel:+15202702827" aria-label="Call (520) 270-2827"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 3.5h3.1l1.6 4-2 1.5a12.5 12.5 0 0 0 6.1 6.1l1.5-2 4 1.6v3.1a1.8 1.8 0 0 1-2 1.8A16.5 16.5 0 0 1 3.4 5.5a1.8 1.8 0 0 1 1.8-2z"/></svg></span><span class="rt"><b>Call</b><span class="num">Same number</span><small>To talk it through. It rings my&nbsp;phone.</small></span></a></li>
         
-        <li><!--email_off--><a href="mailto:hello@arizonarabbits.com"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 12.5l8.5-6"/></svg></span><span class="rt"><b>hello@arizonarabbits.com</b><small>For longer questions.</small></span></a><!--/email_off--></li>
+        <li class="reach-mail"><!--email_off--><a href="mailto:hello@arizonarabbits.com"><span class="ri"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 12.5l8.5-6"/></svg></span><span class="rt"><b>hello@arizonarabbits.com</b><small>For longer questions.</small></span></a><!--/email_off--><button type="button" class="reach-copy" id="mailCopy" aria-label="Copy the email address" hidden>Copy</button><span class="sr-only" id="mailSaid" role="status"></span></li>
       </ul>
       <p class="reach-head">Where to find me</p>
       <ul class="reach reach-where">
@@ -8333,12 +8349,16 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       function asked(r){ var sm=r.d.querySelector('summary'); return sm?sm.textContent.replace(/\s+/g,' ').trim():''; }
       topics.forEach(function(t){ [].slice.call(t.children).forEach(function(d){ if(d.tagName==='DETAILS') rows.push({t:t,d:d,x:''}); }); });
       function read(){ rows.forEach(function(r){ var c=r.d.cloneNode(true); [].slice.call(c.querySelectorAll('.faq-share')).forEach(function(e){ e.parentNode.removeChild(e); }); r.x=fold(c.textContent); }); }
+      /* (24 Dec 2026, Site Ideas 305) how many answers match, at the end of the field; said once, when typing pauses. None has its own line below. */
+      var nEl=document.getElementById('faqN'), nSay=document.getElementById('faqNSay'), nT=0;
+      function tally(n,told){ if(!nEl) return; clearTimeout(nT); nEl.hidden=!n; if(nSay) nSay.textContent=''; if(!n) return;
+        var t=n+(esF?(n===1?' resultado':' resultados'):(n===1?' result':' results')); nEl.textContent=t; if(nSay&&!told) nT=setTimeout(function(){ nSay.textContent=t; },900); }
       function find(){
         var words=fold(q.value).split(' ').filter(function(w){ return w.length>1; });
         if(!words.length){
           rows.forEach(function(r){ r.d.hidden=false; });
           topics.forEach(function(t,i){ t.hidden=false; if(was) t.open=was[i]; });
-          was=null; if(none) none.hidden=true; if(near) near.hidden=true; return;
+          was=null; if(none) none.hidden=true; if(near) near.hidden=true; tally(0); return;
         }
         if(!was){ was=topics.map(function(t){ return t.open; }); read(); }
         var n=0;
@@ -8351,6 +8371,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         if(near) near.hidden=!shown.length;
         topics.forEach(function(t){ var any=rows.some(function(r){ return r.t===t&&!r.d.hidden; }); t.hidden=!any; if(any) t.open=true; });
         if(none) none.hidden=n>0;
+        tally(n,!!shown.length);
       }
       q.addEventListener('input',function(){ exact=false; find(); });
       q.addEventListener('search',function(){ exact=false; find(); });
@@ -11576,5 +11597,26 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   }
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',start); else start();
 })();</script>
+<script id="n24-home-js">
+(function(){ /* (24 Dec 2026, Site Ideas 312 and 313) Copy beside the email address; Share for the breed chosen on the grid */
+  var D=document, es=D.documentElement.lang==='es', copy=!!(navigator.clipboard&&navigator.clipboard.writeText), can=!!navigator.share;
+  var b=D.getElementById('mailCopy'), said=D.getElementById('mailSaid'), t0=b&&b.textContent, tm=0;
+  if(b&&copy){ b.hidden=false; b.addEventListener('click',function(){ clearTimeout(tm);
+    function show(w,s,ok){ b.textContent=w; b.classList.toggle('done',ok); said.textContent=s; tm=setTimeout(function(){ b.textContent=t0; b.classList.remove('done'); said.textContent=''; },2200); }
+    navigator.clipboard.writeText('hello@arizonarabbits.com').then(function(){ show(es?'Copiado':'Copied',es?'Direcci\u00f3n copiada':'Address copied',true); },function(){
+      try{ var r=D.createRange(); r.selectNodeContents(b.parentNode.querySelector('b')); var g=getSelection(); g.removeAllRanges(); g.addRange(r); }catch(e){}
+      show(es?'No se copi\u00f3':'Not copied',es?'No se pudo copiar. La direcci\u00f3n qued\u00f3 seleccionada.':'Could not copy. The address is selected.',false); }); }); }
+  var rail=D.getElementById('rail'), s=D.getElementById('breedShare'), ss=D.getElementById('breedShareSaid'), st=0;
+  if(!rail||!s||!(can||copy)) return;
+  var lab=s.querySelector('span'), l0=lab.textContent, W={lop:['/holland-lops','Holland Lops'],dwarf:['/netherland-dwarfs','Netherland Dwarfs']};
+  function on(){ return W[rail.getAttribute('data-breed-filter')]; }
+  function draw(){ var w=on(); s.hidden=!w; if(w) s.setAttribute('aria-label',(es?'Compartir los ':'Share the ')+w[1]); }
+  s.addEventListener('click',function(){ var w=on(); if(!w) return; var url='https://arizonarabbits.com'+(es?w[0].replace('/','/es-'):w[0]);
+    if(can){ navigator.share({title:w[1]+' \u00b7 Arizona Rabbits',url:url})['catch'](function(){}); return; }
+    clearTimeout(st); navigator.clipboard.writeText(url).then(function(){ lab.textContent=ss.textContent=es?'Enlace copiado':'Link copied'; },function(){ lab.textContent=ss.textContent=es?'No se copi\u00f3':'Not copied'; }).then(function(){ st=setTimeout(function(){ lab.textContent=l0; ss.textContent=''; },1800); }); });
+  if(window.MutationObserver) new MutationObserver(draw).observe(rail,{attributes:true,attributeFilter:['data-breed-filter']});
+  draw();
+})();
+</script>
 </body>
 </html>
