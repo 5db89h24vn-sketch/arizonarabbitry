@@ -1059,10 +1059,10 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 .gs-zlink{display:inline-flex;align-items:center;gap:8px;min-height:32px;text-align:left;text-decoration:none}
 .gs-zlink::before{content:"";flex:none;width:7px;height:7px;margin:-4px 3px 0 2px;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}
 .gs-zlink[aria-expanded="true"]::before{margin-top:4px;transform:rotate(-135deg)}
-.reach li.reach-mail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
-.reach li.reach-mail a{margin-right:0;padding-right:4px}
-.reach-copy{min-width:64px;min-height:48px;margin-right:-8px;padding:0 8px;border:0;border-radius:8px;background:none;color:#EFC9AE;font:inherit;font-size:14.5px;font-weight:600;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.reach-copy[hidden]{display:none}.reach-copy.done{text-decoration:none;color:#fff}
+.reach li.reach-mail{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+.reach li.reach-mail a{flex:1 1 max-content;margin-right:0;padding-right:0}
+.reach-copy{flex:none;box-sizing:border-box;width:4.9em;min-width:64px;min-height:48px;margin-left:auto;padding:0;border:0;border-radius:8px;background:none;color:#EFC9AE;font:inherit;font-size:14.5px;font-weight:600;text-align:right;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.reach-copy[hidden]{display:none}.reach-copy[data-copied]{text-decoration:none;color:#fff}
 .reach-copy:focus-visible{outline:2px solid #EFC9AE;outline-offset:-2px}
 .avail-head>div:first-child{position:relative}
 .fshare{position:absolute;right:0;top:-13px;z-index:1;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--brick-dk);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
@@ -11602,10 +11602,10 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   var D=document, es=D.documentElement.lang==='es', copy=!!(navigator.clipboard&&navigator.clipboard.writeText), can=!!navigator.share;
   var b=D.getElementById('mailCopy'), said=D.getElementById('mailSaid'), t0=b&&b.textContent, tm=0;
   if(b&&copy){ b.hidden=false; b.addEventListener('click',function(){ clearTimeout(tm);
-    function show(w,s,ok){ b.textContent=w; b.classList.toggle('done',ok); said.textContent=s; tm=setTimeout(function(){ b.textContent=t0; b.classList.remove('done'); said.textContent=''; },2200); }
+    function show(w,s,ok){ b.textContent=w; b.toggleAttribute('data-copied',ok); said.textContent=s; tm=setTimeout(function(){ b.textContent=t0; b.removeAttribute('data-copied'); said.textContent=''; },2200); }
     navigator.clipboard.writeText('hello@arizonarabbits.com').then(function(){ show(es?'Copiado':'Copied',es?'Direcci\u00f3n copiada':'Address copied',true); },function(){
       try{ var r=D.createRange(); r.selectNodeContents(b.parentNode.querySelector('b')); var g=getSelection(); g.removeAllRanges(); g.addRange(r); }catch(e){}
-      show(es?'No se copi\u00f3':'Not copied',es?'No se pudo copiar. La direcci\u00f3n qued\u00f3 seleccionada.':'Could not copy. The address is selected.',false); }); }); }
+      show(t0,es?'No se pudo copiar. La direcci\u00f3n qued\u00f3 seleccionada.':'Could not copy. The address is selected.',false); }); }); }
   var rail=D.getElementById('rail'), s=D.getElementById('breedShare'), ss=D.getElementById('breedShareSaid'), st=0;
   if(!rail||!s||!(can||copy)) return;
   var lab=s.querySelector('span'), l0=lab.textContent, W={lop:['/holland-lops','Holland Lops'],dwarf:['/netherland-dwarfs','Netherland Dwarfs']};
