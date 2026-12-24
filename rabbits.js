@@ -2640,11 +2640,11 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "reserved",                       /* his words, 3:57pm 19 Dec 2026: "make it's so that pepper shows it was reserved. yesterday with a $200 deposit ... they chose to do 200. How much is contributed towards the price of a rabbit so similar to a payment plan scale" (an earlier reservation was cancelled 29 Nov 2026) */
+    status: "adopted",                         /* his words, 2026-12-24 11:59: "pepper was fully paid for and delivered today" */
     reservedOn: "2026-12-18",
     deposit: 200,
-    planPickup: "2026-12-24",                  /* his words in his phone chat with Claude, about 9:33pm Arizona on 22 Dec 2026: "Pepper will be picked up on Thursday" (Thursday is 24 Dec 2026; no part of the day given) */
-    soldOn:  "",
+    soldOn: "2026-12-24",                      /* the day he said it */
+    wentHome: "2026-12-24",                    /* the same message */
     ear:     "",
     weights: [],
     photo:   "photos/pepper.jpg",
