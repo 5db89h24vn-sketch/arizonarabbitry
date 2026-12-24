@@ -1787,11 +1787,11 @@ const RABBITS = [
     dob:    "2026-11-20",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "reserved",                       /* his words in the website chat, read at 12:14pm Arizona on 22 Dec 2026: "Macaron was just reserved for $50, so make sure you update that ASAP on the website" */
+    status: "adopted",                         /* his words, 11:27pm Arizona on 23 Dec 2026, in the website chat: "Macaron was picked up and paid in full today" */
     reservedOn: "2026-12-22",                 /* the day he said it: "just reserved" */
     deposit: 50,                               /* the same message: "reserved for $50" */
-    planPickup: "2026-12-23",                  /* his words in the website chat, read between 12:41pm and 12:46pm Arizona on 22 Dec 2026: "the drop off for macaron is for tomorrow" (he brings Macaron to them; planPickup is the record's one line for the day a rabbit goes home; no part of the day was given) */
-    soldOn: "",
+    soldOn: "2026-12-23",                      /* the day he said it */
+    wentHome: "2026-12-23",                    /* the same message */
     ear:    "",
     weights: [],
     photo:  "photos/macaron.jpg",
