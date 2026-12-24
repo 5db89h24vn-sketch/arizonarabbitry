@@ -2895,11 +2895,11 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "reserved",
+    status: "adopted",                         /* his words, 1:48am Arizona on 24 Dec 2026, in the website chat: "Espresso was also sold and picked up yesterday" */
     reservedOn: "2026-12-02",   /* his word, 10:37pm 2 Dec 2026: "It's been reserved" */
     deposit: 50,                               /* his words, about 10:37pm 2 Dec 2026: $50 deposit received, $300 due at pickup; shown as the paid-so-far bar by his word, 4:00pm 19 Dec 2026: "for every rabbit that has a $50 deposit, show the same payment scale" */
-    planPickup:   "2026-12-23",                /* his words in his phone chat with Claude, about 9:33pm Arizona on 22 Dec 2026: "Espresso will be delivered tomorrow" (he brings Espresso to them; one day now, so planPickupTo is gone. Before: 14 to 19 Dec, his words of 10:38pm 9 Dec 2026: "Espresso will be anywhere between the 14th and the 19th") */
-    soldOn: "",
+    soldOn: "2026-12-23",                      /* the day he said it */
+    wentHome: "2026-12-23",                    /* the same message */
     ear:    "",
     weights: [],
     photo:  "photos/espresso.jpg",
