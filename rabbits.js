@@ -2584,12 +2584,11 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "reserved",                       /* his words, 3:49pm 11 Dec 2026: "Mark cookie as reserved" */
+    status: "adopted",                         /* his words, 2026-12-24 13:17: "cookie as sold, and picked up today and fully paid off" */
     reservedOn: "2026-12-11",
     deposit: 50,                               /* his answer, 7:25pm 19 Dec 2026, to "How much deposit did you receive for Cookie": "$50" */
-    planPickup: "2026-12-24",                  /* his words, 8:05am 12 Dec 2026: "cookie will be picked up on Christmas Eve morning" */
-    planPickupPart: "morning",                 /* only the part of the day is kept, never an hour */
-    soldOn:  "",
+    soldOn: "2026-12-24",                      /* the day he said it */
+    wentHome: "2026-12-24",                    /* the same message */
     ear:     "",
     weights: [],
     photo:   "photos/cookie.jpg",
