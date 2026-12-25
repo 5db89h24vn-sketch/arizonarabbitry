@@ -2824,10 +2824,10 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "sold",                            /* his words, 4:29pm 9 Dec 2026: "truffle was fully paid off ... mark it as sold. and reserved" */
+    status: "adopted",                         /* his words, 2026-12-24 22:29: "Truffle was picked up today" */
     reservedOn: "2026-12-09",                  /* paid outright counts as reserved the same day (the rule of 7 Oct) */
-    planPickup: "2026-12-24",                  /* his words, 1:53am Arizona on 24 Dec 2026, in the website chat: "Truffle will be picked up on the 24th" */
     soldOn: "2026-12-09",                      /* still here; a minute later: "Pick up to be determined" (no pickup day until he gives one) */
+    wentHome: "2026-12-24",                    /* the same message */
     ear:    "",
     weights: [],
     photo:  "photos/truffle.jpg",
