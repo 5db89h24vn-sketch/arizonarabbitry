@@ -1092,6 +1092,21 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 #waitlist .wl-t small.wl-par{display:block}
 .fact-week .factpanel p.week-go{display:flex;flex-wrap:wrap;gap:8px}
 </style>
+<style id="n25-pick">
+.pair-choice .pc-price{text-align:right;line-height:1.3}
+.pair-choice .pc-price small{margin-top:0;line-height:1.3}
+.pair-choice small.pc-one{font-size:12px}
+.pair-choice small.pc-sv{font-weight:600;color:var(--ink)}
+.pair-choice .pc-copy{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:3px}
+.pair-choice .pc-copy>b{flex:0 1 auto;min-width:0}
+.pair-choice .pc-copy>small{flex:1 0 100%;margin-top:0}
+.pair-choice .pc-lit{flex:none;padding:1px 8px;border-radius:999px;background:var(--paper-2);font:500 12px/1.5 var(--sans);font-style:normal;color:var(--ink-soft);white-space:nowrap}
+.pair-choice[aria-pressed="true"] .pc-lit{background:var(--card)}
+.pair-choices.pc-under .pc-copy>b{flex-basis:100%}
+.pair-choice-list{container-type:inline-size}
+@container (max-width:310px){.pair-choice{gap:10px;padding:10px}.pair-choice .pc-face{width:40px;height:40px}.pair-choice b{font-size:17px}}
+.vothers .vo-i small.vo-br{display:block;min-height:2.5em;max-width:84px;margin-top:1px;text-align:center;text-wrap:balance}
+</style>
 </head>
 <body>
 
@@ -4324,7 +4339,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     box.className='pairrec vothers'+(few?' vo-few':'');
     box.innerHTML='<small>'+(others.length===1?'The other one for sale':'The other '+others.length+' for sale')+'</small><div class="vo-car">'+
       '<button type="button" class="lsh-arr vo-prev">'+ARR+'M15 18l-6-6 6-6"/></svg></button><ul class="vo-track">'+
-      others.map(function(x){ return '<li><a class="vo-i" href="#r-'+esc(addrOf(x))+'"><span class="vo-pic">'+faceImg(x,64)+'</span><b>'+esc(x.name)+'</b><small>$'+priceOf(x)+'</small></a></li>'; }).join('')+
+      others.map(function(x){ return '<li><a class="vo-i" href="#r-'+esc(addrOf(x))+'"><span class="vo-pic">'+faceImg(x,64)+'</span><b>'+esc(x.name)+'</b><small>$'+priceOf(x)+'</small>'+(x.breed?'<small class="vo-br">'+esc(x.breed)+'</small>':'')+'</a></li>'; }).join('')+
       '</ul><button type="button" class="lsh-arr vo-next">'+ARR+'M9 6l6 6-6 6"/></svg></button></div>';
     box.hidden=false;
     function scroller(){ var vw0=document.getElementById('viewer'), bx=vw0&&vw0.querySelector('.viewer-box'), bd=vw0&&vw0.querySelector('.viewer-body');   /* the listing's own rule (vScroller): the sheet on a phone, the body on a computer */
@@ -8210,6 +8225,12 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     }
 
     var pickFor=null;
+    function pcSame(a,b){ return !!(a&&b&&a!==b&&a.mother&&a.father&&a.dob&&a.mother===b.mother&&a.father===b.father&&a.dob===b.dob); }   /* idea 354: the same mother, father and day of birth, all three on file */
+    function pcSaves(q,shut){ return !!(q&&!shut&&!q.bundle&&!q.held&&q.off>0&&!gsVals.mil&&q.two===q.sum-q.off); }   /* idea 326: the plain 20% only, and only when the total checks */
+    function pcLitFit(){ var a=document.getElementById('viewerPairChoices'); if(!a||a.hidden) return; a.classList.remove('pc-under');   /* idea 354: when one "Same litter" label has to go under its name, they all do, so the rows match */
+      var c=a.querySelectorAll('.pc-lit'); for(var i=0;i<c.length;i++){ var b=c[i].previousElementSibling; if(b&&c[i].offsetTop>b.offsetTop+b.offsetHeight-4){ a.classList.add('pc-under'); return; } } }
+    window.addEventListener('resize',function(){ if(pickFor) pcLitFit(); });
+    try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(pickFor) pcLitFit(); }); }catch(e){}
     function pickOpen(r,excl){
       pickFor=r; pairDraft=pairDraftFor(r,excl); pairSave(pairDraft);
       if(vw.classList.contains('open')) shut(true);
@@ -8223,9 +8244,10 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var title=es?(i===0?'Elija el primer conejo':'Elija el segundo conejo'):(i===0?'Choose the first rabbit':'Choose the second rabbit');
       area.hidden=false; area.innerHTML='<h2 tabindex="-1" id="pairChoiceTitle">'+title+'</h2><p>'+(es?'El que cuesta menos tiene 20% de descuento, salvo que se indique otra cosa. Puede cambiar cualquiera de los dos.':'The lower-priced rabbit is 20% off, unless it says otherwise. You can change either rabbit.')+'</p>'+
         '<div class="pair-choice-list">'+choices.map(function(x){var q=other?gsQuote(other,x):null, shut=!!(other&&!pairValid(x,other)), lk=lrWhen(other&&other.onePerUntil,es), ht=q&&q.held?Date.parse(window.pairOffAt(q.held)):0;   /* (Stage LR) William 8:45am and 8:58am */
-          return '<button type="button" class="pair-choice'+(shut?' pc-shut':'')+'" data-pair-choice="'+esc(addrOf(x))+'" aria-pressed="'+(items[i]===x?'true':'false')+'"'+(shut?' aria-disabled="true"':'')+'><span class="pc-face" aria-hidden="true">'+faceImg(x,44)+'</span><span class="pc-copy"><b>'+esc(x.name)+'</b><small>'+(shut?(es?('Un conejo nuevo por persona hasta las\u00a0'+(lk?lk.t:'')):('One new rabbit per person until\u00a0'+(lk?lk.t:''))):q?(es?'Los dos por $':'Both for $')+gsCut(q.two)+(q.bundle?(es?' · Oferta especial':' · Special'):q.held?(es?' · sin 20%\u00a0aún':' · no 20%\u00a0yet'):''):esc(x.breed||''))+'</small>'+(!shut&&ht?'<small class="pc-cd" data-at="'+ht+'">'+window.pairCdText(ht,es)+'</small>':'')+'</span><span class="pc-price">$'+priceOf(x)+'</span></button>';}).join('')+'</div>'+
+          return '<button type="button" class="pair-choice'+(shut?' pc-shut':'')+'" data-pair-choice="'+esc(addrOf(x))+'" aria-pressed="'+(items[i]===x?'true':'false')+'"'+(shut?' aria-disabled="true"':'')+'><span class="pc-face" aria-hidden="true">'+faceImg(x,44)+'</span><span class="pc-copy"><b>'+esc(x.name)+'</b>'+(pcSame(x,other)?'<i class="pc-lit">'+(es?'Misma camada':'Same litter')+'</i>':'')+'<small>'+(shut?(es?('Un conejo nuevo por persona hasta las\u00a0'+(lk?lk.t:'')):('One new rabbit per person until\u00a0'+(lk?lk.t:''))):q?(es?'Los dos por $':'Both for $')+gsCut(q.two)+(q.bundle?(es?' · Oferta especial':' · Special'):q.held?(es?' · sin 20%\u00a0aún':' · no 20%\u00a0yet'):''):esc(x.breed||''))+'</small>'+(!shut&&ht?'<small class="pc-cd" data-at="'+ht+'">'+window.pairCdText(ht,es)+'</small>':'')+'</span><span class="pc-price"><small class="pc-one">'+(es?'Un conejo':'One rabbit')+'</small>$'+priceOf(x)+(pcSaves(q,shut)?'<small class="pc-sv">'+(es?'Ahorra\u00a0$':'Save\u00a0$')+q.off+'</small>':'')+'</span></button>';}).join('')+'</div>'+
         (!choices.length?'<p role="status">'+(es?'No hay otro conejo disponible para esta pareja ahora.':'No other rabbit is available for this pair right now.')+'</p>':'');
       if(window.pairCdTick) window.pairCdTick();   /* (Stage LR) the countdown ticks */
+      pcLitFit();
       footClear(); vCta.textContent=es?'Cancelar':'Cancel'; vCta.setAttribute('href',pairDraft.returnHash); vCta.setAttribute('data-pair-cancel','');
       if(vText) vText.hidden=true; if(vTextBig) vTextBig.hidden=true; if(vTerms) vTerms.hidden=true;
       vName.textContent=title; if(vCtl) vCtl.setAttribute('data-name',title);

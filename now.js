@@ -74,7 +74,7 @@
       st.appendChild(span('price','$'+priceOf(r)));
       if(hasDeal(r)){ st.appendChild(hid(ES?' (antes ':' (was ')); st.appendChild(span('was','$'+(+r.wasPrice))); st.appendChild(hid(') ')); if(note){ var dn=span('deal',tie3(note)); try{ dn.style.textWrap='balance'; }catch(e){} st.appendChild(dn); } }
       if(had!=='open'&&go){
-        go.setAttribute('href',(ES?'/es.html':'/')+'#r-'+m[2]);
+        go.setAttribute('href',(ES?'/es':'/')+'#r-'+m[2]);
         go.innerHTML=esc(ES?'Ver su anuncio para reservar':'See '+r.name+'’s listing to reserve or buy')+chev;
         if(sub) sub.textContent=ES?'Fotos y video, el pago en partes y la entrega gratis en'+NB+'Arizona.':'Photos and video, payment plans and free delivery in'+NB+'Arizona.';
       }
@@ -85,7 +85,7 @@
       if(!text) return;
       st.textContent=''; st.appendChild(span('badge '+want,text));
       if(had==='open'&&go){
-        go.setAttribute('href',(ES?'/es.html':'/')+'#available');
+        go.setAttribute('href',(ES?'/es':'/')+'#available');
         go.innerHTML=esc(ES?'Ver los conejos disponibles':'See the rabbits available now')+chev;
         if(sub) sub.textContent=ES?'Su anuncio sigue en el sitio como'+NB+'registro.':r.name+'’s listing stays on the site as a'+NB+'record.';
       }
@@ -163,7 +163,7 @@
   function pageExtras(){
     var m=/^\/(rabbits|conejos)\/([a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname); if(!m) return;
     var r=BY[m[2]]; if(!r) return; var main=D.querySelector('main'); if(!main) return; css();
-    var HOME=ES?'/es.html':'/', a=slug(r);
+    var HOME=ES?'/es':'/', a=slug(r);
     /* 228: the photos as small squares */
     var fig=main.querySelector('figure.photo'), shots=(r.photos||[]).filter(function(p){ return p&&(p.video?real(p.poster):real(p.src)); });
     if(fig&&shots.length>1&&!main.querySelector('.thumbs')){
