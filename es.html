@@ -1317,7 +1317,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 .spoken-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
 .spoken[aria-expanded="true"] .spoken-x svg{transform:rotate(180deg)}
 .spoken-f{display:flex;margin-top:10px;padding-left:7px}
-.spoken-f img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--paper-2);margin-left:-7px;background:var(--card)}
+.spoken-f img{flex:0 0 38px;width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--paper-2);margin-left:var(--ov,-7px);background:var(--card)}
 .spoken-s{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink-soft)}
 .spoken:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
 @media(hover:hover){.bunnies>.spoken:hover{border-color:var(--brick)}}
@@ -11728,11 +11728,14 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
     if(rail.classList.contains('all-ready')!==ready) rail.classList.toggle('all-ready',ready);
     if(line){ var t=ready?(ES?('Los '+avS.length+' están listos para irse a casa\u00a0ya.'):((avS.length===2?'Both':'All '+avS.length)+' are ready to go home\u00a0now.')):'';
       if(line.textContent!==t) line.textContent=t; if(line.hidden!==!ready) line.hidden=!ready; }
+    spokenFit();
   }
+  function spokenFit(){ if(!row||row.hidden) return; var f=row.querySelector('.spoken-f'); if(!f) return; var n=f.children.length, w=f.clientWidth-7; var ov=(n>1&&w>0)?Math.min(-7,Math.floor((w-38)/(n-1))-38):-7; var v=ov+'px'; if(f.style.getPropertyValue('--ov')!==v) f.style.setProperty('--ov',v); }
   function ask(){ if(queued) return; queued=true; (window.requestAnimationFrame||setTimeout)(build); }
   function hash(){ var m=/^#r-([\w-]+)/.exec(location.hash||''); if(!m||open) return; var c=rail.querySelector('.bunny[data-rid="'+m[1]+'"]'); if(c&&!c.hasAttribute('data-avail')){ open=true; ask(); } }
   new MutationObserver(ask).observe(rail,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-avail','data-breed-filter']});
   window.addEventListener('hashchange',hash);
+  window.addEventListener('resize',spokenFit);
   build(); hash();
 })();
 </script>
