@@ -1061,16 +1061,20 @@ const PARENTS = {
     role:   "mother",
     /* A NEW PRODUCER, 26 Dec 2026. His words in the website chat, about 1:20pm Arizona, with two photographs of her at her nest
        box: "this rabbit has made her first litter today: three babies total, and she was bred with root beer"; "She doesn't have a
-       pedigree. She was a rescue rabbit, however, she has very good genetics and resembles a Holland lop very closely. So I'm
+       pedigree. [...] she has very good genetics and resembles a Holland lop very closely. So I'm
        personally drawing the conclusion that she is pure"; "This will be a new producer, so also give her a name"; "Kind of looks
        like a Siamese cat". The name is the keeper's (cream with dark points, like cocoa on the dessert); his to change. She is one
        of the two does he bred to Root Beer on 22 Nov 2026 (his words of 23 Nov, 11:11pm). No pedigree, so noPedigree, as with
        Cinnamony: the family tree says so on her side and prints no ancestors for her. Her colour is not stated: no variety.
-       The note is his judgment said as his judgment; her litters are labelled "pedigree on the father's side", never purebred. */
+       The note is his judgment said as his judgment; her litters are labelled "pedigree on the father's side", never purebred.
+       HOW SHE CAME, corrected by him the same afternoon, about 2:05pm: she is a rehome. His words: "Somebody couldn't take care of
+       her, and I really liked the color, so I took it in for my breeding program". The note says that. The colour he liked is not
+       named, so none is printed. (His first message used another word for how she came; this file is public, so that word is not
+       kept here. The whole record is in the workshop: workflow/polish-20261222/builds/k26L/.) */
     noPedigree: true,
     name:   "Tiramisu",
     breed:  "Holland Lop",
-    note:   "A rescue, so she came with no pedigree. She resembles a Holland Lop very closely, and I believe she is one.",
+    note:   "She was rehomed to me by someone who couldn't take care of her. I really liked her color, so I took her in for my breeding program. She came with no pedigree. She resembles a Holland Lop very closely, and I believe she is one.",
     photos: [
       /* both sent 26 Dec 2026 and dated the day they arrived, the rule the parents' photographs follow (9 Sept 2026) */
       { src: "photos/mother-tiramisu-portrait.jpg", date: "2026-12-26" },
