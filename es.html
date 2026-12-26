@@ -1307,6 +1307,29 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 .fshare[hidden]{display:none}.fshare svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .fshare:focus-visible{outline:2px solid var(--brick);outline-offset:0;border-radius:8px}
 </style>
+<style id="n25-grid">
+.bunnies>.bunny.spoken-hid{display:none}
+.bunnies>.spoken{grid-column:1/-1;display:block;width:100%;box-sizing:border-box;text-align:left;margin:2px 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--paper-2);color:var(--ink);font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bunnies>.spoken[hidden]{display:none}
+.spoken-h{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.spoken-h b{font-size:16px;font-weight:600;line-height:1.3}
+.spoken-x{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--ink-soft);white-space:nowrap}
+.spoken-x svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.spoken[aria-expanded="true"] .spoken-x svg{transform:rotate(180deg)}
+.spoken-f{display:flex;margin-top:10px;padding-left:7px}
+.spoken-f img{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--paper-2);margin-left:-7px;background:var(--card)}
+.spoken-s{display:block;margin-top:8px;font-size:14px;line-height:1.4;color:var(--ink-soft)}
+.spoken:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
+@media(hover:hover){.bunnies>.spoken:hover{border-color:var(--brick)}}
+@media(prefers-reduced-motion:reduce){.spoken-x svg{transition:none}}
+.bunnies.all-ready>.bunny[data-avail] p.bget-note:not(.bopen){display:none}
+.ready-all{margin:14px 2px 0;font-size:15px;line-height:1.4;font-weight:600;color:var(--ink)}
+.ready-all[hidden]{display:none}
+#rabbitBreedBrowser .gone-row{display:flex;flex-wrap:wrap;gap:6px}
+.gone-row>*{margin-top:0;margin-bottom:0}
+#waitlist .wl-t small.wl-par{display:block}
+.fact-week .factpanel p.week-go{display:flex;flex-wrap:wrap;gap:8px}
+</style>
 </head>
 <body>
 
@@ -1729,7 +1752,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         <details class="fact"><summary><span><b>Pago y entrega</b><small>Para entrega a domicilio, primero un depósito de $50</small></span></summary><div class="whypanel factpanel" id="fact-pay"><ul class="checks"><li>¿Lejos? Primero por FaceTime</li><li>Solo $50 antes de conocerlo</li><li>El resto, ya en sus manos</li><li>Zelle o efectivo, o a plazos</li></ul><p><a class="litterlink chip" href="#faq-pay">La respuesta completa<i class="chev" aria-hidden="true"></i></a></p></div></details>
         
         <details class="fact"><summary><span><b>Bienvenido si es su primer conejo</b><small>Tiempo, espacio, gatos y perros</small></span></summary><div class="whypanel factpanel" id="fact-first"><ul class="checks"><li>Lo que pide es tiempo cada día</li><li>Una guía y 2 semanas de comida</li><li>Mi número, de por vida</li><li>¿Gatos o perros? Bien, poco a poco</li><li>Con niños, un adulto a cargo</li></ul><p><a class="litterlink chip" href="#faq-first">La respuesta completa<i class="chev" aria-hidden="true"></i></a></p></div></details>
-        <details class="fact fact-season"><summary><span><b>¿Un conejo para Navidad?</b><small>Planéelo en familia, conózcalo primero</small></span></summary><div class="whypanel factpanel" id="fact-xmas"><ul class="checks"><li data-fact="xmas-home" hidden></li><li data-fact="xmas-hold" hidden>¿Lo quiere en casa ese día? Le guardo aquí su conejo reservado hasta el 24&nbsp;de&nbsp;diciembre, sin costo&nbsp;adicional</li><li>Un conejo vive de ocho a doce años</li><li>Visitas gratis, sin presión</li><li>Con niños, un adulto a cargo</li><li>¿Viaja en las fiestas? Yo lo hospedo</li><li>Mi número, de por vida</li></ul></div></details>
+        <details class="fact fact-season"><summary><span><b>¿Un conejo para Navidad?</b><small>Planéelo en familia, conózcalo primero</small></span></summary><div class="whypanel factpanel" id="fact-xmas"><ul class="checks"><li data-fact="xmas-home" hidden></li><li data-fact="xmas-hold" hidden>¿Lo quiere en casa ese día? Le guardo aquí su conejo reservado hasta el 24&nbsp;de&nbsp;diciembre, sin costo&nbsp;adicional</li><li>Un conejo vive de ocho a doce años</li><li>Visitas gratis, sin presión</li><li>Con niños, un adulto a cargo</li><li>¿Viaja en las fiestas? Yo lo hospedo</li><li>Mi número, de por vida</li></ul></div></details><script id="n25-week">(function(){try{var d=document.currentScript.previousElementSibling,t=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).slice(5);if(!d||!(t>='12-26'||t<='01-07'))return;var s=d.querySelector('summary'),u=d.querySelector('ul');if(!s||!u)return;d.classList.add('fact-week');s.querySelector('b').innerHTML="\u00bfConejo nuevo en&nbsp;casa?";s.querySelector('small').innerHTML="La primera semana, paso a&nbsp;paso";u.innerHTML=["Primero, un rinc\u00f3n tranquilo. Deje que se acerque&nbsp;solo", "La misma comida que com\u00eda aqu\u00ed, durante dos&nbsp;semanas", "Revise cada d\u00eda que coma y deje&nbsp;excrementos", "\u00bfDej\u00f3 de comer? Llame al veterinario ese mismo&nbsp;d\u00eda"].map(function(x){return '<li>'+x+'</li>'}).join('');u.insertAdjacentHTML('afterend','<p class="week-go"><a class="litterlink chip" href="#faq-after">'+"Si algo anda mal"+'<i class="chev" aria-hidden="true"></i></a><a class="litterlink chip" href="#topic-care">'+"Cuidado diario"+'<i class="chev" aria-hidden="true"></i></a></p>')}catch(e){}})();</script>
         <details class="fact"><summary><span><b>20% de descuento en un segundo conejo</b><small>Si se lleva dos</small></span></summary><div class="whypanel factpanel" id="fact-pair"><ul class="checks"><li>El segundo es el que cueste menos</li><li>Sean de la misma camada o no</li><li>Salvo camadas de uno por cliente</li><li>No con plan de pagos</li><li>¿No está seguro? Tiene 48 horas</li><li>Los hermanos ya se llevan bien</li></ul><p><a class="litterlink chip" href="#faq-pair">La respuesta completa<i class="chev" aria-hidden="true"></i></a></p></div></details>
 
       </div>
@@ -1774,8 +1797,9 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         <button type="button" data-breed-choice="dwarf" aria-pressed="false"><span class="breed-filter-symbol"><svg viewBox="0 0 100 100" aria-hidden="true" focusable="false"><path fill="currentColor" fill-rule="evenodd" d="M27 35C25 27 25 17 28 12C31 7 37 8 40 13C43 19 43 24 43 29L47 28C46 21 47 13 50 10C54 6 59 8 61 13C63 18 62 24 61 29C74 30 84 37 85 49C89 54 92 61 90 67L87 68L89 70C87 77 81 82 75 85C61 92 42 93 28 87C15 82 9 71 10 57C10 47 18 39 27 35Z M29 32C33 28 38 26 43 27L43 29C38 29 34 31 31 34Z M58 52C59 48 63 47 66 49C70 51 69 56 66 58C61 60 57 57 58 52Z"/></svg><span class="breed-filter-count" data-breed-count="dwarf"></span></span><span class="breed-filter-name">Netherland Dwarf</span></button>
       </div>
       <p class="breed-filter-note">Las cifras son los conejos a la venta, cruzas incluidas.</p>
-      <nav class="breed-page-links" aria-label="Conozca cada raza"><a href="/es-holland-lops">Sobre los Holland Lop <span aria-hidden="true">›</span></a><a href="/es-netherland-dwarfs">Sobre los Netherland Dwarf <span aria-hidden="true">›</span></a></nav>
+      <nav class="breed-page-links" aria-label="Compare las razas"><a href="/es-which-rabbit">Compare las dos razas <span aria-hidden="true">›</span></a></nav>
       <div class="gone-row"><button type="button" class="gone-btn" id="goneBtn" aria-pressed="false" aria-controls="goneView"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M8 1.2 1.6 6.6c-.3.2-.3.7 0 .9.2.2.6.2.8 0l.4-.4V13c0 .9.7 1.6 1.6 1.6h7.2c.9 0 1.6-.7 1.6-1.6V7.1l.4.4c.2.2.6.2.8 0 .3-.2.3-.7 0-.9L8 1.2Zm0 5.7c-.7-1-2.6-1-2.8.5-.1 1.1 1.3 2.5 2.8 3.6 1.5-1.1 2.9-2.5 2.8-3.6-.2-1.5-2.1-1.5-2.8-.5Z"/></svg><b>38</b> se fueron a casa</button></div>
+      <p class="ready-all" id="readyAll" hidden></p>
       <p class="sr-only" id="rabbitBreedStatus" role="status" aria-live="polite" aria-atomic="true"></p>
       <div class="breed-filter-empty" id="rabbitBreedEmpty" hidden></div>
     </div>
@@ -1818,7 +1842,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       <div class="wl-side">
         <form class="wl-form" id="wlform" action="https://formspree.io/f/xppanonl" method="POST">
           
-          <div data-fact="alert-pick" class="wl-pick" role="group" aria-label="De qué camadas avisarle"><small>Avíseme de</small><span class="wl-lits"><label class="wl-lit" data-label="every litter" data-name="every litter"><input type="checkbox" name="want" value="all" checked><span class="wl-card"><span class="wl-pic wl-all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 4 8.5l8 4.5 8-4.5z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg></span><span class="wl-t"><b>Todas las camadas</b><small>También las camadas futuras</small></span><i class="wl-tick" aria-hidden="true"></i></span></label><label class="wl-lit" data-label="the litter born 22 December" data-name="the Netherland Dwarfs born 22 Dec"><input type="checkbox" name="want" value="L2026-12-22"><span class="wl-card"><a class="wl-piclink" href="es-litters.html#L2026-12-22" aria-label="Más sobre la camada nacida el 22 de diciembre"><img src="photos/litter-2026-12-22.jpg?v=8e21ed0e" srcset="photos/litter-2026-12-22.160.8e21ed0e.jpg 160w, photos/litter-2026-12-22.320.8e21ed0e.jpg 320w, photos/litter-2026-12-22.640.8e21ed0e.jpg 640w, photos/litter-2026-12-22.960.8e21ed0e.jpg 960w, photos/litter-2026-12-22.1280.8e21ed0e.jpg 1280w, photos/litter-2026-12-22.jpg?v=8e21ed0e 1600w" sizes="56px" class="wl-pic" alt="" width="56" height="42" loading="lazy" decoding="async"><i class="wl-open" aria-hidden="true"></i></a><span class="wl-t"><b>Nacidos el 22 dic</b><small>Netherland Dwarf · De raza pura</small></span><i class="wl-tick" aria-hidden="true"></i></span></label><label class="wl-lit" data-label="the litter born 7 December" data-name="the Holland Lops born 7 Dec"><input type="checkbox" name="want" value="L2026-12-07"><span class="wl-card"><a class="wl-piclink" href="es-litters.html#L2026-12-07" aria-label="Más sobre la camada nacida el 7 de diciembre"><img src="photos/litter-2026-12-07.jpg?v=1fc7c9c4" srcset="photos/litter-2026-12-07.160.1fc7c9c4.jpg 160w, photos/litter-2026-12-07.320.1fc7c9c4.jpg 320w, photos/litter-2026-12-07.640.1fc7c9c4.jpg 640w, photos/litter-2026-12-07.960.1fc7c9c4.jpg 960w, photos/litter-2026-12-07.1280.1fc7c9c4.jpg 1280w, photos/litter-2026-12-07.jpg?v=1fc7c9c4 1600w" sizes="56px" class="wl-pic" alt="" width="56" height="42" loading="lazy" decoding="async"><i class="wl-open" aria-hidden="true"></i></a><span class="wl-t"><b>Nacidos el 7 dic</b><small>Holland Lop · De raza pura</small></span><i class="wl-tick" aria-hidden="true"></i></span></label></span></div>
+          <div data-fact="alert-pick" class="wl-pick" role="group" aria-label="De qué camadas avisarle"><small>Avíseme de</small><span class="wl-lits"><label class="wl-lit" data-label="every litter" data-name="every litter"><input type="checkbox" name="want" value="all" checked><span class="wl-card"><span class="wl-pic wl-all" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 4 8.5l8 4.5 8-4.5z"/><path d="m4 12.5 8 4.5 8-4.5"/><path d="m4 16.5 8 4.5 8-4.5"/></svg></span><span class="wl-t"><b>Todas las camadas</b><small>También las camadas futuras</small></span><i class="wl-tick" aria-hidden="true"></i></span></label><label class="wl-lit" data-label="the litter born 22 December" data-name="the Netherland Dwarfs born 22 Dec"><input type="checkbox" name="want" value="L2026-12-22"><span class="wl-card"><a class="wl-piclink" href="es-litters.html#L2026-12-22" aria-label="Más sobre la camada nacida el 22 de diciembre"><img src="photos/litter-2026-12-22.jpg?v=8e21ed0e" srcset="photos/litter-2026-12-22.160.8e21ed0e.jpg 160w, photos/litter-2026-12-22.320.8e21ed0e.jpg 320w, photos/litter-2026-12-22.640.8e21ed0e.jpg 640w, photos/litter-2026-12-22.960.8e21ed0e.jpg 960w, photos/litter-2026-12-22.1280.8e21ed0e.jpg 1280w, photos/litter-2026-12-22.jpg?v=8e21ed0e 1600w" sizes="56px" class="wl-pic" alt="" width="56" height="42" loading="lazy" decoding="async"><i class="wl-open" aria-hidden="true"></i></a><span class="wl-t"><b>Nacidos el 22 dic</b><small>Netherland Dwarf · De raza pura</small><small class="wl-par">Tesla y Odyssey</small></span><i class="wl-tick" aria-hidden="true"></i></span></label><label class="wl-lit" data-label="the litter born 7 December" data-name="the Holland Lops born 7 Dec"><input type="checkbox" name="want" value="L2026-12-07"><span class="wl-card"><a class="wl-piclink" href="es-litters.html#L2026-12-07" aria-label="Más sobre la camada nacida el 7 de diciembre"><img src="photos/litter-2026-12-07.jpg?v=1fc7c9c4" srcset="photos/litter-2026-12-07.160.1fc7c9c4.jpg 160w, photos/litter-2026-12-07.320.1fc7c9c4.jpg 320w, photos/litter-2026-12-07.640.1fc7c9c4.jpg 640w, photos/litter-2026-12-07.960.1fc7c9c4.jpg 960w, photos/litter-2026-12-07.1280.1fc7c9c4.jpg 1280w, photos/litter-2026-12-07.jpg?v=1fc7c9c4 1600w" sizes="56px" class="wl-pic" alt="" width="56" height="42" loading="lazy" decoding="async"><i class="wl-open" aria-hidden="true"></i></a><span class="wl-t"><b>Nacidos el 7 dic</b><small>Holland Lop · De raza pura</small><small class="wl-par">Tango y Hot Pants</small></span><i class="wl-tick" aria-hidden="true"></i></span></label></span></div>
           
           <label class="wl-more"><input type="checkbox" name="level" value="all"><i class="wl-tick" aria-hidden="true"></i><span>Envíeme también fotos nuevas mientras&nbsp;crecen</span></label>
           <div class="wl-row">
@@ -11666,6 +11690,43 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
     clearTimeout(st); navigator.clipboard.writeText(url).then(function(){ lab.textContent=ss.textContent=es?'Enlace copiado':'Link copied'; },function(){ lab.textContent=ss.textContent=es?'No se copi\u00f3':'Not copied'; }).then(function(){ st=setTimeout(function(){ lab.textContent=l0; ss.textContent=''; },1800); }); });
   if(window.MutationObserver) new MutationObserver(draw).observe(rail,{attributes:true,attributeFilter:['data-breed-filter']});
   draw();
+})();
+</script>
+<script id="n25-grid-js">
+(function(){
+  var rail=document.getElementById('rail'); if(!rail||!window.MutationObserver) return;
+  var ES=document.documentElement.lang==='es', open=false, row=null, sig='', line=document.getElementById('readyAll'), queued=false;
+  var READY=/^(Ready to go home\.|Listo para irse a casa\.)$/;
+  function face(c){ var i=c.querySelector('img'); if(!i) return ''; var s=(i.getAttribute('srcset')||'').split(',')[0].trim().split(' ')[0]||i.getAttribute('src')||''; return s?'<img src="'+s.replace(/"/g,'')+'" alt="" width="38" height="38" loading="lazy" decoding="async">':''; }
+  function build(){
+    queued=false;
+    var all=[].filter.call(rail.children,function(c){ return c.classList&&c.classList.contains('bunny'); });
+    var av=all.filter(function(c){ return c.hasAttribute('data-avail'); }), sp=all.filter(function(c){ return !c.hasAttribute('data-avail'); });
+    var on=function(c){ return !c.classList.contains('breed-filtered-out'); }, avS=av.filter(on), spS=sp.filter(on);
+    sp.forEach(function(c){ if(c.classList.contains('spoken-hid')===open) c.classList.toggle('spoken-hid',!open); });
+    if(!row){ row=document.createElement('button'); row.type='button'; row.id='spokenRow'; row.className='spoken'; row.setAttribute('aria-controls','rail');
+      row.addEventListener('click',function(){ open=!open; build(); }); }
+    if(sp.length&&row.nextElementSibling!==sp[0]) rail.insertBefore(row,sp[0]);
+    if(!sp.length&&row.parentNode) row.parentNode.removeChild(row);
+    var n=spS.length, g=spS.filter(function(c){ return !!c.querySelector('.status.st-gone'); }).length, w=n-g;
+    var s=[open?1:0,n,g].concat(spS.map(function(c){ return c.getAttribute('data-rid'); })).join('|');
+    if(row.hidden!==(n===0)) row.hidden=(n===0);
+    if(s!==sig){ sig=s;
+      var head=ES?(n===1?'1 ya tiene dueño':n+' ya tienen dueño'):(n+' already spoken for');
+      var parts=[]; if(w) parts.push(ES?(w===1?'1 espera irse a casa':w+' esperan irse a casa'):(w+' waiting to go home')); if(g) parts.push(ES?(g+' ya en casa'):(g+' already home'));
+      row.setAttribute('aria-expanded',open?'true':'false');
+      row.innerHTML='<span class="spoken-h"><b>'+head+'</b><span class="spoken-x">'+(open?(ES?'Ocultar':'Hide'):(ES?'Ver todos':'Show all'))+'<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></span></span><span class="spoken-f" aria-hidden="true">'+spS.slice(0,9).map(face).join('')+'</span><span class="spoken-s">'+parts.join(', ')+'</span>';
+    }
+    var ready=!open&&avS.length>=2&&avS.every(function(c){ var p=c.querySelector('p.bget-note'); return !!p&&!p.classList.contains('bopen')&&READY.test((p.textContent||'').replace(/\u00a0/g,' ').trim()); });
+    if(rail.classList.contains('all-ready')!==ready) rail.classList.toggle('all-ready',ready);
+    if(line){ var t=ready?(ES?('Los '+avS.length+' están listos para irse a casa\u00a0ya.'):((avS.length===2?'Both':'All '+avS.length)+' are ready to go home\u00a0now.')):'';
+      if(line.textContent!==t) line.textContent=t; if(line.hidden!==!ready) line.hidden=!ready; }
+  }
+  function ask(){ if(queued) return; queued=true; (window.requestAnimationFrame||setTimeout)(build); }
+  function hash(){ var m=/^#r-([\w-]+)/.exec(location.hash||''); if(!m||open) return; var c=rail.querySelector('.bunny[data-rid="'+m[1]+'"]'); if(c&&!c.hasAttribute('data-avail')){ open=true; ask(); } }
+  new MutationObserver(ask).observe(rail,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['class','data-avail','data-breed-filter']});
+  window.addEventListener('hashchange',hash);
+  build(); hash();
 })();
 </script>
 </body>
