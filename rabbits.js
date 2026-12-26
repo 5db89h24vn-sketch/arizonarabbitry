@@ -2680,7 +2680,7 @@ const RABBITS = [
     status: "adopted",                         /* his words, 6:21pm 15 Dec 2026: "Poppyseed seed was picked up and seen today in person" (QUEUE 57; picked up means it went home that day; the payment plan keeps running, as Honey's did). Before: reserved; his words, 6:49pm 13 Dec 2026: "Also, PoppySeed was just reserved today" (before: reserved 5 Dec, the deposit moved to Ginger 7 Dec, available again) */
     reservedOn: "2026-12-13",
     partsFrom: "2026-12-13",                    /* his words, 7:44pm 13 Dec 2026: "poppy seed will be paid on a payment plan"; the first payment came in today (his answer, 7:50pm) */
-    planPaid: 50,                              /* his words, 25 Dec 2026: "They already made a $50 deposit (15 Dec); Make sure Poppyseed reflects how much we received (25 Dec)" (it was 0) */
+    planPaid: 100,                             /* his words, 25 Dec 2026, 22:16: "$100 total received for poppy overall" (it was 50) */
     soldOn: "",                                /* not paid off: nothing about money in his 15 Dec words */
     wentHome: "2026-12-15",                    /* his words, 6:21pm 15 Dec 2026: "picked up ... today" */
     seenOn:  "2026-12-15",                     /* the same message: "seen today in person" (the day only, never an hour or a name) */
