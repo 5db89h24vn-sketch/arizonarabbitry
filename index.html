@@ -77,7 +77,7 @@ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].add
 document.addEventListener('DOMContentLoaded',all); window.addEventListener('load',all);
 })();</script>
 
-<script data-lang-redirect>(function(){try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('es.html'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2})/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
+<script data-lang-redirect>(function(){try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('/es'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2})/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
 
 <script>window.arErr=[];addEventListener('error',function(e){try{if(e&&e.filename&&arErr.length<3)arErr.push([String(e.filename),e.lineno|0,e.colno|0])}catch(x){}})</script>
 <script id="keep-place">(function(){
@@ -1348,7 +1348,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   var left='<span class="lkclock" aria-hidden="true" data-opens-left="'+A+'" data-opens-at="'+T+'" data-opens-form="clock">'+[dd(Math.floor(sx/3600)),dd(Math.floor(sx%3600/60)),dd(sx%60)].map(function(x,i){ return '<span class="lkc"><b>'+x+'</b><small>'+LB[i]+'</small></span>'; }).join('<i>:</i>')+'</span>';   /* (Round 193c) the launch clock */
   var what=WHAT?(ES?WHAT_ES:WHAT):(N===1?((ES?'Nuevo: ':'New: ')+ONE):(ES?(N+' '+(KIND||'conejos')+' nuevos'):(N+' new '+(KIND?KIND+'s':'rabbits'))));
   el.firstChild.innerHTML='<svg class="lk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="soonbar-what"><b>'+what+'</b><span>'+when+'</span></span><span class="soonbar-left"><small>'+(ES?'Abre en':'Opens in')+'</small>'+left+'</span><i class="soonbar-go" aria-hidden="true"></i>';
-  el.setAttribute('data-opens-at',T); if(GO) el.setAttribute('href',GO.charAt(0)==='#'?GO:((ES?'es-litters.html':'/litters')+'#'+GO));   /* (13 Nov) "#...": a place on this page */   /* (Round 193j) its moment, and the litter */
+  el.setAttribute('data-opens-at',T); if(GO) el.setAttribute('href',GO.charAt(0)==='#'?GO:((ES?'/es-litters':'/litters')+'#'+GO));   /* (13 Nov) "#...": a place on this page */   /* (Round 193j) its moment, and the litter */
   el.hidden=false;
 })();
 </script>
@@ -3633,16 +3633,18 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var railWrap=rabbitRail.closest('.rail')||rabbitRail;
       railWrap.parentNode.insertBefore(gridHome,railWrap.nextSibling);
       gridHome.addEventListener('click',function(e){e.preventDefault();close(false);scrollTopFast();});
-      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf');
+      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf'), wlForm=document.getElementById('wlform');
       function gridClear(){
         var b=rabbitRail.getBoundingClientRect(), on=root.classList.contains('at-rabbit-grid'), h=window.innerHeight||0;
         var t=gridTiles?gridTiles.getBoundingClientRect():null, top=(t&&t.width>0&&t.height>0)?Math.min(t.top,b.top):b.top;
         var shelf=litterShelf?litterShelf.getBoundingClientRect():null;
         var shelfOn=shelf && shelf.width>0 && shelf.height>0 && shelf.top<h+(on?24:-8) && shelf.bottom>(on?-24:8);
-        root.classList.toggle('at-rabbit-grid',(b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8)) || !!shelfOn);
+        var wl=wlForm?wlForm.getBoundingClientRect():null;   /* (26 Dec 2026) the corner sat over the waitlist's Send button on a phone and took its taps: it steps aside for the form as it does for the grid and the shelf */
+        var wlOn=wl && wl.width>0 && wl.height>0 && wl.top<h+(on?24:-8) && wl.bottom>(on?-24:8);
+        root.classList.toggle('at-rabbit-grid',(b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8)) || !!shelfOn || !!wlOn);
       }
       onScrollChange(gridClear); window.addEventListener('resize',gridClear);
-      if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); }
+      if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
       gridClear();
     }
 
@@ -9522,7 +9524,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         '</div></li>';
     }
     function endHTML(){
-      return '<li data-id="litters" data-k="all"><a class="lsh-card lsh-end" href="'+(ES?'es-litters.html':'/litters')+'">'+
+      return '<li data-id="litters" data-k="all"><a class="lsh-card lsh-end" href="'+(ES?'/es-litters':'/litters')+'">'+
         '<span class="lsh-pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>'+
         '<span class="lsh-b"><span class="lsh-age">'+esc(tie(T.allLit))+'<i class="chev" aria-hidden="true"></i></span><span class="lsh-kind">'+esc(tie(T.allSub))+'</span></span></a></li>';
     }
@@ -9712,7 +9714,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var on=onList(w.id), b=document.getElementById('lsAlert');
       b.hidden=listed||under;   /* alerts are for a litter still to come, asked for from the page itself */
       b.innerHTML=(on?BELLF:BELL)+'<span>'+esc(on?(ES?'En su lista · sus avisos':'On your list · your alerts'):(ES?'Avisarme de esta camada':'Get alerts for this litter'))+'</span>';
-      var pg=document.getElementById('lsPage'); pg.setAttribute('href',(ES?'es-litters.html':'/litters')+'#'+w.id); pg.innerHTML=esc(ES?'La página de la camada':'The litter’s page')+'<i class="chev" aria-hidden="true"></i>';
+      var pg=document.getElementById('lsPage'); pg.setAttribute('href',(ES?'/es-litters':'/litters')+'#'+w.id); pg.innerHTML=esc(ES?'La página de la camada':'The litter’s page')+'<i class="chev" aria-hidden="true"></i>';
       if(how!=='route'&&how!=='over') shWrite('#'+w.id);   /* (Round 207) its own step (the router opens it without one) */
       ls.open(from);
     }

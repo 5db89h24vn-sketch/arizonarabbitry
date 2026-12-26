@@ -1586,7 +1586,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   var left='<span class="lkclock" aria-hidden="true" data-opens-left="'+A+'" data-opens-at="'+T+'" data-opens-form="clock">'+[dd(Math.floor(sx/3600)),dd(Math.floor(sx%3600/60)),dd(sx%60)].map(function(x,i){ return '<span class="lkc"><b>'+x+'</b><small>'+LB[i]+'</small></span>'; }).join('<i>:</i>')+'</span>';   /* (Round 193c) the launch clock */
   var what=WHAT?(ES?WHAT_ES:WHAT):(N===1?((ES?'Nuevo: ':'New: ')+ONE):(ES?(N+' '+(KIND||'conejos')+' nuevos'):(N+' new '+(KIND?KIND+'s':'rabbits'))));
   el.firstChild.innerHTML='<svg class="lk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="soonbar-what"><b>'+what+'</b><span>'+when+'</span></span><span class="soonbar-left"><small>'+(ES?'Abre en':'Opens in')+'</small>'+left+'</span><i class="soonbar-go" aria-hidden="true"></i>';
-  el.setAttribute('data-opens-at',T); if(GO) el.setAttribute('href',GO.charAt(0)==='#'?GO:((ES?'es-litters.html':'/litters')+'#'+GO));   /* (13 Nov) "#...": a place on this page */   /* (Round 193j) its moment, and the litter */
+  el.setAttribute('data-opens-at',T); if(GO) el.setAttribute('href',GO.charAt(0)==='#'?GO:((ES?'/es-litters':'/litters')+'#'+GO));   /* (13 Nov) "#...": a place on this page */   /* (Round 193j) its moment, and the litter */
   el.hidden=false;
 })();
 </script>
@@ -3683,16 +3683,18 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var railWrap=rabbitRail.closest('.rail')||rabbitRail;
       railWrap.parentNode.insertBefore(gridHome,railWrap.nextSibling);
       gridHome.addEventListener('click',function(e){e.preventDefault();close(false);scrollTopFast();});
-      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf');
+      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf'), wlForm=document.getElementById('wlform');
       function gridClear(){
         var b=rabbitRail.getBoundingClientRect(), on=root.classList.contains('at-rabbit-grid'), h=window.innerHeight||0;
         var t=gridTiles?gridTiles.getBoundingClientRect():null, top=(t&&t.width>0&&t.height>0)?Math.min(t.top,b.top):b.top;
         var shelf=litterShelf?litterShelf.getBoundingClientRect():null;
         var shelfOn=shelf && shelf.width>0 && shelf.height>0 && shelf.top<h+(on?24:-8) && shelf.bottom>(on?-24:8);
-        root.classList.toggle('at-rabbit-grid',(b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8)) || !!shelfOn);
+        var wl=wlForm?wlForm.getBoundingClientRect():null;   /* (26 Dec 2026) the corner sat over the waitlist's Send button on a phone and took its taps: it steps aside for the form as it does for the grid and the shelf */
+        var wlOn=wl && wl.width>0 && wl.height>0 && wl.top<h+(on?24:-8) && wl.bottom>(on?-24:8);
+        root.classList.toggle('at-rabbit-grid',(b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8)) || !!shelfOn || !!wlOn);
       }
       onScrollChange(gridClear); window.addEventListener('resize',gridClear);
-      if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); }
+      if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
       gridClear();
     }
 
@@ -4569,7 +4571,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         mine.forEach(function(l){
           var a=document.createElement('a');
           a.className='stage-lit';
-          a.href='es-litters.html#L'+l.born;
+          a.href='/es-litters#L'+l.born;
           var esS=document.documentElement.lang==='es', PR=(typeof PARENTS!=='undefined'&&PARENTS)||{}, pp=l.parents||{};
           var mo=pp.mother&&PR[pp.mother]&&PR[pp.mother].name, fa=pp.father&&PR[pp.father]&&PR[pp.father].name;
           var ph=stagePhoto(l.born);
@@ -4611,7 +4613,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         rn.hidden=false;
         var NUM=['','One','Two','Three','Four','Five','Six','Seven','Eight','Nine'];
         rn.innerHTML=(here.length===1)
-          ? 'The <a class="litterlink" href="es-litters.html#L'+esc(here[0].born)+'">'+esc('litter born '+dayMon(here[0].born))+
+          ? 'The <a class="litterlink" href="/es-litters#L'+esc(here[0].born)+'">'+esc('litter born '+dayMon(here[0].born))+
             '</a> is growing up here now, shown at its week&nbsp;below.'
           : '<b>'+(NUM[here.length]||here.length)+' litters</b> are growing up here now, each shown at its week&nbsp;below.';
       }
@@ -6824,10 +6826,10 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         var nb=soon?(function(c){ var m=/\b(\w+) alive\b/i.exec(c)||/\b(\w+) raised\b/i.exec(c)||/^(\w+) born\b/i.exec(c); if(!m) return 0; var x=m[1].toLowerCase();
           return /^\d+$/.test(x)?+x:({one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12}[x]||0); })(String(l.count||'')):0;
         var slots='';
-        for(var si=0;si<nb;si++){ slots+='<a class="kit kit-face kit-soon" href="/litters#L'+esc(l.born)+'"><span class="sr-only">'+(esL?('Beb\u00e9 '+(si+1)+' de '+nb+': '):('Baby '+(si+1)+' of '+nb+': '))+'</span>'+
+        for(var si=0;si<nb;si++){ slots+='<a class="kit kit-face kit-soon" href="/es-litters#L'+esc(l.born)+'"><span class="sr-only">'+(esL?('Beb\u00e9 '+(si+1)+' de '+nb+': '):('Baby '+(si+1)+' of '+nb+': '))+'</span>'+
           '<span class="face face-q" aria-hidden="true">?</span><span class="kn">'+(esL?'Pr\u00f3ximamente':'Coming soon')+'</span><span class="kc" data-lit-date="'+esc(l.born)+'">'+esc(rdt)+'</span></a>'; }
         html+='<div class="litrow'+(soon?' soon':'')+'">'+
-          '<a class="litrow-main" href="es-litters.html#L'+esc(l.born)+'"'+
+          '<a class="litrow-main" href="/es-litters#L'+esc(l.born)+'"'+
           ' title="See this litter, with the photo from the day it was born">'+
           '<b><time datetime="'+esc(l.born)+'">Born '+esc(niceDate(l.born))+'</time>'+
             (age&&age!=='the day it was born'?('<span>'+esc(age)+'</span>'):'')+'</b>'+
@@ -7555,7 +7557,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         if(bornTo.textContent) bornTo.appendChild(document.createTextNode(' '));
         bornTo.appendChild(born);
         var lit=document.createElement('span'); lit.className='u';
-        var lk=document.createElement('a'); lk.className='litterlink chip'; lk.href='es-litters.html#L'+r.dob;
+        var lk=document.createElement('a'); lk.className='litterlink chip'; lk.href='/es-litters#L'+r.dob;
         var esL=document.documentElement.lang==='es';
         lk.title=esL?'Fotos de la camada en sus primeras semanas':'Photos of the litter in its first weeks';
         lk.setAttribute('aria-label',esL?('Nacido el '+niceDate(r.dob)+': fotos de la camada en sus primeras semanas'):('Born '+niceDate(r.dob)+': photos of the litter in its first weeks'));
@@ -9572,7 +9574,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         '</div></li>';
     }
     function endHTML(){
-      return '<li data-id="litters" data-k="all"><a class="lsh-card lsh-end" href="'+(ES?'es-litters.html':'/litters')+'">'+
+      return '<li data-id="litters" data-k="all"><a class="lsh-card lsh-end" href="'+(ES?'/es-litters':'/litters')+'">'+
         '<span class="lsh-pic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></span>'+
         '<span class="lsh-b"><span class="lsh-age">'+esc(tie(T.allLit))+'<i class="chev" aria-hidden="true"></i></span><span class="lsh-kind">'+esc(tie(T.allSub))+'</span></span></a></li>';
     }
@@ -9762,7 +9764,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var on=onList(w.id), b=document.getElementById('lsAlert');
       b.hidden=listed||under;   /* alerts are for a litter still to come, asked for from the page itself */
       b.innerHTML=(on?BELLF:BELL)+'<span>'+esc(on?(ES?'En su lista · sus avisos':'On your list · your alerts'):(ES?'Avisarme de esta camada':'Get alerts for this litter'))+'</span>';
-      var pg=document.getElementById('lsPage'); pg.setAttribute('href',(ES?'es-litters.html':'/litters')+'#'+w.id); pg.innerHTML=esc(ES?'La página de la camada':'The litter’s page')+'<i class="chev" aria-hidden="true"></i>';
+      var pg=document.getElementById('lsPage'); pg.setAttribute('href',(ES?'/es-litters':'/litters')+'#'+w.id); pg.innerHTML=esc(ES?'La página de la camada':'The litter’s page')+'<i class="chev" aria-hidden="true"></i>';
       if(how!=='route'&&how!=='over') shWrite('#'+w.id);   /* (Round 207) its own step (the router opens it without one) */
       ls.open(from);
     }
