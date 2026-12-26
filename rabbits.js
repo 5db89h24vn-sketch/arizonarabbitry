@@ -662,6 +662,10 @@
    through polish.py first, like every other picture, and studio.py then cut
    each rabbit out and set it on the site's plain backdrop: the rabbit is the
    photograph's own; the room behind it is not (PHOTO-SYSTEM.md, "The studio"). */
+/* THE PROFILE PICTURE (26 Dec 2026). A parent's FIRST photo is its profile picture: every small picture of that parent on
+   the site is drawn from it, and it opens the parent's photos. His words that day: "Make sure that her profile picture has
+   a more close-up of her face and make sure the same standard applies for every rabbit that we have", and "Basically, her
+   face and a little bit of body". So the first photo shows the face and a little bit of body; a wider photo goes after it. */
 const PARENTS = {
   lop: {
     role:   "mother",
@@ -684,6 +688,7 @@ const PARENTS = {
          was no capture time to read, and an undated frame prints no stamp.
          Asked what date they should carry, he chose the day he sent them,
          which is the rule the litter photos already follow. */
+      { src: "photos/mother-cinnamony-face.jpg", date: "2026-09-06" },   /* her profile picture (26 Dec 2026): her face and a little bit of body, cut from the photo below */
       { src: "photos/mother.jpg", date: "2026-09-06" },
       { src: "photos/mother-2.jpg", date: "2026-09-06" }
     ]
@@ -704,6 +709,7 @@ const PARENTS = {
       /* 7 Sept 2026: his portrait on the brick ledge, the same ledge the kits
          are photographed on, sent with the words "This is the dad!"; the
          studio frame from the day before stays as a second view */
+      { src: "photos/father-frederick-face.jpg", date: "2026-09-07" },   /* his profile picture (26 Dec 2026): his face and a little bit of body, cut from the photo below */
       { src: "photos/father-2.jpg", date: "2026-09-07" },
       /* 8 Sept 2026: the studio cut-out of him came off ("remove that middle
          picture where the background is cropped out"). The mother keeps hers
@@ -745,7 +751,7 @@ const PARENTS = {
     dam:     "jenny",
     note:    "Pedigreed.",
     photos: [
-      { src: "photos/mother-tango-portrait2.jpg" },   /* her face on the site, the first frame (27 Oct 2026): his photo sent 22 Oct, named Tango at his word of 27 Oct, 9:21am; the day it was taken was not given, so it carries no date. Until then her face was a square cut of the 4 Oct photo below. */
+      { src: "photos/mother-tango-face.jpg" },   /* her face on the site, the first frame (27 Oct 2026): his photo sent 22 Oct, named Tango at his word of 27 Oct, 9:21am; the day it was taken was not given, so it carries no date. Until then her face was a square cut of the 4 Oct photo below. */
       { src: "photos/mother-orange.jpg", date: "2026-10-04" }
     ]
   },
@@ -773,6 +779,7 @@ const PARENTS = {
     dam:     "goldie",
     note:    "Pedigreed.",
     photos: [
+      { src: "photos/father-rootbeer-face.jpg", date: "2026-10-21" },   /* his profile picture (26 Dec 2026): his face and a little bit of body, cut from the photo below */
       { src: "photos/father-rootbeer-portrait.jpg", date: "2026-10-21" },   /* his portrait of him, 21 Oct 2026: his face on the site, the first frame */
       { src: "photos/father-copper.jpg", date: "2026-10-04" },
       { src: "photos/father-copper-2.jpg", date: "2026-10-04" }
@@ -898,7 +905,7 @@ const PARENTS = {
     note:    "Pedigreed. Hand-picked for me by her breeder, who has been breeding for more than 30 years. Both her parents are Grand Champions.",
     gcParents: true,   /* the label "Grand Champion parents" (21 Oct 2026), from the note's own words; her card gives both their Grand Champion numbers */
     photos: [
-      { src: "photos/mother-bakalaki-portrait.jpg", date: "2026-10-21" },   /* his portrait of her, 21 Oct 2026: her face on the site, the first frame */
+      { src: "photos/mother-bakalaki-face.jpg", date: "2026-10-21" },   /* his portrait of her, 21 Oct 2026: her face on the site, the first frame */
       { src: "photos/mother-bakalaki-2.jpg", date: "2026-10-06" },
       { src: "photos/mother-bakalaki.jpg", date: "2026-10-06" }
     ]
@@ -956,7 +963,7 @@ const PARENTS = {
     dam:     "cowboykiller",
     note:    "Pedigreed.",
     photos: [
-      { src: "photos/mother-tesla-portrait.jpg", date: "2026-10-21" }   /* his photo of her, 21 Oct 2026, cut to her face */
+      { src: "photos/mother-tesla-face.jpg", date: "2026-10-21" }   /* his photo of her, 21 Oct 2026, cut to her face */
     ]
   },
   maximo: {
@@ -1028,7 +1035,7 @@ const PARENTS = {
        beside Butterscotch. */
     note:    "From my first litter: Cinnamony and Frederick's daughter.",
     photos: [
-      { src: "photos/mother-saffron-portrait.jpg", date: "2026-10-21" }   /* his photo, 21 Oct 2026, cut to her face */
+      { src: "photos/mother-saffron-face.jpg", date: "2026-10-21" }   /* his photo, 21 Oct 2026, cut to her face */
     ]
   },
   /* BUTTERSCOTCH, KEPT (30 Oct 2026). The fawn doe of the second litter (28 July 2026), listed for sale
@@ -1077,6 +1084,7 @@ const PARENTS = {
     note:   "She was rehomed to me by someone who couldn't take care of her. I really liked her color, so I took her in for my breeding program. She came with no pedigree. She resembles a Holland Lop very closely, and I believe she is one.",
     photos: [
       /* both sent 26 Dec 2026 and dated the day they arrived, the rule the parents' photographs follow (9 Sept 2026) */
+      { src: "photos/mother-tiramisu-face.jpg", date: "2026-12-26" },   /* her profile picture (26 Dec 2026): her face and a little bit of body, cut from his side photo of her, the litter's cover below */
       { src: "photos/mother-tiramisu-portrait.jpg", date: "2026-12-26" },
       { src: "photos/litter-2026-12-26.jpg", date: "2026-12-26" }
     ]
@@ -1086,6 +1094,7 @@ const PARENTS = {
     name:    "Clementine",
     breed:   "Lionhead",
     photos: [
+      { src: "photos/mother-clementine-face.jpg", date: "2026-12-13" },   /* her profile picture (26 Dec 2026): her face and a little bit of body, cut from the photo below */
       { src: "photos/mother-clementine.jpg", date: "2026-12-13" }
     ]
   }
