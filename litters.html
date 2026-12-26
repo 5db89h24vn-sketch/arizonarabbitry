@@ -72,7 +72,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
   window.addEventListener('pointerdown',on,true); window.addEventListener('mousedown',on,true);
   window.addEventListener('touchstart',on,{capture:true,passive:true}); window.addEventListener('keydown',off,true);
 })();</script>
-<link rel="preload" as="script" href="rabbits.js?v=ce3c220f" data-fact="data-preload">
+<link rel="preload" as="script" href="rabbits.js?v=18d64e82" data-fact="data-preload">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -2773,7 +2773,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
       return {key:p.getAttribute('data-parent')||'', name:b?b.textContent.trim():'', label:s?s.textContent.trim():'', img:p.querySelector('img'), breed:em?em.textContent:'',
               href:p.getAttribute('href')||'', aria:p.getAttribute('aria-label')||''}; });
     var line=ln?ln.textContent.trim():'';
-    return {a:a, id:a.id, born:m[1], waiting:!!a.querySelector('form.alert-form'), alive:alive(h2&&h2.textContent), line:line, kind:kindOf(line), ps:ps};
+    return {a:a, id:a.id, born:m[1], waiting:!!a.querySelector('form.alert-form'), alive:alive(h2&&h2.textContent), line:line, kind:kindOf(line), own:a.querySelector('[data-line-label]')?line:'', ps:ps};
   }).filter(Boolean);
   if(!lits.length) return;
 
@@ -2807,6 +2807,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
   function tagOf(l){ if(l.kind==='hl') return 'Holland Lop'; if(l.kind==='nd') return 'Netherland Dwarf';
     if(l.kind==='x'){ var a=breedShort(l.ps[0]&&l.ps[0].breed), b=breedShort(l.ps[1]&&l.ps[1].breed); return (a&&b&&a!==b)?(a+NB+'×'+NB+b):(ES?'Cruza':'Cross'); }
     return ''; }
+  function sideWord(label){ label=String(label||''); /* (26 Dec 2026) a litter with a line label of its own has papers on one side only: it is never called Purebred, the line says whose side has them */ if(/father|padre/i.test(label)) return ES?('Pedigrí'+NB+'paterno'):('Pedigree:'+NB+'father'); if(/mother|madre/i.test(label)) return ES?('Pedigrí'+NB+'materno'):('Pedigree:'+NB+'mother'); var q=label.split('·').pop().trim(); return q.charAt(0).toUpperCase()+q.slice(1); }
   function card(l,i){
     var p=photoOf(l), n=l.alive, tag=tagOf(l), two=l.ps.length===2;
     var h='<div class="nc"><a class="nc-go" href="#'+l.id+'"><span class="nc-pic">'+(p?picHTML(p.img,i<2):'')+
@@ -2815,7 +2816,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
     h+='<span class="nc-pg"><span class="nc-name">'+l.ps.map(function(q){ return '<b>'+esc(q.name)+'</b>'; }).join(ES?' y ':' and ')+'</span></span>';
     h+='<span class="nc-age">'+esc(nowWords(l.born))+'</span>';
     var sh=shotOf(l,p); h+='<span class="nc-shot">'+(sh?(p.video?FILM:CAM)+'<span>'+esc(sh)+'</span>':'')+'</span>';
-    h+='<span class="nc-kind">'+esc(l.kind==='x'?(ES?'Cruza':'Cross'):(ES?'De raza'+NB+'pura':'Purebred'))+'</span>';
+    h+='<span class="nc-kind">'+esc(l.kind==='x'?(ES?'Cruza':'Cross'):(l.own?sideWord(l.own):(ES?'De raza'+NB+'pura':'Purebred')))+'</span>';
     h+='<span class="nc-ready"></span></a>';
     h+='<span class="nc-par"><span class="nc-par-in'+(two?' two':'')+'">'+l.ps.map(function(q){
       var f=''; if(q.img){ var c=q.img.cloneNode(false); c.setAttribute('sizes','52px'); c.setAttribute('alt',''); c.setAttribute('loading','lazy'); f=c.outerHTML; } else f='<i class="none"></i>';
@@ -3151,7 +3152,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   var parts=e.v.map(function(v){return v[1]+' '+v[0]+'w'}); parts.push(s+' '+e.w+'w');
   im.setAttribute('sizes',sizes); im.setAttribute('srcset',parts.join(', ')); }
 </script>
-<script src="rabbits.js?v=ce3c220f"></script>
+<script src="rabbits.js?v=18d64e82"></script>
 <style>
 
 .lit-now{margin:14px 0 4px;padding:12px 14px 14px;border:1px solid var(--line);border-radius:16px}

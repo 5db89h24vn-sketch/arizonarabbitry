@@ -1079,6 +1079,8 @@ const PARENTS = {
        named, so none is printed. (His first message used another word for how she came; this file is public, so that word is not
        kept here. The whole record is in the workshop: workflow/polish-20261222/builds/k26L/.) */
     noPedigree: true,
+    breedJudged: true,   /* (26 Dec 2026) her breed is his judgment, with no papers (his words above): the site says Holland Lop and carries
+                            his note, and draws no percentage for her or for a litter of hers */
     name:   "Tiramisu",
     breed:  "Holland Lop",
     note:   "She was rehomed to me by someone who couldn't take care of her. I really liked her color, so I took her in for my breeding program. She came with no pedigree. She resembles a Holland Lop very closely, and I believe she is one.",
