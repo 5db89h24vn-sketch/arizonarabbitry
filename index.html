@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.769dc9a04277.css">
+<link rel="stylesheet" href="/css/site.3c33179fd54d.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -9594,7 +9594,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     var WAITC={}, WAITASK={}, WAPI=(typeof ALERT_API!=='undefined')?ALERT_API:'/api/waitlist', PPL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.3"/><path d="M2.8 19.5c.6-3.4 3.1-5.4 6.2-5.4s5.6 2 6.2 5.4"/><path d="M15.6 5.4a3.1 3.1 0 0 1 0 6.1"/><path d="M17.4 14.4c2.1.6 3.4 2.4 3.8 5.1"/></svg>';
     function waitPaint(){ [].forEach.call(row.querySelectorAll('li[data-id^="L"]'),function(li){ var id=li.getAttribute('data-id'), pic=li.querySelector('.lsh-pic'); if(!pic) return;
       var n=WAITC[id], old=pic.querySelector('.lsh-wait');
-      if(typeof n==='number'&&n>=3){ var t=String(n); if(!old){ pic.insertAdjacentHTML('beforeend','<span class="lsh-wait">'+PPL+'<b>'+t+'</b> '+(ES?'esperando':'waiting')+'</span>'); } else if(old.querySelector('b').textContent!==t) old.querySelector('b').textContent=t; }
+      if(typeof n==='number'&&n>=3){ var t=String(n); if(!old){ (pic.querySelector('.lsh-count')||pic).insertAdjacentHTML('beforeend',' <span class="lsh-wait">'+PPL+'<b>'+t+'</b><span class="lsh-wait-w"> '+(ES?'esperando':'waiting')+'</span></span>'); }   /* (26 Dec 2026, k26K) inside the count's pill: stacked above it, the label lay across the animals' faces on a phone. The space before it is for a screen reader ("2 babies 3 waiting"); it is not drawn */ else if(old.querySelector('b').textContent!==t) old.querySelector('b').textContent=t; }
       else if(old) old.parentNode.removeChild(old);
       if(!(id in WAITC)&&!WAITASK[id]&&/^https?:/.test(location.protocol)){ WAITASK[id]=1;
         Promise.all([fetch(WAPI+'?litter='+encodeURIComponent(id),{cache:'no-store'}).then(function(r){ return r.json(); }),(window.azAllCount?window.azAllCount():Promise.resolve(null))]).then(function(v){ var d=v[0], a=v[1];
