@@ -307,6 +307,11 @@
       "Projected pickup Mon 30 Nov, afternoon". Only the day and the part
       of the day: never an hour, never a name. It leaves the record the day
       the rabbit goes home (wentHome), when the record says that instead.
+      WHEN YOU BRING IT (26 Dec 2026, your words on Fig: "reserved for a
+      delivery this upcoming Friday"): on that rabbit
+      add      planPickupHow: "delivery"
+      The record then says "Delivery", "Projected delivery" and "at
+      delivery" where it says pickup. It leaves with the day.
       A FEW DAYS, AND ANY RESERVED RABBIT (5 Dec 2026, your words: "add this
       data for Poppy seed that it's getting picked up between that date
       range they said and on the Monday that they will be visiting it";
@@ -1563,6 +1568,7 @@ const RABBITS = [
     reservedOn: "2026-12-26",                  /* the day he said it */
     deposit: 100,                              /* the same message */
     planPickup: "2027-01-01",                  /* the same message (the day only) */
+    planPickupHow: "delivery",                 /* the same message: "reserved for a delivery" */
     soldOn: "",
     ear:    "",
     weights: [],
