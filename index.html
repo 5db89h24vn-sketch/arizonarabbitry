@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.30b65c453e19.css">
+<link rel="stylesheet" href="/css/site.0c510da6110b.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -5812,6 +5812,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         if(proBreed!=='all'&&fam!==proBreed) return;   /* (26 Nov 2026) the breed tile */
         var g=roots?(srcOf(k)||'start'):p.breed, sub='';
         if(!roots&&PRO_SUB[g]){ sub=g; g=PRO_SUB[g]; }
+        else if(!roots&&fam==='other'){ sub=g; g=es?'Otras razas':'Other breeds'; }   /* (27 Dec 2026, k26N) William, 11:58pm 26 Dec: "Anybody that is not in our primary [breeding] program, just have them in other"; the card still shows each breed, closed and open. The name is the one the note under the tiles uses */
         var G=(by[g]=by[g]||{does:[],bucks:[],subs:{}}), T=sub?(G.subs[sub]=G.subs[sub]||{does:[],bucks:[]}):G;
         T[p.role==='mother'?'does':'bucks'].push(k);
       });
