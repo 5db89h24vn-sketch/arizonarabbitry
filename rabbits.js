@@ -2822,12 +2822,15 @@ const RABBITS = [
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
     ],
-    price:  360,   /* his words, 16 Nov 2026, 11:32pm: "decrease the price of each Netherland dwarf by $25 ... because our big Holland lop litter is coming in a few days from now" (the first price: his words, 9:57pm 13 Nov 2026: "This bun will go for $385 and is the highlight of the black litter") */
+    price:  325,   /* his words, about 9:50am Arizona on 27 Dec 2026, in the website chat: "Make Malbec $325" */ /* $350 until then */ /* his words, 16 Nov 2026, 11:32pm: "decrease the price of each Netherland dwarf by $25 ... because our big Holland lop litter is coming in a few days from now" (the first price: his words, 9:57pm 13 Nov 2026: "This bun will go for $385 and is the highlight of the black litter") */
     wasPrice: 385,                             /* the first price, listed 14 Nov 2026 */
-    dealOn:   "2026-11-17",
-    dealTag:  "Making room",
-    dealNote: "Making room for our big Holland Lop litter",
+    dealOn:   "2026-12-27",
+    dealTag:  "In line with the new litter",
+    dealNote: "Priced in line with our new rabbits",
+    dealNoteEs: "Precio a la par de nuestros conejos nuevos",
     dealStays: true,                           /* the new price, not a sale: he gave no last day */
+    dealScope: "rabbit",
+    repriced: [{ on: "2026-11-17", was: 385 }, { on: "2026-12-23", was: 360 }, { on: "2026-12-27", was: 350 }],
     breed:  "Netherland Dwarf cross",
     mother: "saffron",
     father: "odyssey",
