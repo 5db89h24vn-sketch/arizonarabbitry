@@ -1613,18 +1613,31 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 (function(){
   var DAY="2027-01-01", AREA="Avondale";   /* (26 Dec 2026) William, 6:48pm in the website chat: "You can also have a banner on our website showcasing the delivery that we will be doing on Friday in case of anybody in the area. want to see the bunnies." Asked which area the banner should name, his answer: "Avondale". The town only: never a street, never a name. The bar leaves by itself when that day is over in Arizona. To announce another trip, change these two; to take it off early, make DAY "". */
   var el=document.getElementById('tripBar'), m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(DAY); if(!el||!m||!AREA) return;
-  var soon=document.getElementById('soonBar'); if(soon&&!soon.hidden) return;   /* one bar at a time: a countdown to a launch (the bar above) has the place while it runs */
-  var az=function(ms){ return new Date(ms).toLocaleDateString('en-CA',{timeZone:'America/Phoenix'}); }, now=az(Date.now()); if(now>DAY) return;
+  var soon=document.getElementById('soonBar');   /* one bar at a time: a countdown to a launch (the bar above) has the place while it runs */
+  var az=function(ms){ return new Date(ms).toLocaleDateString('en-CA',{timeZone:'America/Phoenix'}); };
   var ES=document.documentElement.lang==='es', NB='\u00a0', wd=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12)).getUTCDay(), d=+m[3], mo=+m[2]-1;
   var WD=ES?['dom','lun','mar','mi\u00e9','jue','vie','s\u00e1b']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO=ES?['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
   var WDL=ES?['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MOL=ES?['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']:['January','February','March','April','May','June','July','August','September','October','November','December'];
   var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  var when=now===DAY?(ES?'hoy':'today'):az(Date.now()+864e5)===DAY?(ES?'ma\u00f1ana':'tomorrow'):((ES?'el':'on')+NB+WD[wd]+NB+d+NB+MO[mo]);
-  var what=(ES?'Entrega en ':'Delivering in ')+esc(AREA)+' '+when, ask=ES?('\u00bfEst\u00e1 cerca y quiere ver los conejos?'+NB+'Escr\u00edbame.'):('Nearby and want to see the rabbits? Text'+NB+'me.');
+  var ask=ES?('\u00bfEst\u00e1 cerca y quiere ver los conejos?'+NB+'Escr\u00edbame.'):('Nearby and want to see the rabbits? Text'+NB+'me.');
   var body=ES?('Hola William, vi que entrega en '+AREA+' el '+WDL[wd]+' '+d+' de '+MOL[mo]+'. \u00bfPuedo ver los conejos?'):('Hi William, I saw you are delivering in '+AREA+' on '+WDL[wd]+' '+d+' '+MOL[mo]+'. Can I see the rabbits?');
   var touch=false; try{ touch=!!(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches); }catch(e){}
-  el.firstChild.innerHTML='<svg class="lk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg><span class="soonbar-what"><b>'+what+'</b><span>'+ask+'</span></span><i class="soonbar-go" aria-hidden="true"></i>';
-  el.setAttribute('data-trip-day',DAY); el.setAttribute('href',touch?('sms:+15202702827?&body='+encodeURIComponent(body)):'#contact'); el.hidden=false;
+  var drawn=null;
+  function paint(){   /* (26 Dec 2026, k26M; Codex found it in WebKit) a tab left open over midnight kept yesterday's words: the bar is drawn again whenever the Arizona day changes, or the countdown above it comes or goes */
+    var now=az(Date.now()), on=now<=DAY&&!(soon&&!soon.hidden), key=on?now:'off';
+    if(key===drawn) return; drawn=key;
+    if(!on){ el.hidden=true; return; }
+    var when=now===DAY?(ES?'hoy':'today'):az(Date.now()+864e5)===DAY?(ES?'ma\u00f1ana':'tomorrow'):((ES?'el':'on')+NB+WD[wd]+NB+d+NB+MO[mo]);
+    var what=(ES?'Entrega en ':'Delivering in ')+esc(AREA)+' '+when;
+    el.firstChild.innerHTML='<svg class="lk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg><span class="soonbar-what"><b>'+what+'</b><span>'+ask+'</span></span><i class="soonbar-go" aria-hidden="true"></i>';
+    el.setAttribute('data-trip-day',DAY); el.setAttribute('href',touch?('sms:+15202702827?&body='+encodeURIComponent(body)):'#contact'); el.hidden=false;
+  }
+  function arm(){ var t=Date.now(); if(az(t)>DAY) return;   /* the next Arizona midnight (Arizona keeps one offset all year), then the one after, until the day is over */
+    setTimeout(function(){ paint(); arm(); },Math.max(1000,Date.parse(az(t)+'T00:00:00-07:00')+864e5-t+500)); }
+  paint(); arm();
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) paint(); });
+  window.addEventListener('pageshow',function(){ paint(); }); window.addEventListener('focus',function(){ paint(); });
+  if(soon&&window.MutationObserver) new MutationObserver(function(){ paint(); }).observe(soon,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
 
