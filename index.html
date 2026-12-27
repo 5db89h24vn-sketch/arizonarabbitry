@@ -159,7 +159,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 @font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
 </style>
 
-<link rel="stylesheet" href="/css/site.3c33179fd54d.css">
+<link rel="stylesheet" href="/css/site.30b65c453e19.css">
 <style data-dim>
 
 html[data-look="dim"]{color-scheme:dark;
@@ -5759,9 +5759,15 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function srcOf(k){ var s=PARENTS[k]&&PARENTS[k].from; return (HAVE_SOURCES&&s&&SOURCES[s])?s:''; }
     function srcHasPage(s){ return !!(HAVE_SOURCES&&s&&SOURCES[s]&&SOURCES[s].what); }
     function srcWhatText(s){ return esc(s.what||'')+(s.when?' · '+esc(s.when):''); }
-    var PRO_SHUT={'Holland Lop cross':1,'Satin Angora':1}, proOpen={};
+    var proOpen={};   /* (26 Dec 2026, k26L) every breed starts closed, William's word of 7:03pm; what a visitor opened is kept for the tab, so Back finds it open */
+    try{ var proKept=JSON.parse(sessionStorage.getItem('ar-producer-open')||'{}'); if(proKept&&typeof proKept==='object') Object.keys(proKept).forEach(function(k){ if(typeof proKept[k]==='boolean') proOpen[k]=proKept[k]; }); }catch(e){}
     function proSlug(x){ return String(x).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''); }
-    function proIsOpen(n){ return Object.prototype.hasOwnProperty.call(proOpen,n) ? proOpen[n] : !PRO_SHUT[n]; }
+    function proIsOpen(n,sub){ return Object.prototype.hasOwnProperty.call(proOpen,n) ? proOpen[n] : !!sub; }   /* a breed: closed until asked; its crosses: open with it */
+    function proHead(n,id,open){ return '<button type="button" class="pro-tog pro-top" aria-expanded="'+(open?'true':'false')+'" aria-controls="'+id+'" data-pname="'+esc(n)+'"><span class="pro-tn">'+esc(n)+'</span><span class="pro-chip" aria-hidden="true"><i class="pro-car"></i></span></button>'; }
+    function proQuick(G,subs,open){   /* the closed card's overview: every face, by sex, each its own link (outside the button) */
+      var row=function(label,ks){ return ks.length?'<div class="pq-row"><p class="pq-l"><span>'+label+'</span><b>'+ks.length+'</b></p><div class="pq-faces">'+ks.map(function(k){ var p=PARENTS[k];
+        return '<a class="pq-f" href="#p-'+esc(k)+'"><span class="pq-pic">'+proFace(p,'48px')+(p.pedigreed?'<span class="pro-seal" aria-hidden="true"></span>':'')+'</span><span class="pq-n">'+esc(p.name)+'</span>'+(p.pedigreed?'<span class="sr-only">Pedigreed</span>':'')+'</a>'; }).join('')+'</div></div>':''; };
+      return '<div class="pro-quick"'+(open?' hidden':'')+'>'+row('Does (females)',G.does)+row('Bucks (males)',G.bucks)+subs.map(function(x){ return row(esc(x),G.subs[x].does.concat(G.subs[x].bucks)); }).join('')+'</div>'; }
     function proTog(n,id,open,T){ var ks=T.does.concat(T.bucks).slice(0,5);
       return '<button type="button" class="pro-tog" aria-expanded="'+(open?'true':'false')+'" aria-controls="'+id+'" data-pname="'+esc(n)+'"><span class="pro-tn">'+esc(n)+'</span><i class="pro-car" aria-hidden="true"></i>'+
         '<span class="pro-peek" aria-hidden="true">'+ks.map(function(k){ return '<span class="pro-pf">'+proFace(PARENTS[k],'30px')+'</span>'; }).join('')+'</span></button>'; }
@@ -5823,8 +5829,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       box.innerHTML=order.map(function(g){
         var G=by[g], head, s=roots?SOURCES[g]:null;
         if(!s){ var id='proB-'+proSlug(g), op=(proBreed!=='all')||proIsOpen(g);   /* (Round 225) a breed folds; (26 Nov 2026) the breed a tile picked opens */
-          return '<div class="pro-breed pro-fold"><h3>'+proTog(g,id,op,G)+'</h3><div class="pro-body" id="'+id+'"'+(op?'':' hidden')+'>'+proGrid(G)+
-            subsOf(G).map(function(x){ var sid='proB-'+proSlug(x), sop=proIsOpen(x);
+          return '<div class="pro-breed pro-fold"><h3>'+proHead(g,id,op)+'</h3>'+proQuick(G,subsOf(G),op)+'<div class="pro-body" id="'+id+'"'+(op?'':' hidden')+'>'+proGrid(G)+
+            subsOf(G).map(function(x){ var sid='proB-'+proSlug(x), sop=proIsOpen(x,1);
               return '<div class="pro-subfold"><h4 class="pro-sub">'+proTog(x,sid,sop,G.subs[x])+'</h4><div class="pro-body" id="'+sid+'"'+(sop?'':' hidden')+'>'+proGrid(G.subs[x])+'</div></div>'; }).join('')+'</div></div>'; }
         else if(srcHasPage(g)) head='<h3 class="pro-src-h"><a class="pro-src" href="#from-'+esc(g)+'"><span>'+esc(s.name)+'</span><i class="chev" aria-hidden="true"></i></a></h3>'+
           '<p class="pro-src-what">'+srcWhatText(s)+'</p>';
@@ -5862,7 +5868,9 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var box=document.getElementById('proBreeds'); if(!box) return;
       box.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.pro-tog'); if(!b||!box.contains(b)) return;
         var open=b.getAttribute('aria-expanded')!=='true', body=document.getElementById(b.getAttribute('aria-controls'));
-        b.setAttribute('aria-expanded',open?'true':'false'); if(body) body.hidden=!open; proOpen[b.getAttribute('data-pname')]=open; });
+        b.setAttribute('aria-expanded',open?'true':'false'); if(body) body.hidden=!open; proOpen[b.getAttribute('data-pname')]=open;
+        var q=b.classList.contains('pro-top')?b.parentNode.parentNode.querySelector('.pro-quick'):null; if(q) q.hidden=open;
+        try{ sessionStorage.setItem('ar-producer-open',JSON.stringify(proOpen)); }catch(e){} });
     })();
     paintProducers();
 
@@ -8354,7 +8362,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey) return;
       var a=ev.target.closest&&ev.target.closest('a[data-rabbit-view],a[href^="#r-"],a[href^="#p-"]');
       if(!a||a.hasAttribute('download')||(a.target&&a.target!=='_self')) return;
-      if(a.hasAttribute('data-rabbit-view')||a.classList.contains('hero-go')||a.classList.contains('pro-card')) focusNoScroll(a);   /* Safari taps do not focus links; remember the actual opener, including producer cards (1 Dec 2026). */
+      if(a.hasAttribute('data-rabbit-view')||a.classList.contains('hero-go')||a.classList.contains('pro-card')||a.classList.contains('pq-f')) focusNoScroll(a);   /* (k26L) and the small faces of a closed breed */   /* Safari taps do not focus links; remember the actual opener, including producer cards (1 Dec 2026). */
       ev.preventDefault();
       var to=a.getAttribute('data-rabbit-view')||a.getAttribute('href');
       if(location.hash===to){ if(!vw.classList.contains('open')) openFromHash(); return; }
