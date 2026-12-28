@@ -89,6 +89,11 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--brick-dk)}
+.ans .xlink{--link-line:rgba(124,62,33,.5);color:var(--brick-dk);text-decoration:none;border-bottom:1px dotted var(--link-line);padding-bottom:1px}
+[data-look="dim"] .ans .xlink{--link-line:rgba(230,162,124,.55)}
+@media(hover:hover){.ans .xlink:hover{border-bottom-style:solid;color:var(--brick)}}
+.ans .xlink:active{color:var(--brick)}
+.ans .xlink:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.1;color:inherit;text-decoration:none}
@@ -202,7 +207,7 @@ html[data-look="dim"] .moon{display:none}
 <p><b>A long drive on a day you pick?</b> Once it's ready, I'll drive it to you that day, for a price we agree on first, fair to both of&nbsp;us.</p>
 <p><b>A delivery goes the same way as a pickup.</b> We do the health check together with the rabbit in your hands, and you get the food and the care&nbsp;sheet.</p>
 <p><b>Heat is the one thing I'm firm about.</b> What matters is the temperature the rabbit would be sitting in on the way, and that has to <a class="cite" href="https://rabbit.org/care/how-to-keep-your-rabbit-cool-in-summer/" target="_blank" rel="noopener noreferrer" data-leaves="word">stay under the <span class="kw">mid-80s</span><span class="sr-only"> (opens in a new tab)</span></a>. If a trip isn't safe on the day, we move it, and I'll say&nbsp;so.</p>
-<p><b>Outside Arizona?</b> It has to go with a ground shipper. Text me first, and we'll set up the transport together and find the&nbsp;quote.</p>
+<p><b>Outside Arizona?</b> It has to go with a ground shipper. <a class="xlink" href="sms:+15202702827?&amp;body=Hi%20William%2C%20could%20we%20discuss%20ground%20transport%20outside%20Arizona%3F">Text me first</a>, and we'll set up the transport together and find the&nbsp;quote.</p>
 </div>
 <a class="go" href="/#available">See the rabbits available now<i class="chev" aria-hidden="true"></i></a>
 <p class="go-sub">Photos, prices and&nbsp;parents.</p>

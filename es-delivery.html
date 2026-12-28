@@ -89,6 +89,11 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
 a{color:var(--brick-dk)}
+.ans .xlink{--link-line:rgba(124,62,33,.5);color:var(--brick-dk);text-decoration:none;border-bottom:1px dotted var(--link-line);padding-bottom:1px}
+[data-look="dim"] .ans .xlink{--link-line:rgba(230,162,124,.55)}
+@media(hover:hover){.ans .xlink:hover{border-bottom-style:solid;color:var(--brick)}}
+.ans .xlink:active{color:var(--brick)}
+.ans .xlink:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
 .wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
 .brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.1;color:inherit;text-decoration:none}
@@ -202,7 +207,7 @@ html[data-look="dim"] .moon{display:none}
 <p><b>¿Un viaje largo en un día que usted elija?</b> Cuando esté listo, se lo llevo ese día, por un precio justo para los dos, acordado&nbsp;antes.</p>
 <p><b>Una entrega a domicilio es igual que recogerlo aquí.</b> Hacemos juntos la revisión de salud con el conejo en sus manos, y usted recibe la comida y la hoja de&nbsp;cuidados.</p>
 <p><b>Con el calor no hay excepciones.</b> Lo que importa es la temperatura en la que iría el conejo durante el viaje, y tiene que <a class="cite" href="https://rabbit.org/care/how-to-keep-your-rabbit-cool-in-summer/" target="_blank" rel="noopener noreferrer" data-leaves="word">quedarse por debajo de los <span class="kw">85 °F</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>. Si el viaje no es seguro ese día, lo cambiamos de fecha, y se lo&nbsp;diré.</p>
-<p><b>¿Fuera de Arizona?</b> Tiene que ir con un transportista terrestre. Escríbame primero, y organizamos juntos el transporte y buscamos la&nbsp;cotización.</p>
+<p><b>¿Fuera de Arizona?</b> Tiene que ir con un transportista terrestre. <a class="xlink" href="sms:+15202702827?&amp;body=Hola%20William%2C%20%C2%BFpodemos%20hablar%20del%20transporte%20terrestre%20fuera%20de%20Arizona%3F">Escríbame primero</a>, y organizamos juntos el transporte y buscamos la&nbsp;cotización.</p>
 </div>
 <a class="go" href="/es#available">Ver los conejos disponibles<i class="chev" aria-hidden="true"></i></a>
 <p class="go-sub">Fotos, precios y&nbsp;padres.</p>
