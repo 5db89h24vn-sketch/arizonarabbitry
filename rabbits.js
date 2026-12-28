@@ -334,6 +334,15 @@
       days. The day only: never an hour, never a name. Type it on your
       word alone: a planned visit (visitOn) never turns into this by
       itself, because a visit that was planned may not have happened.
+      WHEN THE BUYER SAW IT ON A VIDEO YOU SENT THEM (27 Dec 2026, your
+      words on Malbec: "the bunny was seen on a video that I sent them,
+      so that was the first time they saw it" and "have it linked as a
+      proof. so people want to see the video they can click it"):
+      set      seenClip: { video: "videos/malbec-seen.mp4", seconds: 57, sound: false }
+      The record then says "Seen on video" with a link, "Watch the
+      video", in place of "Seen in person: Not seen". Send the video
+      to Claude: it is made ready for the site with no sound, because it
+      was filmed for one buyer. No day is written unless you give one.
 
    ── WHERE A PHOTO WAS TAKEN (26 Nov 2026, your words: "photo taken how many
       days ago with the exact date of when it was taken and the location of
@@ -2844,6 +2853,7 @@ const RABBITS = [
     partsFrom: "2026-12-27",                   /* on a payment plan from its first payment, that day (the same message) */
     planPaid: 100,                             /* the same message */
     planPickup: "2027-01-08",                  /* the same message (the day only) */
+    seenClip: { video: "videos/malbec-seen.mp4", seconds: 57, sound: false },   /* his words, about 7:38pm to 7:41pm Arizona on 27 Dec 2026, in the website chat: "the bunny was seen on a video that I sent them, so that was the first time they saw it and it was a catered video that I took immediately" and "I'll send you the video so you can have it linked as a proof. so people want to see the video they can click it". No day is written: he gave none. The clip has no sound: it was filmed for one buyer and nobody here listened to it */
     soldOn: "",
     ear:    "",
     weights: [],
