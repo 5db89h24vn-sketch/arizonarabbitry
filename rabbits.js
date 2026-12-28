@@ -2839,7 +2839,11 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "available",
+    status: "reserved",                        /* his words, about 6:52pm and about 6:55pm Arizona on 27 Dec 2026, in the website chat (two messages): "Put Malbec on the payment plan and refer to all the information, this was just received today" (with a screenshot of his own lines: "Received $100 deposit for Malbec", "$100 contributed to the payment plan", "$225 left over"), then "Projected to come home January 8, and it wasn't seen in person" */
+    reservedOn: "2026-12-27",                  /* the day he said it */
+    partsFrom: "2026-12-27",                   /* on a payment plan from its first payment, that day (the same message) */
+    planPaid: 100,                             /* the same message */
+    planPickup: "2027-01-08",                  /* the same message (the day only) */
     soldOn: "",
     ear:    "",
     weights: [],
