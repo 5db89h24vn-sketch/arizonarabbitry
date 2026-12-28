@@ -42,6 +42,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <title>Page not found | Arizona Rabbits</title>
 <meta name="robots" content="noindex">
+<meta name="format-detection" content="telephone=no">
 <meta name="theme-color" content="#FBF8F3">
 
 <script>/* (Round 193d, his words of 4:56pm: "defaults to whatever system settings somebody has") the reader's own choice when they made one; else the system's */(function(){var r=document.documentElement,q=null;function set(d){if(d)r.setAttribute('data-look','dim');else r.removeAttribute('data-look');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',d?'#2D251F':'#FBF8F3');}var l=null;try{l=localStorage.getItem('look');}catch(e){}try{q=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}set(l==='dim'||(!l&&!!q&&q.matches));if(!l&&q&&q.addEventListener)q.addEventListener('change',function(e){var k=null;try{k=localStorage.getItem('look');}catch(x){}if(!k){set(e.matches);try{document.dispatchEvent(new CustomEvent('lookchange',{detail:{dim:e.matches}}));}catch(x){}}});})();</script>
@@ -103,7 +104,10 @@ p{color:var(--ink-soft);margin-bottom:26px;text-wrap:pretty}
 
 @media(hover:hover){.btn:hover{border-color:var(--line-soft);background:var(--line-soft);color:var(--ink)}}
 @media(hover:hover){.btn.primary:hover{background:var(--brick-fill-dk);color:var(--on-brick)}}
-small{display:block;margin-top:22px;font-size:13.5px;color:var(--ink-faint)}
+.box small.lost-help{display:block;max-width:25rem;margin:20px auto 0;font-size:15px;line-height:1.4;color:var(--ink);text-wrap:balance}
+.lost-help .links{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.lost-help .links a{min-height:44px;padding:0 16px;display:inline-flex;align-items:center;justify-content:center;border-radius:24px;text-decoration:none;font-weight:600;border:1px solid currentColor;color:var(--brick-dk)}
+.lost-help .sub{display:block;font-size:14px;margin-top:8px;color:var(--ink-faint);-webkit-user-select:text;user-select:text}
 
 .look-on{display:none}
 html[data-look="dim"] .look-on{display:inline}
@@ -165,8 +169,9 @@ html[data-look="dim"]{color-scheme:dark;
     <a class="btn" href="/litters">Past litters</a>
   </div>
 
-  <small>Still stuck? Call or text me on <a href="tel:+15202702827"
-    style="color:var(--brick-dk);font-weight:600">(520) 270-2827</a></small>
+  <small class="lost-help"><span class="why">Looking for a rabbit? Tell me the name and I’ll help you find the page.</span>
+    <span class="links"><a href="sms:+15202702827">Text William</a><a href="tel:+15202702827">Call William</a></span>
+    <span class="sub"><span>(520) 270-2827</span></span></small>
 </main>
 
 <script>
@@ -177,7 +182,10 @@ html[data-look="dim"]{color-scheme:dark;
   b.querySelector('h1').textContent='P\u00e1gina no encontrada';
   b.querySelector('p').textContent='El enlace cambi\u00f3 o no existe. Puede ver los conejos en la p\u00e1gina\u00a0principal.';
   var a=b.querySelectorAll('.row a'); a[0].textContent='Ver conejos'; a[0].href='/es#available'; a[1].textContent='Camadas'; a[1].href='/es-litters';
-  var s=b.querySelector('small'), t=s.querySelector('a'); s.textContent=''; s.appendChild(D.createTextNode('Llame o escriba al ')); s.appendChild(t); s.appendChild(D.createTextNode('.')); s.appendChild(D.createElement('br')); s.appendChild(D.createTextNode('Las llamadas son en\u00a0ingl\u00e9s.'));
+  var s=b.querySelector('.lost-help'), links=s.querySelectorAll('.links a'), sub=s.querySelector('.sub');
+  s.querySelector('.why').textContent='¿Buscaba un conejo? Dígame cuál y le ayudo a encontrar su página.';
+  links[0].textContent='Enviar mensaje'; links[1].textContent='Llamar';
+  sub.appendChild(D.createElement('br')); sub.appendChild(D.createTextNode('Las llamadas son en inglés.'));
 })();
 </script>
 <script src="/trail.js?v=0bd2f099" defer></script>
