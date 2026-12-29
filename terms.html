@@ -596,7 +596,7 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 
 <footer>
   <div class="wrap">
-    <span>&copy; 2026 Arizona Rabbits &middot; The Place at Creekside, 9971 E Speedway Blvd, Tucson, AZ 85748 &middot; by appointment</span>
+    <span>&copy; <span id="yr">2026</span> Arizona Rabbits &middot; The Place at Creekside, 9971 E Speedway Blvd, Tucson, AZ 85748 &middot; by appointment</span>
     <nav class="foot-nav" aria-label="Pages">
       <a href="/">Rabbits</a>
       <a href="/litters">Litters</a>
@@ -739,5 +739,6 @@ if(a&&a.id){ var go=function(){ var el=document.getElementById(a.id); if(!el) re
     window.scrollTo(0,Math.max(0,q.top+scrollY+a.f*q.height)); H.style.scrollBehavior=b; };
   if(document.readyState==='complete'){ go(); } else addEventListener('load',function(){ go(); setTimeout(function(){ go(); try{ history.scrollRestoration='auto'; }catch(e){} },350); }); }
 })();</script>
+<script>(function(){ var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear(); })();</script>
 </body>
 </html>
