@@ -7719,9 +7719,9 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var w=lastWeight(r);
       if(w) out.push({label:'Weight',text:weightText(w),iso:w.on||''});
       if(gbBand) bd.push(gbBand);
-      bd.forEach(function(x){   /* (bars B) the scale of each bar: $50 (or $100) a tick, a day a tick while the wait is two weeks or less, never more than 12 or 14 of them */
+      bd.forEach(function(x){   /* (bars B) the scale of each bar: $50 (or $100) a tick, never more than 12 of them; (29 Dec 2026, his words: "shouldn't you also have little lines dividing it like how we do for the deposit ... Basically, a line for every day") a day a tick up to a month's wait, and past a month a week a tick, because a day is then under 8 px wide on a small phone and the bar turns to stripes */
         if(x.band==='money'&&x.of>0){ var st=x.of/50<=12?50:(x.of/100<=12?100:0); if(st) x.tick=Math.round(st*10000/x.of)/100; }
-        if(x.band==='time'&&x.days>0){ if(x.days<=14) x.tick=Math.round(10000/x.days)/100; } });
+        if(x.band==='time'&&x.days>0){ x.tick=Math.round((x.days<=31?1:7)*10000/x.days)/100; } });
       var bo={money:0,time:1,gone:2}; bd.sort(function(a,b){ return bo[a.band]-bo[b.band]; }); if(bd.length&&out.length) bd[0].first=true;
       return out.concat(bd);
     }
