@@ -143,6 +143,13 @@ h3{font-size:17px;font-weight:600;line-height:1.3;margin:0 0 6px}
 .btn{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:0 0 10px;padding:0 16px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
 .btn .chev{color:var(--ink-faint)}
 .cmp-w{overflow-x:auto;margin:0}
+@media (min-height:480px){
+.cmp-w{overflow:visible}
+.cmp thead{position:sticky;top:0;z-index:2;background:var(--paper);box-shadow:0 -9px var(--paper),0 2px var(--paper)}
+.cmp thead tr{background:var(--paper)}
+.cmp thead:focus-within{top:5px}
+.cmp tbody a{scroll-margin-top:5em}
+}
 .cmp{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.4;font-variant-numeric:tabular-nums}
 .cmp th,.cmp td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-top:1px solid var(--line);font-weight:400}
 .cmp thead th,.cmp thead td{border-top:0;padding-top:0;vertical-align:bottom}
@@ -151,6 +158,9 @@ h3{font-size:17px;font-weight:600;line-height:1.3;margin:0 0 6px}
 .cmp .w{white-space:nowrap}
 .cmp .tline{display:block;white-space:nowrap;line-height:1.37}.cmp .paperlink{display:block;text-underline-offset:3px}.cmp .paper-row td{vertical-align:top}
 .cmp .na{color:var(--ink-soft)}
+.cmp td:has(.see391) [data-now=range]{display:block}
+.cmp .see391{display:flex;align-items:center;min-height:44px;width:fit-content;min-width:44px;max-width:100%;font-size:max(14px,.95em);font-weight:600;text-underline-offset:.18em;line-height:1.25}
+.kind:focus{outline-offset:3px}
 .cmp small{display:block;margin-top:2px;color:var(--ink-soft);font-size:13px;line-height:1.35}
 @media (max-width:699px){
 .cmp,.cmp thead,.cmp tbody{display:block}
@@ -378,8 +388,67 @@ html[data-look="dim"] .moon{display:none}
   el.addEventListener('scroll',f,{passive:true}); window.addEventListener('resize',f); f();
 })();
 </script>
+<script>
+/* 425. A link can already be in the viewport but hidden behind the column headings. */
+(function keep425(){
+  var table=document.querySelector('.cmp');
+  if(!table||!table.tHead) return;
+  table.addEventListener('focusin',function(e){
+    var a=e.target;
+    if(!a.closest('tbody')) return;
+    requestAnimationFrame(function(){
+      if(document.activeElement!==a||getComputedStyle(table.tHead).position!=='sticky') return;
+      var y=a.getBoundingClientRect().top, edge=table.tHead.getBoundingClientRect().bottom+6;
+      if(y<edge) window.scrollBy(0,Math.floor(y-edge));
+    });
+  });
+})();
+</script>
 <script src="/rabbits.js" defer></script>
 <script src="/now.js" defer></script>
+<script>
+/* 391. Read the sections after now.js has applied current status and price. */
+document.addEventListener('DOMContentLoaded',function(){
+  var rules=window.ARNow, es=document.documentElement.lang==='es';
+  if(!rules||typeof RABBITS==='undefined'||!Array.isArray(RABBITS)||!RABBITS.length) return;
+  var groups={'Holland Lop':'hl','Netherland Dwarf':'nd','Holland Lop cross':'x','Netherland Dwarf cross':'x'};
+  var open={hl:[],nd:[],x:[]};
+  for(var i=0;i<RABBITS.length;i++){
+    var r=RABBITS[i];
+    if(!r||!r.name||!Object.prototype.hasOwnProperty.call(groups,r.breed)||
+       !/^(available|reserved|sold|adopted|kept)$/.test(r.status)) return;
+    if(r.status==='available') open[groups[r.breed]].push(r);
+  }
+  [].forEach.call(document.querySelectorAll('.cmp td [data-now="range"]'),function(price){
+    var k=price.dataset.kind, group=open[k], sec=document.getElementById('ready-'+k);
+    if(!group||!sec||!sec.querySelector('h3')||price.parentNode.querySelector('a')) return;
+    var entries=sec.querySelectorAll('ul.rbs a.rb'), n=entries.length;
+    if(group.length!==n) return;
+    if(n){
+      var low=Infinity, high=0, ids=Object.create(null);
+      for(var j=0;j<n;j++){
+        var row=group[j], id=rules.slug(row), p=rules.priceOf(row);
+        if(!id||ids[id]||!(p>0)||!isFinite(p)||(row.opensAt&&!(Date.parse(row.opensAt)<=Date.now()))) return;
+        ids[id]=p;
+        low=Math.min(low,p); high=Math.max(high,p);
+      }
+      for(var m=0;m<n;m++){
+        var a=entries[m], key=a.pathname.split('/').pop(), small=a.querySelector('small');
+        if(!ids[key]||!small||small.textContent.trim()!=='$'+ids[key]) return;
+        delete ids[key];
+      }
+      var shown='$'+low+(high===low?'':(es?' a $':' to $')+high);
+      if(price.textContent.replace(/\s+/g,' ').trim()!==shown) return;
+    }else if(!sec.querySelector('ul.rows a[href^="'+(es?'/es-litters':'/litters')+'#L"]')||price.textContent.indexOf('$')!==-1) return;
+    var link=document.createElement('a');
+    link.className='see391'; link.href='#'+sec.id;
+    link.textContent=!n?(es?'Ver camada':'Next litter'):n===1?(es?'Ver 1':'See 1'):(es?'Ver los ':'See the ')+n;
+    link.setAttribute('aria-label',link.textContent+' · '+sec.querySelector('h3').textContent);
+    sec.tabIndex=-1;
+    price.parentNode.appendChild(link);
+  });
+});
+</script>
 <script src="trail.js?v=0bd2f099" defer></script>
 </body>
 </html>
