@@ -2926,11 +2926,12 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "reserved",                        /* his words, 8:10pm Arizona on 28 Dec 2026, in the website chat: "I received the $50 deposit for licorice just now" */
+    status: "adopted",                         /* his words, 29 Dec 2026, in the website chat: "Licorice has just been picked up. paid and sold." */
     reservedOn: "2026-12-28",                  /* the day he said it */
     deposit: 50,                               /* the same message */
     seenClip: { video: "videos/licorice-seen.mp4", seconds: 137, sound: false },   /* his words, about 8:10pm Arizona on 28 Dec 2026, in the website chat, with the deposit: "It was first seen on video" and "Here is the video". No day is written: he gave none. The clip has no sound: it was filmed for one buyer and nobody here listened to it */
-    soldOn: "",
+    soldOn: "2026-12-29",                      /* the day he said it */
+    wentHome: "2026-12-29",                    /* the same message */
     ear:    "",
     weights: [],
     photo:  "photos/licorice.jpg",
