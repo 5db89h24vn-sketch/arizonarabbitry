@@ -1468,35 +1468,43 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   el.hidden=false;
 })();
 </script>
-<style id="n26-trip">.soonbar.trip .soonbar-what{flex:0 1 auto}</style><a class="soonbar trip" id="tripBar" href="#contact" hidden><span class="wrap soonbar-in"></span></a>
+<style id="n26-trip">.soonbar.trip .soonbar-what{flex:0 1 auto}.trip-say{margin:0 0 18px;font-size:16.5px;line-height:1.55;color:var(--ink-soft);text-wrap:pretty}.trip-say[hidden]{display:none}.trip-say b{display:block;font-family:var(--serif);font-weight:500;color:var(--ink);letter-spacing:-.01em;line-height:1.2;margin:0 0 6px;text-wrap:balance}.trip-say .trip-go{position:relative;display:inline-block;white-space:nowrap;min-height:21px;color:var(--brick);font-weight:600;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1.5px;text-underline-offset:4px}.trip-say .trip-go::after{content:"";position:absolute;left:-10px;right:-10px;top:-12px;bottom:-12px}</style><a class="soonbar trip" id="tripBar" href="#contact" hidden><span class="wrap soonbar-in"></span></a>
 <script>
 (function(){
-  var DAY="2027-01-01", AREA="Avondale";   /* (26 Dec 2026) William, 6:48pm in the website chat: "You can also have a banner on our website showcasing the delivery that we will be doing on Friday in case of anybody in the area. want to see the bunnies." Asked which area the banner should name, his answer: "Avondale". The town only: never a street, never a name. The bar leaves by itself when that day is over in Arizona. To announce another trip, change these two; to take it off early, make DAY "". */
-  var el=document.getElementById('tripBar'), m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(DAY); if(!el||!m||!AREA) return;
+  /* (29 Dec 2026, Site Idea 400, his pick K3) The bar names the Phoenix area, and the same invitation comes again above the rabbits (#tripSay). His words, 27 Dec: "there are some people that might not know where it's located, so I want them to know that it means I'm doing free visits throughout that entire area"; 28 Dec: "I do like the banner. I just think that having both or just repeated messages will definitely get it across". Both are written by paint() below from the same day and the same place, so they cannot disagree and they leave together. */
+  var DAY="2027-01-01", AREA="the Phoenix area", AREA_ES="el \u00e1rea de Phoenix";   /* (26 Dec 2026) William, 6:48pm in the website chat: "You can also have a banner on our website showcasing the delivery that we will be doing on Friday in case of anybody in the area. want to see the bunnies." Asked which area the banner should name, his answer: "Avondale". The town only: never a street, never a name. The bar leaves by itself when that day is over in Arizona. To announce another trip, change these two; to take it off early, make DAY "". */
+  var el=document.getElementById('tripBar'), say=document.getElementById('tripSay'), m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(DAY); if(!el||!m||!AREA||!AREA_ES) return;
   var soon=document.getElementById('soonBar');   /* one bar at a time: a countdown to a launch (the bar above) has the place while it runs */
   var az=function(ms){ return new Date(ms).toLocaleDateString('en-CA',{timeZone:'America/Phoenix'}); };
   var ES=document.documentElement.lang==='es', NB='\u00a0', wd=new Date(Date.UTC(+m[1],+m[2]-1,+m[3],12)).getUTCDay(), d=+m[3], mo=+m[2]-1;
   var WD=ES?['dom','lun','mar','mi\u00e9','jue','vie','s\u00e1b']:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], MO=ES?['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sept','Oct','Nov','Dec'];
   var WDL=ES?['domingo','lunes','martes','mi\u00e9rcoles','jueves','viernes','s\u00e1bado']:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MOL=ES?['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']:['January','February','March','April','May','June','July','August','September','October','November','December'];
   var esc=function(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-  var ask=ES?('\u00bfEst\u00e1 cerca y quiere ver los conejos?'+NB+'Escr\u00edbame.'):('Nearby and want to see the rabbits? Text'+NB+'me.');
-  var body=ES?('Hola William, vi que entrega en '+AREA+' el '+WDL[wd]+' '+d+' de '+MOL[mo]+'. \u00bfPuedo ver los conejos?'):('Hi William, I saw you are delivering in '+AREA+' on '+WDL[wd]+' '+d+' '+MOL[mo]+'. Can I see the rabbits?');
+  var A=ES?AREA_ES:AREA, ask=ES?('Visitas gratis, aunque todav\u00eda lo est\u00e9 pensando.'+NB+'Escr\u00edbame.'):('Free visits, even if you\u2019re still deciding. Text'+NB+'me.');
+  var body=ES?('Hola William, estoy en '+A+' y me gustar\u00eda una visita gratis el '+WDL[wd]+' '+d+' de '+MOL[mo]+'.'):('Hi William, I\u2019m in '+A+' and would like a free visit on '+WDL[wd]+' '+d+' '+MOL[mo]+'.');
+  var size=function(){ var h1=document.querySelector('#top h1'), b=say&&say.firstChild; if(!h1||!b||!b.style) return; var hs=getComputedStyle(h1); b.style.fontSize=Math.round(parseFloat(hs.fontSize)*0.66)+'px'; b.style.fontVariationSettings=hs.fontVariationSettings; };   /* the lead is two thirds of the headline, at every screen size and in Larger text */
   var touch=false; try{ touch=!!(window.matchMedia&&matchMedia('(hover:none) and (pointer:coarse)').matches); }catch(e){}
   var drawn=null;
   function paint(){   /* (26 Dec 2026, k26M; Codex found it in WebKit) a tab left open over midnight kept yesterday's words: the bar is drawn again whenever the Arizona day changes, or the countdown above it comes or goes */
+    if(!say) say=document.getElementById('tripSay');
     var now=az(Date.now()), on=now<=DAY&&!(soon&&!soon.hidden), key=on?now:'off';
     if(key===drawn) return; drawn=key;
-    if(!on){ el.hidden=true; return; }
-    var when=now===DAY?(ES?'hoy':'today'):az(Date.now()+864e5)===DAY?(ES?'ma\u00f1ana':'tomorrow'):((ES?'el':'on')+NB+WD[wd]+NB+d+NB+MO[mo]);
-    var what=(ES?'Entrega en ':'Delivering in ')+esc(AREA)+' '+when;
+    if(!on){ el.hidden=true; if(say) say.hidden=true; return; }
+    var near=now===DAY?(ES?'hoy':'today'):az(Date.now()+864e5)===DAY?(ES?'ma\u00f1ana':'tomorrow'):'', full=WDL[wd]+' '+d+(ES?' de ':' ')+MOL[mo], short=WD[wd]+NB+d+NB+MO[mo];
+    var heard=function(pre){ return near||('<span aria-hidden="true">'+(pre?pre+NB:'')+short+'</span><span class="sr-only">'+(pre?pre+' ':'')+full+'</span>'); };   /* a screen reader hears the day in words */
+    var when=heard(ES?'el':'on');
+    var what=(ES?'En ':'In ')+esc(A)+' '+when;
     el.firstChild.innerHTML='<svg class="lk-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-5.6-6.5-10.4a6.5 6.5 0 0 1 13 0C18.5 15.4 12 21 12 21z"/><circle cx="12" cy="10.4" r="2.3"/></svg><span class="soonbar-what"><b>'+what+'</b><span>'+ask+'</span></span><i class="soonbar-go" aria-hidden="true"></i>';
-    el.setAttribute('data-trip-day',DAY); el.setAttribute('href',touch?('sms:+15202702827?&body='+encodeURIComponent(body)):'#contact'); el.hidden=false;
+    var href=touch?('sms:+15202702827?&body='+encodeURIComponent(body)):'#contact';
+    el.setAttribute('data-trip-day',DAY); el.setAttribute('href',href); el.hidden=false;
+    if(say){ say.innerHTML='<b>'+(ES?'Estar\u00e9 en ':'I\u2019ll be in ')+esc(A)+' '+heard(ES?'el':'')+'.</b>'+(ES?'Venga a conocer a los conejos gratis, aunque todav\u00eda lo est\u00e9 pensando. ':'Come meet the rabbits for free, even if you\u2019re still deciding. ')+'<a class="trip-go" href="'+esc(href)+'">'+(ES?'M\u00e1ndeme un'+NB+'mensaje':'Text'+NB+'me')+'</a>.'; say.setAttribute('data-trip-day',DAY); say.hidden=false; size(); }
   }
   function arm(){ var t=Date.now(); if(az(t)>DAY) return;   /* the next Arizona midnight (Arizona keeps one offset all year), then the one after, until the day is over */
     setTimeout(function(){ paint(); arm(); },Math.max(1000,Date.parse(az(t)+'T00:00:00-07:00')+864e5-t+500)); }
   paint(); arm();
+  document.addEventListener('DOMContentLoaded',function(){ drawn=null; paint(); var title=document.querySelector('#top h1'); if(title&&window.ResizeObserver) new ResizeObserver(size).observe(title); });   /* the sentence's place (#tripSay) comes after this script in the page: the first paint could only write the bar */
   document.addEventListener('visibilitychange',function(){ if(!document.hidden) paint(); });
-  window.addEventListener('pageshow',function(){ paint(); }); window.addEventListener('focus',function(){ paint(); });
+  window.addEventListener('pageshow',function(){ paint(); }); window.addEventListener('focus',function(){ paint(); }); window.addEventListener('resize',function(){ requestAnimationFrame(size); });
   if(soon&&window.MutationObserver) new MutationObserver(function(){ paint(); }).observe(soon,{attributes:true,attributeFilter:['hidden']});
 })();
 </script>
@@ -1680,6 +1688,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         <p class="kicker">Disponibles</p>
         <button type="button" class="fshare" id="breedShare" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5V4"/><path d="M8.2 7.4L12 3.6l3.8 3.8"/><path d="M7 10.6H5.4v9.8h13.2v-9.8H17"/></svg><span>Compartir</span></button><span class="sr-only" id="breedShareSaid" role="status"></span>
         <h2 style="margin-bottom:8px">Conozca a los conejos</h2>
+        <p class="trip-say" id="tripSay" hidden></p>
         <p class="lede lede-full">Las camadas son pequeñas, y a cada bebé se le carga todos los días. El precio que ve es el precio total. Dos juntos: el segundo tiene 20% de descuento, salvo que un anuncio diga otra cosa o que pague a&nbsp;plazos.</p>
         <p class="lede-short">El precio que ve es el precio&nbsp;total.<button type="button" class="lede-more" aria-expanded="false" aria-controls="availMore">Más</button></p>
         <div class="avail-more" id="availMore"><p class="lede">Las camadas son pequeñas, y a cada bebé se le carga todos los días. Dos juntos: el segundo tiene 20% de descuento, salvo que un anuncio diga otra cosa o que pague a&nbsp;plazos.</p>
