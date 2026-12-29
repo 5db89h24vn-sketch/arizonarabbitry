@@ -1876,7 +1876,7 @@ const RABBITS = [
     status: "reserved",                       /* Owner, seen at 13:29 Arizona 18 Dec 2026, message time not shown: "I want you to mark dumpling as seen and reserved today" */
     reservedOn: "2026-12-18",
     deposit: 50,                               /* his answer, 7:25pm 19 Dec 2026, to "How much deposit did you receive for Dumpling": "$50" */
-    planPickup: "2027-01-05",                  /* his words in his phone chat with Claude, about 9:38pm Arizona on 22 Dec 2026: "Dumpling will be picked up on the fifth" (the next fifth, 5 January 2027; no part of the day given) */
+    planPickup: "2027-01-09",                  /* his words, 12:17pm Arizona on 29 Dec 2026, in the website chat: "Dumpling projected pick up on the ninth" */
     seenOn: "2026-12-18",
     soldOn: "",
     ear:    "",
