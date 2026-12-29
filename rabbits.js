@@ -2929,6 +2929,7 @@ const RABBITS = [
     status: "reserved",                        /* his words, 8:10pm Arizona on 28 Dec 2026, in the website chat: "I received the $50 deposit for licorice just now" */
     reservedOn: "2026-12-28",                  /* the day he said it */
     deposit: 50,                               /* the same message */
+    seenClip: { video: "videos/licorice-seen.mp4", seconds: 137, sound: false },   /* his words, about 8:10pm Arizona on 28 Dec 2026, in the website chat, with the deposit: "It was first seen on video" and "Here is the video". No day is written: he gave none. The clip has no sound: it was filmed for one buyer and nobody here listened to it */
     soldOn: "",
     ear:    "",
     weights: [],
