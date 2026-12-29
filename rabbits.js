@@ -1694,11 +1694,11 @@ const RABBITS = [
     dob:    "2026-11-19",
     listedOn: "2026-12-13",
     ready:  "",
-    status: "reserved",                        /* his words, 1:37pm Arizona on 23 Dec 2026, in the website chat; then: Tuesday, the 29th, pick up: "Boba got reserved! $100 down" */
+    status: "sold",                            /* his words, 10:36am Arizona on 29 Dec 2026, in the website chat: "Boba is marked as sold" */
     reservedOn: "2026-12-23",                  /* the day he said it */
     deposit: 100,                              /* the same message */
     planPickup: "2026-12-29",                  /* the same message (the day only) */
-    soldOn: "",
+    soldOn: "2026-12-29",                      /* the day he said it: paid in full, still here */
     ear:    "",
     weights: [],
     photo:  "photos/boba.jpg",
