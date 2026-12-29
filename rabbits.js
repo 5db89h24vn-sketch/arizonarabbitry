@@ -2908,11 +2908,15 @@ const RABBITS = [
       { src: "photos/coming-soon-5.png", note: "Eating, mid-hop, or sitting in the run." },
       { src: "photos/coming-soon-6.png", note: "Next to a littermate, for colour comparison." }
     ],
-    price:  350,   /* his words, 16 Nov 2026, 11:32pm: "decrease the price of each Netherland dwarf by $25 ... because our big Holland lop litter is coming in a few days from now" (the first price: his words, 10:06pm 13 Nov 2026: "$375 / The last bun") */
+    price: 225, /* written into the record the day it was reserved: the clock block at the foot of this file acts only while it is available */
     wasPrice: 375,                             /* the first price, listed 14 Nov 2026 */
-    dealOn:   "2026-11-17",
-    dealTag:  "Making room",
-    dealNote: "Making room for our big Holland Lop litter",
+    dealOn: "2026-12-23",
+    repriced: [{on: "2026-11-17", was: 375}, {on: "2026-12-23", was: 350}],
+    dealKind: "health",
+    dealScope: "rabbit",
+    dealNoteEs: "Tiene dislocada una de las uñas de afuera, así que el precio es bajo: la diferencia es para el veterinario",
+    dealTag: "A dislocated claw, priced for the vet",
+    dealNote: "One outer claw is dislocated, so the price is low: the difference is for the vet",
     dealStays: true,                           /* the new price, not a sale: he gave no last day */
     breed:  "Netherland Dwarf cross",
     mother: "saffron",
@@ -2922,13 +2926,15 @@ const RABBITS = [
     dob:    "2026-10-21",
     listedOn: "2026-11-14",
     ready:  "14 Nov",   /* his words, 7:39am 14 Nov 2026 (list row 260): "as soon as the 14th, but ultimately whenever people take them home" */
-    status: "available",
+    status: "reserved",                        /* his words, 8:10pm Arizona on 28 Dec 2026, in the website chat: "I received the $50 deposit for licorice just now" */
+    reservedOn: "2026-12-28",                  /* the day he said it */
+    deposit: 50,                               /* the same message */
     soldOn: "",
     ear:    "",
     weights: [],
     photo:  "photos/licorice.jpg",
     opensAt: "2026-11-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
-    note:   "Black: soft black all over, the belly the same as the back. Long in profile, head up, on 13 November, and held up to show its belly in the clip."
+    note: "Black: soft black all over, the belly the same as the back. Long in profile, head up, on 13 November, and held up to show its belly in the clip. Licorice was playing in its cage and dislocated one of its outer claws. The claw is still attached and doesn't bother Licorice one bit. For a pet rabbit, not a digging one, it doesn't affect daily life.",
   },
 
   {
