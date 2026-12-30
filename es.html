@@ -3666,8 +3666,8 @@ a.parent::before{left:4px;top:31px}
         root.classList.toggle('at-rabbit-grid',railOn || !!shelfOn || !!wlOn);
         /* (29 Dec 2026, owner) out from the first scroll: the ring and the menu lines alone over the first screen, the rabbits and the coming litters; the whole button past them; gone for the form.
            Under 360px the words of a Reserve button come too near the edge, so there it leaves for the rabbits as before (matchMedia is the page's own, so Larger text counts) */
-        var hero=document.getElementById('top'), hb=hero?hero.getBoundingClientRect().bottom:0, cards=railOn || !!shelfOn;
-        root.classList.toggle('co-mini',!wlOn && scrollPos()>(root.classList.contains('co-mini')?40:72) && (cards ? !window.matchMedia('(max-width:359px)').matches : hb>h*.35));
+        var hero=document.getElementById('top'), hb=hero?hero.getBoundingClientRect().bottom:0, cards=railOn || !!shelfOn, faces=['goneView','weekView'].some(function(i){ var f=document.getElementById(i), r=f&&f.getBoundingClientRect(); return !!r && r.height>0 && r.top<h-8 && r.bottom>8; });
+        root.classList.toggle('co-mini',!wlOn && scrollPos()>(root.classList.contains('co-mini')?40:72) && (faces || (cards ? !window.matchMedia('(max-width:359px)').matches : hb>h*.35)));
       }
       onScrollChange(gridClear); window.addEventListener('resize',gridClear);
       if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
@@ -11578,6 +11578,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
 })();
 </script>
 
+<style id="month-380">.week-view h3{margin:0;font:inherit;letter-spacing:0}.gone-mh.still{cursor:default}.week-view .gone-month>.gone-faces{margin-top:12px}.week-view .gone-faces[hidden]{display:none}</style>
 <style id="r30-style">
 .gone-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .week-res svg{width:13px;height:13px;flex:none;color:var(--brick)}
@@ -11620,26 +11621,42 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   var NUM=ES?['cero','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce']:['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
   function num(n){ return NUM[n]||String(n); }
 
-  function week(){
+  function month(){
     var row=D.querySelector('.gone-row'); if(!row||D.getElementById('weekRes')) return;
-    var t=today(), from=plus(t,-6), n=R().filter(function(r){ return r&&r.reservedOn&&r.reservedOn>=from&&r.reservedOn<=t; }).length;
-    if(n<2) return;
+    var t=today(), ISO=/^\d{4}-\d{2}-\d{2}$/, NB='\u00a0', by={}, all=R().filter(function(r){ return r&&ISO.test(String(r.reservedOn||''))&&r.reservedOn<=t; });
+    all.forEach(function(r){ var k=r.reservedOn.slice(0,7); (by[k]=by[k]||[]).push(r); });
+    var keys=Object.keys(by).sort().reverse(); if(!keys.length) return;
+    var MON=ES?['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre']:['January','February','March','April','May','June','July','August','September','October','November','December'];
+    var M3=ES?['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    function day(iso){ return (+iso.slice(8,10))+NB+M3[+iso.slice(5,7)-1]; }
+    function name(k){ var m=MON[+k.slice(5,7)-1]; return ES?m.charAt(0).toUpperCase()+m.slice(1)+' de '+k.slice(0,4):m+' '+k.slice(0,4); }
+    function home(r){ return r.status==='adopted'&&ISO.test(String(r.wentHome||'')); }
+    var n=by[keys[0]].length, m3=M3[+keys[0].slice(5,7)-1];
     var s=D.createElement('button'); s.type='button'; s.className='gone-btn week-res'; s.id='weekRes';
     s.setAttribute('aria-pressed','false'); s.setAttribute('aria-controls','weekView');
-    s.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1.5h8c.6 0 1 .4 1 1v12.1c0 .4-.5.6-.8.4L8 12.2 3.8 15c-.3.2-.8 0-.8-.4V2.5c0-.6.4-1 1-1Z"/></svg><b>'+n+'</b> '+(ES?'reservados esta semana':'reserved this week');
+    s.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 1.5h8c.6 0 1 .4 1 1v12.1c0 .4-.5.6-.8.4L8 12.2 3.8 15c-.3.2-.8 0-.8-.4V2.5c0-.6.4-1 1-1Z"/></svg><b>'+n+'</b> '+(ES?(n===1?'reservado':'reservados')+' en':'reserved in')+NB+m3;
     row.appendChild(s);
-    var list=R().filter(function(r){ return r&&r.reservedOn&&r.reservedOn>=from&&r.reservedOn<=t; }).sort(function(a,b){ return a.reservedOn<b.reservedOn?1:(a.reservedOn>b.reservedOn?-1:0); });
-    var M3=ES?['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    function day(iso){ return (+iso.slice(8,10))+'\u00a0'+M3[+iso.slice(5,7)-1]; }
     var SZ={}; try{ SZ=JSON.parse(D.getElementById('photoSizes').textContent)||{}; }catch(e){}
     function small(src,px){ var v=SZ[src]&&SZ[src].v; if(!v) return src; var best=null; v.forEach(function(x){ if(x[0]>=px*2&&(!best||x[0]<best[0])) best=x; }); return best?best[1]:v[v.length-1][1]; }
     function slug(r){ return r.addr||String(r.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
-    var faces=list.map(function(r){ var a=esc(slug(r)), home=r.status==='adopted'&&/^\d{4}-\d{2}-\d{2}$/.test(String(r.wentHome||''));
-      var when=home?(ES?'Se fue a casa el '+day(r.wentHome):'Went home '+day(r.wentHome)):(ES?'Reservado el '+day(r.reservedOn):'Reserved '+day(r.reservedOn));
+    function face(r){ var a=esc(slug(r));
+      var when=home(r)?(ES?'Se'+NB+'fue'+NB+'a'+NB+'casa el'+NB:'Went'+NB+'home ')+day(r.wentHome):(ES?'Reservado el'+NB:'Reserved ')+day(r.reservedOn);
       var img=r.photo?'<img src="'+esc(small(r.photo,60))+'" alt="" width="60" height="60" loading="lazy" decoding="async">':'<i></i>';
-      return '<a class="gone-face" href="'+(ES?'/conejos/':'/rabbits/')+a+'" data-rabbit-view="#r-'+a+'">'+img+'<span>'+esc(r.name)+'</span><small>'+when+'</small></a>'; }).join('');
-    var v=D.createElement('div'); v.className='gone-view week-view'; v.id='weekView'; v.hidden=true;
-    v.innerHTML='<section class="gone-month"><p class="gone-lt">'+(ES?'Reservados en los últimos siete días':'Reserved in the last seven days')+'</p><div class="gone-faces">'+faces+'</div></section>';
+      return '<a class="gone-face" href="'+(ES?'/conejos/':'/rabbits/')+a+'" data-rabbit-view="#r-'+a+'">'+img+'<span>'+esc(r.name)+'</span><small>'+when+'</small></a>'; }
+    function faces(list,extra){ return '<div class="gone-faces"'+(extra||'')+'>'+list.map(face).join('')+'</div>'; }
+    function head(title,line){ return '<span><b>'+esc(title)+'</b><small>'+line+'</small></span>'; }
+    var wait=all.filter(function(r){ return !home(r); }).sort(function(a,b){ return a.reservedOn<b.reservedOn?1:(a.reservedOn>b.reservedOn?-1:0); });
+    function sum(k){ var g=by[k].length, h=by[k].filter(home).length, w=g-h;
+      if(ES) return (g===1?'1 reservado. ':g+' reservados. ')+(w?(h?h+' ya en'+NB+'casa. ':'')+(w===1?'1 espera, arriba.':w+' esperan, arriba.'):(g===1?'Ya en'+NB+'casa.':'Todos ya en'+NB+'casa.'));
+      return g+' reserved. '+(w?(h?h+(h===1?' has':' have')+' gone'+NB+'home. ':'')+(w===1?'1 is waiting, above.':w+' are waiting, above.'):(g===1?'Gone'+NB+'home.':'All gone'+NB+'home.')); }
+    var open=true, html=wait.length?'<section class="gone-month"><h3 class="gone-mh still">'+head(ES?'Esperan irse a casa':'Waiting to go home',ES?(wait.length===1?'1 conejo reservado sigue'+NB+'aquí.':wait.length+' conejos reservados siguen'+NB+'aquí.'):(wait.length===1?'1 reserved rabbit is still'+NB+'here.':wait.length+' reserved rabbits are still'+NB+'here.'))+'</h3>'+faces(wait)+'</section>':'';
+    html+=keys.map(function(k){ var hs=by[k].filter(home).sort(function(a,b){ return a.wentHome<b.wentHome?1:(a.wentHome>b.wentHome?-1:0); }), id='resM'+k.replace('-','');
+      if(!hs.length) return '<section class="gone-month"><h3 class="gone-mh still">'+head(name(k),sum(k))+'</h3></section>';
+      if(open){ open=false; return '<section class="gone-month"><h3 class="gone-mh still">'+head(name(k),sum(k))+'</h3>'+faces(hs)+'</section>'; }
+      return '<section class="gone-month"><h3><button type="button" class="gone-mh" aria-expanded="false" aria-controls="'+id+'">'+head(name(k),sum(k))+'<span class="gone-more">'+(ES?'Ver':'Show')+'</span></button></h3>'+faces(hs,' id="'+id+'" hidden')+'</section>'; }).join('');
+    var v=D.createElement('div'); v.className='gone-view week-view'; v.id='weekView'; v.hidden=true; v.innerHTML=html;
+    v.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('button.gone-mh'); if(!b) return; var on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',on?'true':'false');
+      b.closest('.gone-month').classList.toggle('open',on); D.getElementById(b.getAttribute('aria-controls')).hidden=!on; b.querySelector('.gone-more').textContent=on?(ES?'Ocultar':'Hide'):(ES?'Ver':'Show'); });
     var gv=D.getElementById('goneView'); if(gv&&gv.parentNode) gv.parentNode.insertBefore(v,gv.nextSibling); else row.parentNode.insertBefore(v,row.nextSibling);
     var H=D.documentElement, gb=D.getElementById('goneBtn');
     function set(on){ s.setAttribute('aria-pressed',on?'true':'false'); v.hidden=!on; H.classList.toggle('week-on',on);
@@ -11723,7 +11740,7 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   }
 
   function start(){
-    try{ week(); }catch(e){}
+    try{ month(); }catch(e){}
     try{ ask(); }catch(e){}
     try{ xmas(); var v=D.getElementById('viewerReady'); if(v&&'MutationObserver' in window) new MutationObserver(xmas).observe(v,{attributes:true,childList:true,characterData:true,subtree:true}); }catch(e){}
     try{ var sh=D.getElementById('litSheet'), nm=D.getElementById('lsName');
