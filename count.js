@@ -104,6 +104,9 @@
     if(href.indexOf('sms:')===0) return 'text';
     if(href.indexOf('tel:')===0) return 'call';
     if(href.indexOf('mailto:')===0) return 'email';
+    /* Reserve and Buy by name, on a card, in a listing, on any page that has them (30 Dec 2026, Site Idea 67); and a face among the producers */
+    if(/#r-[a-z0-9+-]+~(reserve|buy)\b/.test(href)) return /~buy\b/.test(href)?'buy':'reserve';
+    if(a.closest('#producers') && /\b(pq-f|pro-card|pro-feature)\b/.test(String(a.className))) return 'producer';
     if(/ig\.me\/m\//.test(href)) return 'instagram';   /* a message to him on Instagram (24 Sept 2026), from the listing's steps or the contact rows */
     /* the card is a div since 2 Oct 2026: its overlay link opens the listing,
        and its Ask line is a link of its own */

@@ -74,7 +74,7 @@ const TIMES = new Set([0, 3, 10, 30, 60, 180, 600]);
    m this month, n ever; '' already counted today; x the browser keeps nothing. Never a number or a name: unique visitors
    are counted by adding these up, with nothing that could follow anyone. */
 const FRESH = new Set(['', 'd', 'wd', 'md', 'mwd', 'nmwd', 'x']);
-const CONTACT = new Set(['ask', 'buy', 'text', 'call', 'email', 'form', 'waitlist', 'waitlist-litter']);
+const CONTACT = new Set(['ask', 'reserve', 'buy', 'text', 'call', 'email', 'form', 'waitlist', 'waitlist-litter']);
 const SAYS_BOT = /bot\b|bot[\/;) ]|crawl|spider|slurp|preview|monitor|headless|lighthouse|pingdom|uptime|scrape|python|curl\/|wget|go-http|okhttp|java\/|httpclient|axios|node-fetch|facebookexternalhit|whatsapp|telegram|discord|slack|embedly|inspectiontool|gptbot|claudebot|anthropic|perplexity|bytespider|amazonbot|applebot|yandex|baidu|duckduck|semrush|ahrefs|mj12|dotbot|petal/i;
 const HOSTING = /amazon|aws\b|google cloud|google llc|microsoft|azure|digitalocean|ovh|hetzner|linode|akamai connected cloud|vultr|choopa|oracle|alibaba|tencent|contabo|scaleway|leaseweb|m247|datacamp|hostinger|godaddy|ionos|rackspace|colocrossing|psychz|quadranet|servermania|hostwinds/i;
 
