@@ -6373,7 +6373,7 @@ a.parent::before{left:4px;top:31px}
       if(!gsR) return;
       var h='#r-'+addrOf(gsR)+gsSuffix(mode); try{ history.replaceState(history.state,'',h); }catch(e){} lastRouted=location.hash||h;
     }
-    function gsPaintMode(fromRadio){ var x=gsPaintMode1(fromRadio); try{ lnShow(); clearTimeout(gsLineT); gsLineT=setTimeout(lnClaim,700); }catch(e){} return x; }   /* (Round 194) the line follows the sheet; (v3) and asks when it shows */
+    function gsPaintMode(fromRadio){ var x=gsPaintMode1(fromRadio); refreshSingleDeposit(); try{ lnShow(); clearTimeout(gsLineT); gsLineT=setTimeout(lnClaim,700); }catch(e){} return x; }   /* (Round 194) the line follows the sheet; (v3) and asks when it shows */
     function gsPaintMode1(fromRadio){
       var f=gs.querySelector('form'), r=gsR, visit=gsMode==='visit', photos=gsMode==='photos';
       gs.setAttribute('data-mode',gsKind(gsMode));
@@ -9040,8 +9040,20 @@ a.parent::before{left:4px;top:31px}
     function calmWhy(r,p){ var wq=pmTwo(r)||p;
       if(vWhyS) vWhyS.textContent=(gsCan(r)?'What the $'+wq+' covers':'What the price covers')+((hasDeal(r)||!!(vWith&&hasDeal(vWith)))?'\u00a0\u00b7\u00a0the price\u00a0history':''); }   /* the dot never starts a line (listingroomtest at 320) */
     function calmDep(r,p){ var dep=vMoney&&vMoney.querySelector('.vt-dep'), sell=gsCan(r), two=pmTwo(r);
+      if(dep&&sell&&!two&&!vWith&&!vConfirm&&!locked(r)&&!hasDeal(r)&&!bundleMate(r)&&
+         !r.partsFrom&&!r.planPaid&&!(gsVals&&gsVals.mil)&&
+         !(gsR===r&&(gsMode==='plan'||gsRestPlan||gsMate()))&&
+         Number.isSafeInteger(p)&&Number.isSafeInteger(DEPOSIT)&&DEPOSIT>0&&p>DEPOSIT&&p===r.price&&p===priceOf(r)){
+        dep.textContent=gsES()?('Depósito $'+DEPOSIT+' · Quedan $'+(p-DEPOSIT)+' sin descuentos.'):
+          ('$'+DEPOSIT+' deposit · $'+(p-DEPOSIT)+' left before discounts.');
+        return;
+      }
       if(dep) dep.textContent=gsOne(r)?'':(sell&&two)?('The $100 deposit for the two counts toward the $'+two+'.'):sell?'The $50 deposit counts toward the $'+p+'.':'The $50 deposit counts toward the price.'; }
-    function pmPrices(){ var r=vCalmR, ph=document.getElementById('viewerPairHero'); if(!r||!(vWith||vConfirm)||!vw.classList.contains('open')) return;
+    function refreshSingleDeposit(){
+      if(vCalmR&&vw&&vw.classList.contains('open')&&!parentOpen&&!vWith&&!vConfirm&&shown===vCalmR)
+        calmDep(vCalmR,+priceOf(vCalmR));
+    }
+    function pmPrices(){ refreshSingleDeposit(); var r=vCalmR, ph=document.getElementById('viewerPairHero'); if(!r||!(vWith||vConfirm)||!vw.classList.contains('open')) return;
       if(ph&&!ph.hidden&&pairHeroLast) pairHeroPaint(pairHeroLast[0],pairHeroLast[1]);
       if(vWith&&r.status!=='kept') vPrice.innerHTML=pairPriceHTML(gsQuote(r,vWith));
       calmWhy(r,+priceOf(r)); calmDep(r,+priceOf(r)); }
