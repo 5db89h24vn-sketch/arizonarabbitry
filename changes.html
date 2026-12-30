@@ -231,8 +231,23 @@ html[data-look="dim"] .moon{display:none}
 .chg-lead{margin-bottom:4px}
 .chg p{color:var(--ink-soft)}
 .chg .chg-lead b{color:var(--ink)}
-.ba{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px}
-@media(min-width:700px){ .ba{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} }
+.ba{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(min-width:700px){ .ba{gap:14px} }
+.ba-open{cursor:zoom-in;position:absolute;inset:0;display:block;background:none;border:0;width:100%;height:100%;border-radius:12px;padding:0;font-family:inherit}
+.ba-open:focus-visible,.zoom-close:focus-visible,.ba-tray:focus-visible{outline:2px solid var(--brick);outline-offset:-2px}
+.ba-open span{position:absolute;right:1px;top:2px;display:inline-flex;align-items:center;color:var(--ink);font-size:12px;line-height:1.4;font-weight:600;gap:2px}
+.ba-open b{font:inherit}
+@media(max-width:319px){.ba-open b{display:none}}
+.ba-view{max-width:100vw;max-height:100vh;max-height:100dvh;width:min(850px,100vw);height:100vh;height:100dvh;position:fixed;inset:0;margin:auto;border:none;padding:0;background:var(--paper);color:var(--ink)}
+.ba-view::backdrop{background:#000b}
+.ba-view[open]{overflow:hidden;display:flex;flex-direction:column}
+.ba-view header{flex:none;background:var(--paper);display:flex;gap:8px;align-items:center;justify-content:space-between;padding:calc(6px + env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 6px max(14px,env(safe-area-inset-left));border-bottom:1px solid var(--line)}
+.ba-view header span{font-size:15px;text-align:right}
+.zoom-close{flex:none;display:inline-flex;align-items:center;gap:6px;color:var(--ink);background:none;border:none;font:inherit;min-height:44px;cursor:pointer}
+.ba-tray{width:100%;overflow:auto;overscroll-behavior:contain;min-height:0;flex:1}
+.ba-view .enlarged{display:grid;grid-template-columns:repeat(2,min(390px,calc(100vw - 28px)));width:max-content;min-width:100%;gap:16px;justify-content:center;padding:14px 14px calc(14px + env(safe-area-inset-bottom))}
+.ba-view .ba-one figcaption{position:sticky;top:0;z-index:1;background:var(--paper)}
+html:has(.ba-view[open]){overflow:hidden}
 .ba-one{margin:0;min-width:0}
 .ba-one figcaption{margin-bottom:6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-faint)}
 .ba-after figcaption{color:var(--ink)}
@@ -3531,6 +3546,73 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 })();
 </script>
 
+<script id="comparison-396">(function(){
+  const dia=document.createElement('dialog');
+  if(!dia.showModal)return;
+  const es=document.documentElement.lang==='es', name=es?'Comparación':'Comparison';
+  const pairs=[...document.querySelectorAll('.ba')];
+  dia.className='ba-view';
+  dia.setAttribute('aria-label',name);
+  const header=document.createElement('header'), close=document.createElement('button'), hint=document.createElement('span');
+  close.type='button';close.className='zoom-close';close.textContent=es?'‹ Volver':'‹ Back';
+  header.append(close,hint);
+  const tray=document.createElement('div'), root=document.createElement('div');
+  tray.className='ba-tray';tray.tabIndex=0;tray.setAttribute('role','region');tray.setAttribute('aria-label',name);
+  root.className='enlarged';tray.append(root);dia.append(header,tray);document.body.append(dia);
+  let anchor,top,leaving=false;
+  function resize(){
+    if(dia.open)hint.textContent=tray.scrollWidth>tray.clientWidth?(es?'Deslice para comparar':'Swipe to compare'):(es?'Antes y después':'Before and after');
+  }
+  function show(state){
+    const pair=pairs[state.index];
+    if(!pair||dia.open)return;
+    const fold=pair.closest('details');if(fold)fold.open=true;
+    anchor=pair.querySelector('.ba-open');top=state.y;
+    for(const f of pair.querySelectorAll('figure')){
+      const copy=f.cloneNode(true);
+      copy.querySelector('img').loading='eager';root.append(copy);
+    }
+    dia.showModal();resize();tray.scrollTop=0;tray.scrollLeft=state.right?tray.scrollWidth:0;
+    close.focus({preventScroll:true});
+  }
+  function restore(){
+    if(!dia.open)return;
+    dia.close();root.replaceChildren();leaving=false;
+    anchor.focus({preventScroll:true});window.scrollTo(0,top);
+  }
+  function leave(){
+    if(leaving||!dia.open)return;
+    if(!history.state?.compare396){restore();return;}
+    leaving=true;history.back();
+  }
+  dia.addEventListener('keydown',e=>{
+    if(e.altKey||e.metaKey||e.ctrlKey||e.shiftKey||tray.scrollWidth<=tray.clientWidth)return;
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+      e.preventDefault();tray.scrollLeft=e.key==='ArrowLeft'?0:tray.scrollWidth;
+    }
+  });
+  close.onclick=leave;
+  dia.addEventListener('cancel',e=>{e.preventDefault();leave()});
+  window.addEventListener('resize',resize);
+  window.addEventListener('popstate',e=>{
+    if(e.state?.compare396)show(e.state.compare396);else restore();
+  });
+  pairs.forEach((pair,index)=>{
+    if(pair.querySelectorAll('figure img').length!==2)return;
+    const btn=document.createElement('button');btn.type='button';btn.className='ba-open';
+    btn.setAttribute('aria-label',es?'Ampliar el antes y el después':'Enlarge before and after');
+    btn.setAttribute('aria-haspopup','dialog');
+    btn.innerHTML='<span aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M21 15V21H15M3 15V21H9"/></svg><b>'+(es?'Ampliar':'Enlarge')+'</b></span>';
+    btn.onclick=e=>{
+      const box=pair.getBoundingClientRect();
+      const compare396={index,y:scrollY,right:e.detail>0&&e.clientX>box.left+box.width/2&&e.clientY>pair.querySelector('img').getBoundingClientRect().top};
+      try{history.pushState({...history.state,compare396},'',location.href)}catch(_){}
+      show(compare396);
+    };
+    pair.append(btn);
+  });
+  if(history.state?.compare396)show(history.state.compare396);
+})();</script>
 <script src="trail.js?v=cf6163b3" defer></script>
 <script src="count.js?v=215595bf" defer></script>
 <script>
