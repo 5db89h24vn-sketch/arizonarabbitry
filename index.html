@@ -846,6 +846,10 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 .pair-choices h2{margin:0 0 8px;font:600 24px/1.2 var(--serif);color:var(--ink)}
 .pair-choices>p{font-size:15px;line-height:1.45;margin:0 0 16px;color:var(--ink-soft)}
 .pair-choice-list{display:grid;gap:8px}
+.pair-choices .pc-sort352{display:flex;align-items:center;min-height:44px;max-width:100%;background:var(--paper-2);font:inherit;font-size:14px;font-weight:650;color:inherit;border:1px solid currentColor;border-radius:26px;padding:0 16px;margin:0 0 9px;cursor:pointer}
+.pair-choices .pc-sort352[hidden]{display:none}
+.pair-choices .pc-sort352[aria-pressed="true"]::before{content:"✓";margin-right:.35em}
+.pair-choices .pc-sort352:focus-visible{outline:2px solid var(--brick-dk);outline-offset:3px}
 .pair-choice{display:flex;align-items:center;gap:12px;text-align:left;width:100%;padding:10px 12px;background:var(--paper);border:1px solid var(--line);border-radius:14px;color:var(--ink);font:inherit;cursor:pointer}
 .pair-choice:focus-visible{outline:2px solid var(--brick-dk);outline-offset:3px}
 
@@ -8075,6 +8079,7 @@ a.parent::before{left:4px;top:31px}
     function openFor(r, force){
       if(!vFromHash){ vWith=null; vConfirm=null; } vFromHash=false;
       vw.classList.remove('pair-picking','pair-confirming');
+      if(resetSort352) resetSort352();
       var pcChoices=document.getElementById('viewerPairChoices'); if(pcChoices) pcChoices.hidden=true;
       [vCta,vBuy].forEach(function(b){if(b){b.removeAttribute('data-pair-cancel');b.removeAttribute('data-pair-confirm');}});
       shots=galleryFor(r);
@@ -8304,6 +8309,7 @@ a.parent::before{left:4px;top:31px}
     }
 
     function shut(keepAddr){
+      if(resetSort352) resetSort352();
       kpHide();        /* (Round 144) a baby's card goes with the page under it */
       gsHide();        /* (Round 145) and the sheet with its listing */
       openQuiet(vw);   /* (Round 141) a slide under way stops with the listing */
@@ -8383,6 +8389,78 @@ a.parent::before{left:4px;top:31px}
       var c=a.querySelectorAll('.pc-lit'); for(var i=0;i<c.length;i++){ var b=c[i].previousElementSibling; if(b&&c[i].offsetTop>b.offsetTop+b.offsetHeight-4){ a.classList.add('pc-under'); return; } } }
     window.addEventListener('resize',function(){ if(pickFor) pcLitFit(); });
     try{ if(document.fonts&&document.fonts.ready) document.fonts.ready.then(function(){ if(pickFor) pcLitFit(); }); }catch(e){}
+    /* 352. A temporary view of the existing choices, limited to a picker that needs scrolling. */
+    var resetSort352=null;
+    function offerSort352(area,choices,other,es){
+      if(resetSort352) resetSort352();
+      if(!other||choices.length<2) return;
+      var list=area.querySelector('.pair-choice-list'), rows=[].slice.call(list.children);
+      if(choices.length!==rows.length) return;
+      var button=document.createElement('button'), active=false, offered=false, pending=0, obs=null, watch=null;
+      button.type='button'; button.className='pc-sort352'; button.hidden=true;
+      button.textContent=es?'Menor total primero':'Lowest total first';
+      button.setAttribute('aria-label',button.textContent);
+      button.setAttribute('aria-pressed','false');
+      list.before(button);
+      function ranked(){
+        var result=[];
+        if(list.children.length!==rows.length) return null;
+        for(var i=0;i<rows.length;i++){
+          var el=rows[i], x=choices[i], shown=el.querySelector('.pc-copy small');
+          if(el.parentNode!==list||el.getAttribute('data-pair-choice')!==addrOf(x)||
+             el.disabled||el.getAttribute('aria-disabled')==='true'||!pairValid(x,other)||!shown) return null;
+          var total=gsCut(gsQuote(other,x).two);
+          if(!Number.isSafeInteger(total)||total<=0||shown.textContent.replace(/\s+/g,' ').split(' · ')[0]!==(es?'Los dos por $':'Both for $')+total) return null;
+          result.push({i:i,total:total});
+        }
+        return result.sort(function(a,b){return a.total-b.total||a.i-b.i;});
+      }
+      function set(order){
+        var focus=document.activeElement, inside=list.contains(focus);
+        rows.forEach(function(row,i){ var dest=order?rows[order[i].i]:row;
+          if(list.children[i]!==dest&&dest.parentNode===list) list.insertBefore(dest,list.children[i]||null); });
+        active=!!order;
+        button.setAttribute('aria-pressed',String(active));
+        if(inside&&focus.isConnected&&focus!==document.activeElement) focusNoScroll(focus);
+      }
+      function refresh(toggle){
+        if(!list.isConnected||area.hidden||!vw.classList.contains('pair-picking')) return;
+        var sc=vScroller(), rect=sc.getBoundingClientRect(), stop=Math.min(rect.bottom,window.innerHeight);
+        if(vFootEl&&vFootEl.offsetHeight) stop=Math.min(stop,vFootEl.getBoundingClientRect().top);
+        // Compare the unsorted, control-free list at its initial scroll position, even on rotation.
+        var space=button.hidden?0:button.getBoundingClientRect().height+parseFloat(getComputedStyle(button).marginBottom);
+        var needs=list.getBoundingClientRect().bottom+sc.scrollTop-space>stop+1;
+        if(needs) offered=true;   /* (30 Dec 2026) offered once, it stays until the picker closes: a tap sorts, whatever the list measures by then */
+        var sorted=offered?ranked():null;
+        if(!sorted){
+          if(active) set(null);
+          if(document.activeElement===button) focusNoScroll(document.getElementById('pairChoiceTitle'));
+          button.hidden=true;
+        }else{
+          button.hidden=false;
+          if(toggle) set(active?null:sorted);
+        }
+      }
+      function resize(){ if(!pending) pending=requestAnimationFrame(function(){ pending=0; refresh(false); }); }
+      resetSort352=function(){
+        window.removeEventListener('resize',resize);
+        if(obs) obs.disconnect();
+        if(watch) watch.disconnect();
+        if(pending) cancelAnimationFrame(pending);
+        button.remove(); resetSort352=null;
+      };
+      button.addEventListener('click',function(){ refresh(true); });
+      window.addEventListener('resize',resize);
+      if(window.ResizeObserver){
+        obs=new ResizeObserver(resize);
+        [list,vBoxEl,vBody,vFootEl,document.getElementById('viewerPairHero')].forEach(function(el){if(el) obs.observe(el);});
+      }
+      if(window.MutationObserver){
+        watch=new MutationObserver(resize);
+        watch.observe(list,{subtree:true,characterData:true,childList:true,attributes:true,attributeFilter:['data-pair-choice','aria-disabled','disabled']});
+      }
+      refresh(false);
+    }
     function pickOpen(r,excl){
       pickFor=r; pairDraft=pairDraftFor(r,excl); pairSave(pairDraft);
       if(vw.classList.contains('open')) shut(true);
@@ -8408,9 +8486,10 @@ a.parent::before{left:4px;top:31px}
       if(vText) vText.hidden=true; if(vTextBig) vTextBig.hidden=true; if(vTerms) vTerms.hidden=true;
       vName.textContent=title; if(vCtl) vCtl.setAttribute('data-name',title);
       document.documentElement.classList.remove('pick'); document.body.classList.add('locked');
-      toTop(); moreBelow(); focusNoScroll(document.getElementById('pairChoiceTitle')); return true;
+      toTop(); offerSort352(area,choices,other,es); moreBelow(); focusNoScroll(document.getElementById('pairChoiceTitle')); return true;
     }
     function pickClose(){
+      if(resetSort352) resetSort352();
       pickFor=null; vw.classList.remove('pair-picking');
       var area=document.getElementById('viewerPairChoices'); if(area) area.hidden=true;
       document.documentElement.classList.remove('pick'); document.documentElement.removeAttribute('data-pick');
