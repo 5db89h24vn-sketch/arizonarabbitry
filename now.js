@@ -55,6 +55,7 @@
   function tie3(s){ return String(s).replace(/ (\S+) (\S+)$/,NB+'$1'+NB+'$2'); }
 
   /* ---- a rabbit's own page ---- */
+  function mainLink(){ return [].filter.call(D.querySelectorAll('main a.go'),function(x){ return !x.closest('.go2'); })[0]||null; }   /* (379) the page's one main link, not the pair Reserve and Buy */
   function rabbitPage(){
     var m=/^\/(rabbits|conejos)\/([a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname); if(!m) return;
     var r=BY[m[2]]; if(!r) return;
@@ -62,7 +63,7 @@
     var s=String(r.status||''), want=(s==='available')?'open':(s==='reserved')?'hold':(s==='adopted'||s==='kept')?'gone':'';
     if(!want) return;
     var had=/\bopen\b/.test(badge.className)?'open':/\bhold\b/.test(badge.className)?'hold':'gone';
-    var go=D.querySelector('main a.go'), sub=D.querySelector('main p.go-sub'), chev='<i class="chev" aria-hidden="true"></i>';
+    var go=mainLink(), sub=D.querySelector('main p.go-sub'), chev='<i class="chev" aria-hidden="true"></i>';
     function esc(t){ return String(t).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
     if(want==='open'){
       var oldDeal=st.querySelector('.deal'), keepEs=(ES&&oldDeal&&had==='open')?oldDeal.textContent:'';
@@ -216,11 +217,16 @@
       return {head:vBornWhat.textContent,full:vBornWhat.textContent+vBornText.textContent,
               date:esV?niceDateEs(s.date):niceDate(s.date)};
     }
-    var strip=D.createElement('div'), tick, last='';
-    strip.className='shared-stamp'; strip.hidden=true; strip.setAttribute('aria-live','polite');
-    strip.setAttribute('aria-atomic','true');
-    strip.style.cssText='margin:7px 0 0;font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere';
-    var line=D.createElement('div'); line.className='clip-line'; bar.after(line); line.appendChild(strip);   /* the day at the left, the clip's HD button at the right */
+    var strip=D.querySelector('main .clip-line[data-own] .shared-stamp'), cam=strip&&strip.querySelector('svg'), tick, last='';   /* (30 Dec 2026, Site Ideas 379 and 382) the page has the line from its first moment, on the photo's own card */
+    if(!strip){
+      strip=D.createElement('div');
+      strip.className='shared-stamp'; strip.hidden=true; strip.setAttribute('aria-live','polite');
+      strip.setAttribute('aria-atomic','true');
+      strip.style.cssText='margin:7px 0 0;font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere';
+      var line=D.createElement('div'); line.className='clip-line'; bar.after(line); line.appendChild(strip);   /* the day at the left, the clip's HD button at the right */
+    }
+    /* the page's own first photo is still on its way: its day stays */
+    function onItsWay(i){ var im=cam&&fig.querySelector('picture img'); return !!im&&!im.complete; }
     function showing(p){
       var media=fig.querySelector(p.video?'video':'img');
       if(!media) return false;
@@ -233,7 +239,7 @@
     function draw(){
       var i=[].indexOf.call(row.children,row.querySelector('.thumb.on')), p=shots[i], d=p&&p.date;
       if(!p||typeof d!=='string'||!/^\d{4}-\d\d-\d\d$/.test(d)||!isFinite(Date.parse(d))||
-          new Date(d).toISOString().slice(0,10)!==d||d>todayISO()||!showing(p)){
+          new Date(d).toISOString().slice(0,10)!==d||d>todayISO()||!(showing(p)||onItsWay(i))){
         if(!strip.hidden){ strip.hidden=true; strip.replaceChildren(); last=''; }
         return;
       }
@@ -244,7 +250,7 @@
       last=key;
       var tm=D.createElement('time'); tm.dateTime=d; tm.textContent=text.full;
       tm.style.whiteSpace='nowrap'; tm.setAttribute('aria-label',text.full);
-      strip.hidden=false; strip.replaceChildren(tm);
+      strip.hidden=false; if(cam) strip.replaceChildren(cam,tm); else strip.replaceChildren(tm);
       if(pl){
         var where=D.createElement('span'); where.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5s-6.5-6.1-6.5-11a6.5 6.5 0 0 1 13 0c0 4.9-6.5 11-6.5 11z"/><circle cx="12" cy="10.4" r="2.3"/></svg>';
         where.firstChild.style.cssText='width:14px;height:14px;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.8';
@@ -275,14 +281,33 @@
     reset();
   }
   /* end 406 */
+  /* (379, 382) two words of the page follow the calendar: the day it can go home (the listing's own rule: with no day in the record, from four weeks old), and the 20% for two, held for a week from an opening */
+  function readyWords(r){
+    var m=/^(\d{1,2})\s+([A-Za-z]{3})/.exec(String(r.ready||'').trim()), b=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(r.dob||'')), t=todayISO(); if(!b) return '';
+    var now=ES?('Puede irse a'+NB+'casa'+NB+'ya'):('Ready to go'+NB+'home'+NB+'now');
+    if(!m) return !String(r.ready||'').trim()&&(Date.parse(t)-Date.parse(b[0]))/864e5>=28?now:'';
+    var mo='janfebmaraprmayjunjulaugsepoctnovdec'.indexOf(m[2].toLowerCase())/3; if(mo<0||mo%1) return '';
+    var d=(+b[1]+(mo<+b[2]-1?1:0))+'-'+('0'+(mo+1)).slice(-2)+'-'+('0'+m[1]).slice(-2);
+    return d<=t?now:(ES?('Puede irse a'+NB+'casa el'+NB):('Ready to go'+NB+'home '))+(+m[1])+NB+MON[mo];
+  }
+  function byClock(r){
+    var now=Date.now(), line=D.querySelector('main .ow-ready'), say=readyWords(r), two=D.querySelectorAll('main .ow-terms .vt-row')[3];
+    if(line&&say&&line.textContent!==say) line.textContent=say;
+    if(two) two.hidden=r.onePer===true||Date.parse(r.onePerUntil||'')>now||(r.pairOffFrom?Date.parse(r.pairOffFrom):r.opensAt?Date.parse(r.opensAt)+7*864e5:0)>now||
+      !R.some(function(x){ return x&&x!==r&&x.status==='available'&&!(x.opensAt&&Date.parse(x.opensAt)>now); });
+  }
   function pageExtras(){
     var m=/^\/(rabbits|conejos)\/([a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname); if(!m) return;
-    var r=BY[m[2]]; if(!r) return; var main=D.querySelector('main'); if(!main) return; css();
+    var r=BY[m[2]]; if(!r) return; var main=D.querySelector('main'); if(!main) return; if(!main.querySelector('.ow')) css();
     var HOME=ES?'/es':'/', a=slug(r);
     /* 228: the photos as small squares */
     var fig=main.querySelector('figure.photo'), shots=(r.photos||[]).filter(function(p){ return p&&(p.video?real(p.poster):real(p.src)); });
-    if(fig&&shots.length>1&&!main.querySelector('.thumbs')){
-      var orig=fig.innerHTML, row=D.createElement('div'); row.className='thumbs'; row.setAttribute('role','group'); row.setAttribute('aria-label',ES?'Fotos y video':'Photos and video');
+    var ready=main.querySelector('.thumbs-bar[data-own] .thumbs');   /* (379) the small photos stand in the page; other photos in the record since: written again in their place */
+    var same=!!ready&&ready.children.length===shots.length&&shots.every(function(p,i){ var im=ready.children[i].querySelector('img'), k=abs(p.video?p.poster:p.src).split('/').pop().replace(/\.jpg$/,''); return !!im&&String(im.getAttribute('src')).split('/').pop().split('.')[0]===k; });
+    if(ready&&!same) ready.textContent='';
+    var cover=0; shots.forEach(function(p,i){ if(!p.video&&p.src===r.photo) cover=i; });
+    if(fig&&shots.length>1&&(ready||!main.querySelector('.thumbs'))){
+      var orig=fig.innerHTML, row=ready||D.createElement('div'); row.className='thumbs'; row.setAttribute('role','group'); row.setAttribute('aria-label',ES?'Fotos y video':'Photos and video');
   var byThumb={"biscuit-car":["aa478299",1600],"biscuit-ear-2":["eeca07ba",966],"biscuit-ear":["6ea14cff",966],"biscuit":["716ba3f5",1600],"blueberry-2":["d672b2ef",1600],"blueberry-3":["b90c521d",1600],"blueberry-4":["3c574909",1600],"blueberry-5":["3be2fa84",1371],"blueberry-video":["8005ed24",1280],"blueberry":["98a71866",1600],"boba-2":["d26e9a51",1600],"boba-3":["36e589ae",1600],"boba-video":["7a84a452",1280],"boba":["b3132e5b",1426],"butterscotch-bumble":["8b815efa",1186],"butterscotch":["4855dad5",1000],"caramel-2":["e5f02398",1600],"caramel-3":["faab3612",1600],"caramel-4":["469dac76",1600],"caramel-5":["f73f5d16",1600],"caramel-6":["b63bae6b",1600],"caramel-7":["65b7334b",1600],"caramel-video":["4b672378",1280],"caramel":["2dd6a48b",1600],"chai-2":["a674f524",1250],"chai-3":["f3ccd513",1371],"chai-video":["179a0b33",1280],"chai":["d4a6928d",1411],"churro-2":["6975e601",1600],"churro-video":["9eda2921",1280],"churro":["8ce047e9",1600],"cinnabun-2":["935c1150",1600],"cinnabun-video":["332cb160",1280],"cinnabun":["30897747",1600],"cloud":["936bda0a",1000],"cocoa-2":["eb88dfaa",1600],"cocoa-video":["eb463c04",1280],"cocoa":["4bafae24",1596],"coconut-2":["199008b6",1600],"coconut-3":["3fcfdaa3",1600],"coconut-video":["a36cc76d",1080],"coconut":["e871a8f2",1600],"cookie-2":["1dcb3bed",1600],"cookie-video":["b1f9b833",1280],"cookie":["be2c579d",1600],"crumb-2":["a5a576a8",1600],"crumb-3":["6cfa0901",1600],"crumb-4":["b27d2f8d",1600],"crumb-video":["781cc6ac",1280],"crumb":["f4f0af7b",1528],"dollop-2":["3cb46624",1600],"dollop-video":["b1502e4b",1280],"dollop":["44b986c9",1600],"dumpling-2":["a40cc9da",1600],"dumpling-3":["111ec798",1600],"dumpling-4":["e166a277",1600],"dumpling-5":["0c8ee051",1600],"dumpling-video":["c6e4d4ed",1280],"dumpling":["bb59dd2c",1600],"espresso-2":["c50dfeef",1600],"espresso-3":["2909b99b",1600],"espresso-video":["b73d8c74",1280],"espresso":["8b2d8b23",1600],"fig-2":["2db70405",1600],"fig-3":["28cbd1dd",1600],"fig-4":["72262781",1600],"fig-video":["0ac65c73",1280],"fig":["7f9af99c",1600],"ginger-2":["2c3fba75",1593],"ginger-3":["7b3b92e5",1536],"ginger-video":["429625a2",1280],"ginger":["61feeb7f",1099],"hazelnut-2":["d17b68cc",1600],"hazelnut-3":["39c9d62f",1600],"hazelnut-4":["449147a2",1600],"hazelnut-video":["f2785a98",1280],"hazelnut":["d678b67a",1600],"honey":["5409c37f",1600],"juniper-2":["94347b44",1452],"juniper-3":["2e4f5d6c",1452],"juniper-video":["cd0fe4fd",1280],"juniper":["1fe5bace",1572],"latte-2":["84d89dd7",1512],"latte-3":["14a39ab2",1512],"latte-4":["440ace86",1512],"latte":["15e7573c",1323],"lavender-2":["c59ae147",1492],"lavender-3":["e6b5f7f3",1385],"lavender-video":["ffd1ddb0",1280],"lavender":["fc898567",1556],"licorice-2":["ba9057c8",1546],"licorice-video":["73415644",1280],"licorice":["61c7ce2a",1600],"macaron-2":["6fb38b1e",1600],"macaron-3":["5dc168ab",1600],"macaron-4":["1191ac3c",1600],"macaron-video":["7e1bdae7",1280],"macaron":["3c2e0341",1600],"malbec-2":["fe77dcd9",1195],"malbec-video":["6bdedaca",1280],"malbec":["90d22d1c",1330],"maple":["b184b69f",1600],"marigold-2":["d45d6c4f",1512],"marigold-3":["16b58e8c",1512],"marigold-video":["6c70de5e",1280],"marigold":["ad80258f",1512],"marmalade-2":["8dd2c108",1600],"marmalade-video":["dd9e1197",1280],"marmalade":["ff65f9b0",1600],"marshmallow-2":["854f9ce4",1600],"marshmallow-2026-10-30":["bbf41f83",1149],"marshmallow-patch-1":["4be3254b",1236],"marshmallow-patch-2":["dde3b389",1196],"marshmallow-patch-3":["11910728",1512],"marshmallow":["6a1cdc34",1600],"meringue-2":["51b0d918",1600],"meringue-3":["ea673d88",1600],"meringue-4":["e058ef43",1600],"meringue-video":["0c6ec132",1280],"meringue":["29a57bde",1600],"mocha-2":["ed17eb7e",1512],"mocha-3":["93dfcb9e",1512],"mocha":["cacae45e",1512],"mochi-2":["ac61f825",1600],"mochi-3":["3bd7a813",1487],"mochi-b-video":["0cd32999",1280],"mochi":["395eb798",1512],"nutmeg-2":["2de495c1",1512],"nutmeg-3":["81d7352f",1512],"nutmeg":["62465cae",1512],"oatmeal-2":["feb88826",1600],"oatmeal-3":["691ec6ed",1600],"oatmeal-video":["de897cd5",1280],"oatmeal":["48d17f0e",1600],"oolong-2":["b132faac",1600],"oolong-3":["984b7735",1600],"oolong-video":["1c8c87a0",1280],"oolong":["329788dc",1600],"pancake-2":["7f6b19d1",1600],"pancake-3":["ef673169",1600],"pancake-video":["ec3daa13",1280],"pancake":["32e00106",1600],"pecan-patch-1":["9c4c5861",1512],"pecan-patch-2":["a1b82b9e",1600],"pecan":["75283f4b",1600],"pepper-2":["84bddfaa",1562],"pepper-video":["568eeb1d",1280],"pepper":["14347263",1537],"plum-2":["59b735d1",1600],"plum-3":["5f2f4df5",1600],"plum-video":["00b4dcbc",1280],"plum":["2cbe0efc",1600],"poppyseed-2":["f460280c",1371],"poppyseed-video":["463b790a",1280],"poppyseed":["53184850",1306],"sage-2":["af02bc3d",1599],"sage-3":["d1671e3a",1492],"sage-video":["87a3a149",1280],"sage":["98af85a7",1600],"sesame-2":["50b66006",1600],"sesame-video":["3e78c1a8",1280],"sesame":["14cec3f7",1600],"snickerdoodle-2":["bdc044dd",1512],"snickerdoodle-video":["1b1f742b",1280],"snickerdoodle":["0baa5437",1588],"snowcone-2":["38d4a557",1600],"snowcone-3":["c7ec15ec",1600],"snowcone-video":["df450b0d",1280],"snowcone":["6ea51347",1600],"sprinkles-2":["42354489",1600],"sprinkles-3":["4d3ed35f",1562],"sprinkles-video":["ec2819b4",1280],"sprinkles":["90c73bca",1600],"sundae":["9a03d75c",1000],"sunflower-2":["a0b35321",1180],"sunflower-3":["6e0d7cfd",1204],"sunflower-4":["93b22f46",1250],"sunflower-5":["3839f649",1238],"sunflower-6":["6c8ccd97",1331],"sunflower-video":["e43b5b2b",1280],"sunflower":["c97b2268",1176],"taro-2":["53887366",1600],"taro-3":["4dc77423",1600],"taro-4":["b1fd9052",1600],"taro-video":["d717bd64",1280],"taro":["887985e0",1600],"teddy":["9068ff3a",1000],"toffee":["f08e1a76",1600],"truffle-video":["01be568d",1280],"truffle":["8a2d8f1d",1400]};
 
   var delayedMini=null, order=0, original=fig.firstElementChild, warm, warmTimer;
@@ -318,7 +343,7 @@
     },540);
   }
   var initialPic=fig.querySelector('img'); if(!initialPic||!initialPic.decode) return;
-  initialPic.decode().then(function(){ if(!order)later(0); },function(){});
+  initialPic.decode().then(function(){ if(!order)later(cover); },function(){});
   function clipFailure(v,btn){
       if(!v.error||!fig.contains(v)||!btn.classList.contains('on')||v.error.code===1) return;
       var es=ES;
@@ -340,7 +365,7 @@
   function choose(b,p,i,mini){
     var n=++order; delayedMini=null; said.textContent='';
     clearTimeout(warmTimer); if(window.azClipOff)window.azClipOff(D.querySelector('.clip-line'));
-    if(!i){fig.replaceChildren(original); later(0);return}
+    if(i===cover){fig.replaceChildren(original); later(cover);return}
     if(p.video){
       var v=D.createElement('video'); v.controls=true; v.muted=true;
       v.playsInline=true; v.autoplay=true; if(mini&&mini.naturalWidth)v.poster=mini.currentSrc||mini.src;
@@ -363,10 +388,10 @@
       said.textContent=ES?'La foto no cargó en alta resolución. Toque de nuevo para reintentar.':'The full photo didn’t load. Tap again to retry.';
     });
   }
-      var k=0; shots.forEach(function(p,i){ var b=D.createElement('button'); b.type='button'; b.className='thumb'+(p.video?' clip':'')+(i===0?' on':'');
-        if(!p.video) k++; b.setAttribute('aria-label',p.video?(ES?'Video':'Clip'):((ES?'Foto ':'Photo ')+k)); b.setAttribute('aria-pressed',i===0?'true':'false');
+      var k=0; shots.forEach(function(p,i){ var b=same?row.children[i]:D.createElement('button'); b.type='button'; b.className='thumb'+(p.video?' clip':'')+(i===cover?' on':'');
+        if(!p.video) k++; b.setAttribute('aria-label',p.video?(ES?'Video':'Clip'):((ES?'Foto ':'Photo ')+k)); b.setAttribute('aria-pressed',i===cover?'true':'false');
         var thumb=abs(p.video?p.poster:p.src),key=thumb.split("/").pop().replace(/\.jpg$/,""),fp=/^\/photos\/[a-z0-9-]+\.jpg$/.test(thumb)?byThumb[key]&&byThumb[key][0]:null,shortSrc=fp?"/photos/"+key+".160."+fp+".jpg":thumb,wideSrc="/photos/"+key+".320."+fp;
-b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" media="(min-resolution:2.01dppx)" srcset="'+escA(wideSrc)+'.avif">':'')+'<img src="'+escA(shortSrc)+'"'+(fp?' srcset="'+escA(shortSrc)+' 160w, '+escA(wideSrc)+'.jpg 320w" sizes="80px"':'')+' alt="" loading="lazy" decoding="async" width="64" height="64">'+(fp?'</picture>':'')+(p.video?'<i aria-hidden="true"></i>':'');
+if(!same) b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" media="(min-resolution:2.01dppx)" srcset="'+escA(wideSrc)+'.avif">':'')+'<img src="'+escA(shortSrc)+'"'+(fp?' srcset="'+escA(shortSrc)+' 160w, '+escA(wideSrc)+'.jpg 320w" sizes="80px"':'')+' alt="" loading="lazy" decoding="async" width="64" height="64">'+(fp?'</picture>':'')+(p.video?'<i aria-hidden="true"></i>':'');
   var mini,small=b.querySelector('img');
   function storeMini(){
     var preview=image(small.currentSrc||small.src);
@@ -391,20 +416,26 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
 
         b.addEventListener('click',function(){ [].forEach.call(row.children,function(x){ x.classList.toggle('on',x===b); x.setAttribute('aria-pressed',x===b?'true':'false'); });
           choose(b,p,i,mini); });
-        row.appendChild(b); });
+        if(!same) row.appendChild(b); });
       /* (24 Dec 2026, Site Ideas 308, After A) where you are: "1 / 4" beside the small photos, and the chosen one kept in view */
-      var bar=D.createElement('div'), num=D.createElement('span'), said=hid(''); bar.className='thumbs-bar'; num.className='thumb-n'; num.setAttribute('aria-hidden','true'); said.setAttribute('role','status');
+      var bar=ready?ready.parentNode:D.createElement('div'), num=ready?bar.querySelector('.thumb-n'):D.createElement('span'), said=hid(''); bar.className='thumbs-bar'; num.className='thumb-n'; num.setAttribute('aria-hidden','true'); said.setAttribute('role','status');
       function where(i,say){ num.textContent=(i+1)+' / '+shots.length; if(say) said.textContent=(ES?'Elemento ':'Item ')+(i+1)+(ES?' de ':' of ')+shots.length; }
       [].forEach.call(row.children,function(x,i){ x.addEventListener('click',function(){ where(i,true);
         var l=x.offsetLeft-row.offsetLeft, r2=l+x.offsetWidth; if(l<row.scrollLeft) row.scrollLeft=Math.max(0,l-8); else if(r2>row.scrollLeft+row.clientWidth) row.scrollLeft=r2-row.clientWidth+8; }); });
-      where(0,false); bar.appendChild(row); bar.appendChild(num); bar.appendChild(said);
-      fig.insertAdjacentElement('afterend',bar);
+      where(cover,false); if(!ready){ bar.appendChild(row); bar.appendChild(num); } bar.appendChild(said);
+      if(!ready) fig.insertAdjacentElement('afterend',bar);
       sharedStamp(fig,row,bar,shots);
     }
     /* 228: the two buttons, and a row to the full listing */
     var buttons=function(){
     var opens=r.opensAt&&Date.parse(r.opensAt)>Date.now();
-    var go=main.querySelector('a.go');
+    var held=main.querySelector('.go2[data-own]');   /* (379) the pair stands in the page: its price follows the record, and it goes with a rabbit that is no longer for sale */
+    if(held&&(r.status!=='available'||opens)){ [].forEach.call(main.querySelectorAll('.go2[data-own],.ow-ready,.ow-terms,li[data-own]'),function(x){ x.remove(); }); held=null; }
+    if(held){ var at=priceOf(r), pay=held.querySelector('.buy'), dep=main.querySelector('.ow-terms b'), says=(ES?'Comprar':'Buy')+' · $'+at;
+      if(pay&&pay.textContent!==says){ pay.textContent=says;
+        if(dep) dep.textContent=hasDeal(r)?(ES?'El depósito de $50 se resta de los'+NB+'$'+at+'.':'The $50 deposit counts toward the $'+at+'.'):(ES?'Depósito $50 · Quedan $'+(at-50)+' sin'+NB+'descuentos.':'$50 deposit · $'+(at-50)+' left before'+NB+'discounts.'); } }
+    if(held) byClock(r);
+    var go=mainLink();
     if(r.status==='available'&&!opens&&go&&!main.querySelector('.go2')){
       var p=priceOf(r), box=D.createElement('div'), chev='<i class="chev" aria-hidden="true"></i>';
       box.className='go2'+(p<=50?' one':'');
@@ -418,13 +449,22 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
     buttons();
     var wait=(r.status==='available'&&r.opensAt)?Date.parse(r.opensAt)-Date.now():0;
     if(wait>0&&wait<2e9) setTimeout(function(){ try{ rabbitPage(); buttons(); }catch(e){} },wait+400);   /* (29 Dec 2026) its hour comes while the page is open */
+    /* (379) the request sheet is on the front page: the tap is answered at once, and Back finds the button as it was */
+    var opening=0;
+    function asWas(){ clearTimeout(opening); [].forEach.call(main.querySelectorAll('.go2 a[data-says]'),function(x){ x.textContent=x.getAttribute('data-says'); x.removeAttribute('data-says'); }); }
+    main.addEventListener('click',function(e){ var x=e.target.closest&&e.target.closest('.go2 a'); if(!x||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey) return;
+      asWas(); x.setAttribute('data-says',x.textContent); x.textContent=ES?'Abriendo…':'Opening…'; opening=setTimeout(asWas,9000); });
+    window.addEventListener('pageshow',asWas);
     /* 227: who is still here. (Site Idea 426, 29 Dec 2026) Littermates also on the page of a rabbit that is reserved, staying, or sold and still here; the row of others of its
        kind stays with the rabbits that went home. */
-    if(r.status!=='available'&&!main.querySelector('.still')){
+    var kept=main.querySelector('.still[data-own]');   /* (379) written in the page: written again only when it no longer says what is true */
+    if(kept&&r.status==='available'){ kept.remove(); kept=null; }
+    if(r.status!=='available'&&(kept||!main.querySelector('.still'))){
       var avail=R.filter(function(x){ return x&&x.status==='available'&&!x.reservedOn&&!x.wentHome&&!x.keptOn&&priceOf(x)>0&&x!==r&&!(x.opensAt&&Date.parse(x.opensAt)>Date.now()); });
       var mates=avail.filter(function(x){ return x.dob&&x.dob===r.dob&&x.mother===r.mother; }), head;
       if(mates.length) head=ES?('Siguen aquí, de la camada de '+r.name):('Still here from '+r.name+'’s litter');
       else if(r.status==='adopted'){ var fam=/^Holland Lop/i.test(String(r.breed||''))?/^Holland Lop/i:/^Netherland Dwarf/i; mates=avail.filter(function(x){ return fam.test(String(x.breed||'')); }).slice(0,6); head=ES?('A la venta, como '+r.name):('For sale now, like '+r.name); }
+      if(kept){ var now=mates.map(function(x){ return slug(x)+' $'+priceOf(x); }).join('|'), was=[].map.call(kept.querySelectorAll('a'),function(x){ return x.getAttribute('href').split('/').pop()+' '+x.querySelector('small').textContent; }).join('|'); if(now===was) return; kept.remove(); }
       if(mates.length){ var sec=D.createElement('section'); sec.className='still';
         sec.innerHTML='<h2>'+escA(tie3(head))+'</h2><ul>'+mates.map(function(x){ var ph=real(x.photo)?'<img src="'+escA(abs(x.photo))+'" alt="" loading="lazy" width="44" height="44">':'';
           return '<li><a href="/'+(ES?'conejos':'rabbits')+'/'+escA(slug(x))+'">'+ph+'<span><b>'+escA(x.name)+'</b><small>$'+priceOf(x)+'</small></span></a></li>'; }).join('')+'</ul>';
@@ -459,8 +499,8 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
     if(!m || (m[1]==='conejos')!==ES) return;
     var r=BY[m[2]], facts=D.querySelectorAll('main p.facts'), title=D.querySelector('main h1');
     if(!r || R.filter(function(x){return x && x.name && slug(x)===m[2];}).length!==1 ||
-       facts.length!==1 || !title || title.textContent.trim()!==r.name || D.querySelector('[data-today-age]')) return;
-    var box=facts[0], dob=r.dob, t, line;
+       facts.length!==1 || !title || title.textContent.trim()!==r.name) return;
+    var box=facts[0], dob=r.dob, t, line=box.querySelector('[data-today-age]');   /* (382) the page writes it as it opens; from here it is kept true at midnight */
     if(!/^\d{4}-\d{2}-\d{2}$/.test(dob||'')) return;
     var birth=Date.parse(dob+'T00:00:00Z');
     if(!isFinite(birth) || new Date(birth).toISOString().slice(0,10)!==dob) return;
