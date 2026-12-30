@@ -6328,6 +6328,12 @@ a.parent::before{left:4px;top:31px}
       if(kpShow(i,'tap')) ev.preventDefault();
     });
     var gs=null, gsR=null, gsPushed=false, gsFrom=null, gsMode='reserve', gsStamp=null, gsVals={name:'',tel:'',zelle:'',note:'',when:'',how:'person',mil:false};
+    var gvVals={name:'',when:'',note:''}, gsNoteOf='';   /* (30 Dec 2026, Site Idea 302) a visit's own words: its day, its note */
+    function gsKeepV(){ if(gsMode==='visit') try{ sessionStorage.setItem('arVisit',JSON.stringify({name:gvVals.name,when:gvVals.when,note:gvVals.note,how:gsVals.how})); }catch(e){} }   /* a phone can load the page again while they are in their messages: what they typed for a visit is still here, in this tab only */
+    try{ var gv=JSON.parse(sessionStorage.getItem('arVisit')||'null'); if(gv){ ['name','when','note'].forEach(function(k){ if(typeof gv[k]==='string') gvVals[k]=gv[k].slice(0,400); }); if(gv.how==='facetime') gsVals.how='facetime'; } }catch(e){}
+    function gsType(k,v){ var visit=gsMode==='visit'; if(visit&&k in gvVals) gvVals[k]=v; if(!visit||k==='name') gsVals[k]=v; gsKeepV(); }   /* the name is one person's, whatever they ask for */
+    function gsOwn(all){ var f=gs&&gs.querySelector('form'), k=gsMode==='visit'?'v':'r'; if(!f||(!all&&gsNoteOf===k)) return; gsNoteOf=k; var e=f.elements;   /* the box for a note holds the words of the request it stands in */
+      e.note.value=k==='v'?gvVals.note:gsVals.note; e.when.value=k==='v'?gvVals.when:gsVals.when; if(k==='v'&&!e.name.value) e.name.value=gsVals.name||gvVals.name; }
     var gsLine={}, gsLineAsked={}, gsLineT=0, lnMem=null, lnLooking={}, lnLooked={}, lnTries={}, lnSeq=0, lnMark={}, lnBack={}, lnFull={}, lnKind={},
         LN_WAIT=8000, LN_FRESH=20000, LN_RETRY=5000, LN_FULL=60000;
     function lnToken(){ var t=null; try{ t=localStorage.getItem('arLine'); }catch(e){}
@@ -6442,7 +6448,7 @@ a.parent::before{left:4px;top:31px}
           '<label class="opt"><input type="radio" name="gshow" value="person"><span><b>In person in Tucson</b><small>See all the rabbits, and how everything here is taken care of.</small></span></label>'+
           '<label class="opt"><input type="radio" name="gshow" value="facetime"><span><b>FaceTime</b><small>A video call instead, at a time that suits you.</small></span></label>'+
         '</div></fieldset>'+
-        '<div class="field"><label for="gsNameIn">Your name</label><input type="text" id="gsNameIn" name="name" autocomplete="name" maxlength="60" required></div>'+
+        '<div class="field"><label for="gsNameIn">Your name<span class="opt-note gs-nameopt" hidden> Optional</span></label><input type="text" id="gsNameIn" name="name" autocomplete="name" maxlength="60" required></div>'+
         '<div class="field"><label for="gsTelIn">Your phone<span class="opt-note gs-telopt" hidden> Optional</span></label><input type="tel" id="gsTelIn" name="tel" inputmode="tel" autocomplete="tel" maxlength="20" required aria-describedby="gsTelHelp">'+
           '<small class="gs-help gs-zhelp" id="gsTelHelp"></small>'+
           '<div class="gs-zrow"><button type="button" class="gs-zlink" aria-expanded="false" aria-controls="gsZelle">Zelle uses a different number or email?</button>'+
@@ -6500,7 +6506,7 @@ a.parent::before{left:4px;top:31px}
       f.addEventListener('change',function(ev){
         if(ev.target.name==='gsopt'){ var gv=ev.target.value; if(gv==='reserve'&&gsRestPlan&&gsPlanOK()) gv='plan'; gsMove(gv,true); }   /* (26 Nov 2026) Reserve again after Buy keeps the way the rest was to be paid */
         if(ev.target.name==='gsrest'){ gsRestPlan=(ev.target.value==='plan'); gsSteady(ev.target,function(){ gsMove(gsRestPlan?'plan':'reserve',true); }); }   /* (26 Nov 2026) the last question; the military switch above leaves with a plan, so the tapped row is held steady */
-        if(ev.target.name==='gshow'){ gsVals.how=ev.target.value==='facetime'?'facetime':'person'; gsPaintMode(true); }
+        if(ev.target.name==='gshow'){ gsVals.how=ev.target.value==='facetime'?'facetime':'person'; gsPaintMode(true); gsKeepV(); }
         if(ev.target.name==='gsmil'){ gsVals.mil=!!ev.target.checked; gsSteady(ev.target,function(){ gsRows(gsR); gsPaintMoney(); });   /* ROUND 185 (R185-3) */
           var pc0=document.querySelector('#viewerPair .pc'); if(pc0&&window.pcPaint) window.pcPaint(pc0); if(window.pmSync) window.pmSync(); }   /* ROUND 189 (R189-2): and the receipt of the two under it */   /* ROUND 187: the calculator under the sheet follows it */   /* ROUND 186 (R186-2): the table under the sheet follows it */
         if(ev.target.name==='gswith'){ var wv=ev.target.value; gsStamp=null;   /* (Round 174) two is a new message; (Round 182b) one of the two is too */
@@ -6508,7 +6514,7 @@ a.parent::before{left:4px;top:31px}
             gsSteady(ev.target,function(){ gsShow(to,gsMode,'pick',null,tw); }); }
           else { gsWith=wv; gsSteady(ev.target,function(){ gsMove(gsMode,true); }); } }
       });
-      f.addEventListener('input',function(ev){ if(ev.target.name in gsVals) gsVals[ev.target.name]=ev.target.value; var er=gs.querySelector('.gs-err'); if(!er.hidden) er.hidden=true; });
+      f.addEventListener('input',function(ev){ if(ev.target.name in gsVals) gsType(ev.target.name,ev.target.value); var er=gs.querySelector('.gs-err'); if(!er.hidden) er.hidden=true; });
       gs.addEventListener('keydown',function(ev){
         if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); gsClose(); return; }
         if(ev.key==='Tab'){
@@ -6547,10 +6553,17 @@ a.parent::before{left:4px;top:31px}
       var h='#r-'+addrOf(gsR)+gsSuffix(mode); try{ history.replaceState(history.state,'',h); }catch(e){} lastRouted=location.hash||h;
     }
     function gsPaintMode(fromRadio){ var x=gsPaintMode1(fromRadio); refreshSingleDeposit(); try{ lnShow(); clearTimeout(gsLineT); gsLineT=setTimeout(lnClaim,700); }catch(e){} return x; }   /* (Round 194) the line follows the sheet; (v3) and asks when it shows */
+    function gsSmall(){ var c=gs&&gs.querySelector('.gs-cc'), scr=gsScreen(); if(!c) return;
+      if(gsMode==='visit'){ c.hidden=false; c.textContent=gsES()?(scr?'Enviar por correo o Copiar para un mensaje: termine de enviarlo en su aplicación. Nada me llega hasta que usted lo\u00A0envíe.':'Enviar por mensaje o Enviar por correo: termine de enviarlo en su aplicación. Nada me llega hasta que usted lo\u00A0envíe.')
+          :(scr?'Send by email or Copy for a text: finish sending in your app. Nothing reaches me until you send\u00A0it.':'Send by text or Send by email: finish sending in your app. Nothing reaches me until you send\u00A0it.'); return; }
+      c.textContent=scr?'Send by email or Copy for a text: finish sending in your app. The site also tries to send me a backup\u00A0copy.':'Send by text or Send by email: finish sending in your app. The site also tries to send me a backup\u00A0copy.';
+      c.hidden=(gsCopyN||0)>=5; }   /* no promise of a copy that will not be sent (the limit, at gsInbox) */
     function gsPaintMode1(fromRadio){
       var f=gs.querySelector('form'), r=gsR, visit=gsMode==='visit', photos=gsMode==='photos';
       gs.setAttribute('data-mode',gsKind(gsMode));
-      f.elements.tel.required=!photos; gs.querySelector('.gs-telopt').hidden=!photos;
+      f.elements.tel.required=!photos&&!visit; gs.querySelector('.gs-telopt').hidden=!photos;
+      f.elements.tel.closest('.field').hidden=visit; f.elements.name.required=!visit; gs.querySelector('.gs-nameopt').hidden=!visit;   /* (30 Dec 2026, Site Idea 302) a visit: their text carries the number, the name is theirs to give */
+      if(visit) gs.querySelector('.gs-err').hidden=true; gsSmall(); gsOwn(false);
       if(!fromRadio) [].forEach.call(f.elements.gsopt,function(x){ x.checked=(x.value===(gsMode==='plan'?'reserve':gsMode)); });   /* (26 Nov 2026) a plan is a reservation: its first answer is Reserve */
       var fc=visit&&gsVals.how==='facetime';
       [].forEach.call(f.elements.gshow,function(x){ x.checked=(x.value===gsVals.how); });
@@ -6708,13 +6721,11 @@ a.parent::before{left:4px;top:31px}
       } else gs.querySelector('.gs-vhold').textContent='A visit doesn’t hold a rabbit.';
       if(how!=='pick'){   /* (Round 182b) a pick between the two leaves the fields as the buyer has them, an open Zelle row included */
         f.elements.name.value=gsVals.name; f.elements.tel.value=gsVals.tel; f.elements.zelle.value=gsVals.zelle;
-        f.elements.note.value=gsVals.note; f.elements.when.value=gsVals.when;
+        gsOwn(true);
         gs.querySelector('#gsZelle').hidden=!gsVals.zelle; gs.querySelector('.gs-zlink').setAttribute('aria-expanded',String(!!gsVals.zelle)); }
       var scr=gsScreen(), bt=gs.querySelector('.gs-text'), bm=gs.querySelector('.gs-mail'), bc=gs.querySelector('.gs-copyb');
       bt.hidden=scr; bc.hidden=!scr;
-      var gcc=gs.querySelector('.gs-cc');
-      gcc.textContent=scr?'Send by email or Copy for a text: finish sending in your app. The site also tries to send me a backup\u00A0copy.':'Send by text or Send by email: finish sending in your app. The site also tries to send me a backup\u00A0copy.';
-      gcc.hidden=(gsCopyN||0)>=5;   /* no promise of a copy that will not be sent (the limit, at gsInbox) */
+      gsSmall();
       bm.className='btn '+(scr?'btn-primary':'btn-tonal')+' gs-mail';
       var qa=gs.querySelector('.gs-ask');
       if(scr){ qa.removeAttribute('href'); qa.textContent='A question first? Text me at '+GS_TEL_WORDS; }
@@ -6860,7 +6871,7 @@ a.parent::before{left:4px;top:31px}
       }
       return {say:say,cost:cost,subj:subj,q:q,fc:fc};
     }
-    function gsMessage(){
+    function gsMessage(mail){
       var f=gs.querySelector('form'), r=gsR, p=r?+priceOf(r):0, es=gsES(), m=gsMode;
       if(!gsStamp) gsStamp=gsWhen();      /* one code for this sheet: the text, the email and a second try */
       var w=gsStamp, tel=gsTelWords(gsTelOK(f.elements.tel.value)), nm=f.elements.name.value.trim(), note=f.elements.note.value.trim();
@@ -6872,9 +6883,9 @@ a.parent::before{left:4px;top:31px}
         lnW.map(function(x){ return lnOrd(lnFor(x).place,es)+(es?' para ':' for ')+x.name; }).join(', ')+(lnC?(es?' (código de fila '+lnC+')':' (line code '+lnC+')'):'')+'.');
         else if(lnC) lines.push((es?'Código de fila: ':'Line code: ')+lnC+'.'); }   /* (Round 194; v3: both of two, the code; 3.1: the code alone when no place) */
       if(cost&&gsVals.mil&&m!=='plan') lines.push(es?('Soy militar o del personal de emergencias; mostraré mi identificación al '+(q?'recogerlos':'recogerlo')+'.'):'I\u2019m military or a first responder; I\u2019ll show my ID at pickup.');   /* ROUND 185 (R185-3) */
-      lines.push('',(es?'Nombre: ':'Name: ')+nm);
+      if(m!=='visit') lines.push('',(es?'Nombre: ':'Name: ')+nm); else { lines.push(''); if(nm) lines.push((es?'Nombre: ':'Name: ')+nm); }
       if(m==='photos'){ if(gsTelOK(f.elements.tel.value)) lines.push(es?'Teléfono, para enviarlas por mensaje:':'Phone, to text them to:',tel); }   /* gsTelWords('') is "() -": the number itself decides */
-      else if(m==='visit') lines.push(fc?(es?'Teléfono, para llamadas y FaceTime:':'Phone, for calls and FaceTime:'):(es?'Teléfono, para su respuesta:':'Phone, for your reply:'),tel);
+      else if(m==='visit'){ if(fc&&mail) lines.push(es?'Mi teléfono, para la llamada y FaceTime: ':'My phone, for the call and FaceTime: '); }   /* (Site Idea 302) a text carries its number, an email does not */
       else if(zel&&zel.replace(/\D/g,'')!==gsTelOK(f.elements.tel.value)) lines.push(es?'Teléfono, para llamadas:':'Phone, for calls:',tel,es?'Zelle, para pedir el pago:':'Zelle, to request the payment:',zel);
       else lines.push(es?'Teléfono, para llamadas y Zelle:':'Phone, for calls and Zelle:',tel);
       if(m==='visit') lines.push(when?((es?'Mi día y hora preferidos: ':'My preferred day and time: ')+when):(fc?'':(es?'Tengo flexibilidad de día y hora.':'I’m flexible on the day and time.')));   /* (Stage FV) */
@@ -6887,19 +6898,20 @@ a.parent::before{left:4px;top:31px}
       var f=gs.querySelector('form'), er=gs.querySelector('.gs-err');
       if(!s){ gs.querySelector('.gs-text').setAttribute('href','sms:'+GS_TEL); gs.querySelector('.gs-mail').setAttribute('href','mail'+'to:'+GS_MAIL); return false; }
       var nm=f.elements.name.value.trim(), tel=gsTelOK(f.elements.tel.value), photos=gsMode==='photos';
-      if(!nm||(!tel&&(!photos||f.elements.tel.value.trim()))){
+      if(gsMode!=='visit'&&(!nm||(!tel&&(!photos||f.elements.tel.value.trim())))){
         er.textContent=!nm?(photos?'Add your name, so I know who the photos are for.':(gsMode==='visit'&&gsVals.how!=='facetime')?'Add your name, so I know who I’m replying to.':'Add your name, so I know who I’m calling.'):(photos?'That phone number is short: 10 digits, or leave it empty.':gsMode==='visit'?(gsVals.how==='facetime'?'Add a 10-digit phone number, so I can call you back.':'Add a 10-digit phone number, so I can reply.'):'Add a 10-digit phone number: I call you on it, and request the Zelle payment from it.');
         er.hidden=false; focusNoScroll(!nm?f.elements.name:f.elements.tel); return false;
       }
       er.hidden=true;
       if(tel){ f.elements.tel.value=gsTelWords(tel); gsVals.tel=f.elements.tel.value; } gsVals.name=nm;
-      var m=gsMessage();
+      var m=gsMessage(s.classList.contains('gs-mail'));
       s.setAttribute('href',s.classList.contains('gs-mail')?('mail'+'to:'+GS_MAIL+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body))
                                                         :('sms:'+GS_TEL+'?&body='+encodeURIComponent(m.body)));
       return true;
     }
     var gsCopied={}, gsCopyN=0;
     function gsInbox(how){
+      if(gsMode==='visit') return;   /* (Site Idea 302) a visit sends no copy: their own message is the request */
       try{
         var a=(document.getElementById('lead')||{}).action||'';
         if(!/^https:\/\/formspree\.io\/f\/[a-z0-9]+$/i.test(a)||!window.fetch||!window.FormData) return;
