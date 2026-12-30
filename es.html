@@ -1291,7 +1291,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 @container (max-width:310px){.pair-choice{gap:10px;padding:10px}.pair-choice .pc-face{width:40px;height:40px}.pair-choice b{font-size:17px}}
 .vothers .vo-i small.vo-br{display:block;min-height:2.5em;max-width:84px;margin-top:1px;text-align:center;text-wrap:balance}
 </style>
-<style id="phoenix-arrival">#lead:target{scroll-margin-top:120px}</style>
+<style id="phoenix-arrival">#lead:target{scroll-margin-top:24px}</style>
 <style id="kitStatus">
 #viewerLitters .kit[data-kit] .nowNote{font-family:var(--sans);color:var(--open);font-size:12px;line-height:1.14;font-weight:600;display:block;text-align:left;margin:0}#viewerLitters .kit[data-kit] .markedKit{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.16;gap:1px}#viewerLitters .kit[data-kit].isListed{border-color:var(--open-line);background:var(--open-tint);color:var(--ink);padding-block:2px;padding-right:6px;max-width:100%;flex-wrap:wrap}#viewerLitters .kit[data-kit].isListed .kc{white-space:normal}
 #viewerLitters .litrow:has(.isListed) a.kit[data-kit]{min-height:46px;padding-inline:4px 11px;box-sizing:border-box;display:inline-flex;align-items:center;padding-block:2px}#viewerLitters .litrow:has(.isListed) .kn{line-height:1.16;font-size:14px}#viewerLitters .litrow:has(.isListed) .nowNote{font-size:12px}
@@ -8521,12 +8521,25 @@ a.parent::before{left:4px;top:31px}
     });
 
     var ALIASES={'faq-why':'faq-price','faq-distance':'faq-delivery'};
+    /* THE SAME ON THE PAGE (29 Dec 2026): a part of the page starts at its line near the top, as its address always has; an answer or a box that fits rests in the middle of the free
+       room. The browser's own jump is aimed, so there is one movement, and Back, the address and the keyboard work as before. The corner's two buttons are never over it */
+    function pageAim(t){ var card=t&&t.tagName==='FORM'&&t.closest('.formcard'); if(!t||(!card&&!/^(?:DETAILS|DIV|LI|P)$/.test(t.tagName))) return;
+      var H=document.documentElement, pad=parseFloat(getComputedStyle(H).scrollPaddingTop)||0, nav=document.getElementById('nav'), c=document.getElementById('corner'), top=0, low=innerHeight, h;
+      if(t.__was===undefined) t.__was=t.style.scrollMarginTop; t.style.scrollMarginTop=t.__was;
+      if(card) t.style.scrollMarginTop=Math.round(t.getBoundingClientRect().top-card.getBoundingClientRect().top)+'px';   /* a form to fill starts at the line, its whole card: the keyboard takes the lower half */
+      else {
+      if(nav&&/sticky|fixed/.test(getComputedStyle(nav).position)) top=nav.offsetHeight;
+      if(c&&getComputedStyle(c).position==='fixed'&&c.offsetHeight) low-=c.offsetHeight+10;
+      h=t.getBoundingClientRect().height; if(h&&h<=low-top-32) t.style.scrollMarginTop=Math.round(top+(low-top-h)/2-pad)+'px'; }
+      clearTimeout(t.__aim); t.__aim=setTimeout(function(){ if(t.__was!==undefined){ t.style.scrollMarginTop=t.__was; delete t.__was; } },4000); }
+    window.__pageAim=pageAim;
     function settle(d){
       var moved=false, mark=function(){ moved=true; };
       ['touchstart','wheel','keydown'].forEach(function(t){ window.addEventListener(t,mark,{once:true,passive:true}); });
       var jump=function(){ if(moved) return; var h=document.documentElement, b=h.style.scrollBehavior;
         h.style.scrollBehavior='auto'; void getComputedStyle(h).scrollBehavior;   /* read back, so the engine has it before the scroll */
-        try{ window.scrollTo({top:Math.round(d.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(h).scrollPaddingTop)||0)),behavior:'instant'}); }
+        pageAim(d);
+        try{ window.scrollTo({top:Math.round(d.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(h).scrollPaddingTop)||0)-(parseFloat(getComputedStyle(d).scrollMarginTop)||0)),behavior:'instant'}); }
         catch(e){ d.scrollIntoView({block:'start'}); }
         requestAnimationFrame(function(){ h.style.scrollBehavior=b; }); };
       jump();
@@ -8556,6 +8569,8 @@ a.parent::before{left:4px;top:31px}
     }
     openAnswer();
     window.addEventListener('hashchange',openAnswer);
+    /* (29 Dec 2026) opened at a box's address (/#waitlist) or the form's (/#lead): it settles where a tap would have put it */
+    (function(){ var id=location.hash.slice(1), t=/^(?:r|p|ped|from|alerts|month)-|^(?:top|visit|alerts|month)$/.test(id)?null:id&&document.getElementById(id); if(t&&/^(?:DIV|FORM)$/.test(t.tagName)) settle(t); })();
     (function(){
       var topics=[].slice.call(document.querySelectorAll('#faq details.topic'));
       topics.forEach(function(t){
@@ -8566,7 +8581,7 @@ a.parent::before{left:4px;top:31px}
           requestAnimationFrame(function(){ requestAnimationFrame(function(){
             if(!t.open) return;
             var r=t.getBoundingClientRect(), pad=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
-            if(r.top<pad-2||r.top>innerHeight*0.4) t.scrollIntoView({block:'start'});
+            if(r.top<pad-2||r.top>innerHeight*0.4){ pageAim(t); t.scrollIntoView({block:'start'}); }
           }); });
         });
       });
@@ -8677,10 +8692,9 @@ a.parent::before{left:4px;top:31px}
       trailLeave(to);                                          /* (R182-2) and anything else leaves the way back */
       shut(true);
       requestAnimationFrame(function(){
-        if(location.hash===to){
-          var d=document.getElementById(to.slice(1));
-          if(d){ if(d.tagName==='DETAILS') d.open=true; d.scrollIntoView({block:'start'}); }
-        } else location.hash=to;
+        var d=document.getElementById(to.slice(1)); if(d&&d.tagName==='DETAILS') d.open=true; pageAim(d);
+        if(location.hash===to){ if(d) d.scrollIntoView({block:'start'}); }
+        else location.hash=to;
       });
     }
     if(vGrow) vGrow.addEventListener('click',function(ev){
@@ -8905,6 +8919,9 @@ a.parent::before{left:4px;top:31px}
       var a=ev.target.closest&&ev.target.closest('a[href^="#"]'); if(!a) return;
       var h=a.getAttribute('href'); if(h.length<2||h==='#top'||/^#(?:[rp]|ped|from|alerts)-|^#L\d|^#(?:visit|alerts|contact)$/.test(h)) return;
       if(a.closest('#viewer,#asheet,#pleave,#pchange,#qlook,.gs,#backPill')) return;
+      var to=ev.defaultPrevented?null:document.getElementById(h.slice(1)), up;
+      if(to&&!vw.classList.contains('open')){ for(up=to;up;up=up.parentElement) if(up.tagName==='DETAILS'&&!up.open) up.open=true;   /* open first: its height decides where it rests */
+        pageAim(to); }
       landOn(h);
     });
     function jumpNote(to){
@@ -10537,7 +10554,7 @@ a.parent::before{left:4px;top:31px}
 })();
 </script>
 
-<script src="trail.js?v=0bd2f099" defer></script>
+<script src="trail.js?v=cf6163b3" defer></script>
 <script src="count.js?v=215595bf" defer></script>
 <script>
 (function(){
@@ -10644,7 +10661,7 @@ a.parent::before{left:4px;top:31px}
    for every opener on the page, through openHere (the main script); see below. */
   function openFor(h){ var t=h&&h.length>1&&document.getElementById(h.slice(1)); if(!t) return;
     var d=t.closest('details'), any=false; while(d){ if(!d.open){ d.open=true; any=true; } d=d.parentElement&&d.parentElement.closest('details'); }
-    if(any) setTimeout(function(){ t.scrollIntoView({block:'start'}); },60); }
+    if(any) setTimeout(function(){ if(window.__pageAim) window.__pageAim(t); t.scrollIntoView({block:'start'}); },60); }
   window.addEventListener('hashchange',function(){ openFor(location.hash); });
   document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return; var h=a.getAttribute('href'); setTimeout(function(){ if(!e.defaultPrevented) openFor(h); },0); },true);
   openFor(location.hash);
@@ -10850,6 +10867,7 @@ function fmPlan(o){
     day.addEventListener('change',paint); time.addEventListener('change',paint); day.addEventListener('input',paint); time.addEventListener('input',paint); }
   function open(r,scroll){ if(!built) build(); var L=fill(r); if(!L.length) return; setRabbit(r||L[0]);
     box.hidden=false; chip.setAttribute('aria-expanded','true');
+    if(scroll&&window.__pageAim) window.__pageAim(box);
     if(scroll) box.scrollIntoView({block:'start',behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth'}); }
   chip.addEventListener('click',function(ev){ ev.preventDefault();
     if(!box.hidden){ box.hidden=true; chip.setAttribute('aria-expanded','false'); return; } open(null,false); });

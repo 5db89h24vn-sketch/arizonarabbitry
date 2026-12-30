@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded',all); window.addEventListener('load
 }
 *{margin:0;padding:0;box-sizing:border-box}
 
-html{scroll-behavior:smooth;font-synthesis:none}
+html{scroll-behavior:smooth;font-synthesis:none}:where(h1,h2,h3,section,article,p,div,li)[id]{scroll-margin-top:16px}
 b,strong{font-weight:600}
 
 :focus-visible{outline:2px solid var(--brick-dk);outline-offset:3px}
@@ -3833,7 +3833,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   const observer=new MutationObserver(sync);
   for(const section of archive.querySelectorAll('.lmon'))observer.observe(section,{attributeFilter:['hidden']});
 })();</script>
-<script src="trail.js?v=0bd2f099" defer></script>
+<script src="trail.js?v=cf6163b3" defer></script>
 <script src="count.js?v=215595bf" defer></script>
 <script>
 (function(){

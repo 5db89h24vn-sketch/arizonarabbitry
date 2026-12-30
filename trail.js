@@ -293,29 +293,52 @@
      The home page lights its own landings (index.html: landOn, vLandOn, .land-glow). This is the same glow for the other pages: a page
      opened at a place (terms at its privacy part, the news at the availability log) or a link along the page lights the heading it
      landed on, once the page has come to rest, and lets it fade (2.5 s). A whole view opened by its address (one litter's card, the
-     list of litters) is not a place within a page and lights nothing. Less motion asked for: the tint, with no rise or fade. */
+     list of litters) is not a place within a page and lights nothing. Less motion asked for: the tint, with no rise or fade.
+     ONE WAY TO LAND (29 Dec 2026): the light is the listing's own, and a small thing rests in the middle of the screen (aim). */
   function glowInit(){
-    if(D.getElementById('viewer')||D.getElementById('land-glow-css')) return;
+    if(D.getElementById('rail')||D.getElementById('land-glow-css')) return;   /* the home page lights its own; Litters, which has a photo viewer too, had no light at all */
     var st=D.createElement('style'); st.id='land-glow-css';
-    st.textContent='.land-glow{animation:landglow 2.5s ease-in-out}.land-r{border-radius:10px}'+
-      '@keyframes landglow{18%,56%{box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--brick,#A0522D) 11%,transparent),0 0 0 5px color-mix(in srgb,var(--brick,#A0522D) 15%,transparent),0 0 24px 6px color-mix(in srgb,var(--brick,#A0522D) 16%,transparent)}}'+
-      '@media (prefers-reduced-motion:reduce){.land-glow{animation:none;box-shadow:inset 0 0 0 999px color-mix(in srgb,var(--brick,#A0522D) 11%,transparent),0 0 0 5px color-mix(in srgb,var(--brick,#A0522D) 15%,transparent)}}';
+    st.textContent='.land-on{isolation:isolate}.land-rel{position:relative}'+
+      'land-lit{position:absolute;inset:0;z-index:-1;display:block;border-radius:9px;background:color-mix(in srgb,var(--brick,#A0522D) 15%,transparent);opacity:0;pointer-events:none;animation:landlit 2.5s ease-in-out}'+
+      '@keyframes landlit{18%,56%{opacity:1}}@media (prefers-reduced-motion:reduce){land-lit{animation:none;opacity:1}}p[tabindex="-1"]:focus-visible{outline:none}';
     (D.head||H).appendChild(st);
+    var calm=function(){ return !!(W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches); };
     function still(cb){ var last=null, same=0, n=0; (function tick(){ var y=W.scrollY||0; if(y===last){ if(++same>=6){ cb(); return; } } else { same=0; last=y; } if(++n>120){ cb(); return; } W.requestAnimationFrame(tick); })(); }
-    function glow(el){ var calm=W.matchMedia&&W.matchMedia('(prefers-reduced-motion: reduce)').matches; el.classList.remove('land-glow'); void el.offsetWidth;
-      el.classList.toggle('land-r',(parseFloat(W.getComputedStyle(el).borderTopLeftRadius)||0)<2); el.classList.add('land-glow');
-      W.clearTimeout(el.__lg); el.__lg=W.setTimeout(function(){ el.classList.remove('land-glow','land-r'); },calm?1800:2600); }
-    function land(h){ var t=null; try{ t=D.getElementById(decodeURIComponent(String(h).slice(1))); }catch(e){}
+    /* (29 Dec 2026) one light for the whole site: a field round the words themselves, never wider than its room, so nothing can cut it (index.html: landGlow) */
+    function glow(el){ if(el.__lit) el.__lit(); var c=W.getComputedStyle(el), r=el.getBoundingClientRect(), g=D.createElement('land-lit'), out=8, p, q, w=D.createRange();
+      for(p=el.parentElement;p&&p!==D.body;p=p.parentElement){ if(W.getComputedStyle(p).overflowX==='visible') continue; q=p.getBoundingClientRect(); out=Math.min(out,r.left-q.left,q.right-r.right); }
+      out=Math.max(0,Math.floor(Math.min(out,r.left-4,H.clientWidth-r.right-4))); w.selectNodeContents(el); q=w.getBoundingClientRect(); if(!q.width) q=r;
+      g.style.inset=[q.top-r.top-5,r.right-q.right-out,r.bottom-q.bottom-5,q.left-r.left-out].map(function(x){ return Math.round(x)+'px'; }).join(' ');
+      g.setAttribute('aria-hidden','true'); el.classList.add('land-on'); if(c.position==='static') el.classList.add('land-rel'); el.appendChild(g);
+      var t0=W.setTimeout(function(){ el.__lit(); },calm()?1800:2600); el.__lit=function(){ W.clearTimeout(t0); g.remove(); el.classList.remove('land-on','land-rel'); el.__lit=null; }; }
+    function find(h){ try{ return D.getElementById(decodeURIComponent(String(h).slice(1))); }catch(e){ return null; } }
+    /* a thing that fits rests in the middle of the screen; a part of the page starts at its own line near the top (scroll-margin in the page's style) */
+    function aim(t){ if(!t||!/^(?:DETAILS|DIV|LI|P)$/.test(t.tagName)) return; if(t.__was===undefined) t.__was=t.style.scrollMarginTop; t.style.scrollMarginTop=t.__was;
+      var h=t.getBoundingClientRect().height; if(h&&h<=W.innerHeight-32) t.style.scrollMarginTop=Math.round((W.innerHeight-h)/2)+'px';
+      W.clearTimeout(t.__aim); t.__aim=W.setTimeout(function(){ if(t.__was!==undefined){ t.style.scrollMarginTop=t.__was; delete t.__was; } },4000); }
+    /* (30 Dec 2026, found by Codex in Safari) what grows above while the page glides moves the place it glides to, and Safari does not hold it: once the page rests it is measured again and goes the rest of the way, until the reader moves it.
+       The jump is the reader's from the tap on (Codex, the same morning): a wheel, a finger, a key or a press ends it at any moment, also while the page still glides; a newer jump ends the older one; and a place that Back or the browser itself brings back is left as it is */
+    var jump=0, hand=false, asked='';
+    ['wheel','touchstart','pointerdown','keydown'].forEach(function(e){ W.addEventListener(e,function(){ hand=true; },{passive:true,capture:true}); });
+    function walk(d,id,cb){ var y=W.scrollY, t0=0, T=(calm()||Math.abs(d)<=24)?0:280;   /* the rest of the way goes step by step, never as the browser's own glide: a hand on the page ends it in the same frame */
+      W.requestAnimationFrame(function step(t){ if(hand||id!==jump) return; if(!t0) t0=t; var k=T?Math.min(1,(t-t0)/T):1; W.scrollTo({top:y+d*(1-Math.pow(1-k,3)),left:0,behavior:'instant'}); if(k<1) W.requestAnimationFrame(step); else still(cb); }); }
+    function rest(t,id){ var n=0;
+      (function again(){ if(hand||id!==jump||!t.isConnected||!t.getClientRects().length) return; var line=(parseFloat(W.getComputedStyle(t).scrollMarginTop)||0)+(parseFloat(W.getComputedStyle(H).scrollPaddingTop)||0), d=Math.round(t.getBoundingClientRect().top-line), left=H.scrollHeight-W.innerHeight-W.scrollY;
+        if(++n>8) return; if(Math.abs(d)>2&&!(d>0&&left<2)&&!(d<0&&W.scrollY<1))walk(d,id,again); else W.setTimeout(again,350); })(); }
+    function land(h,id){ if(id&&id!==jump) return; var t=find(h);
       if(!t||(t.matches&&t.matches('.litter,.browse,main,body'))) return;
-      still(function(){ var el=t.tagName==='DETAILS'?t.querySelector('summary'):(/^H[1-6]$/.test(t.tagName)?t:(t.querySelector('h1,h2,h3,h4,summary')||t));
+      still(function(){ if(id){ if(id!==jump) return; rest(t,id); } var el=t.tagName==='DETAILS'?t.querySelector('summary'):(/^H[1-6]$/.test(t.tagName)?t:(t.querySelector('h1,h2,h3,h4,summary')||t));
         if(!el||!el.getClientRects().length) return; var r=el.getBoundingClientRect(); if(r.bottom<0||r.top>W.innerHeight||r.height>220) return; glow(el); }); }
     function ok(h){ return !!h&&h.length>1&&h!=='#top'&&h!=='#page-top'; }
-    if(ok(location.hash)){ if(D.readyState==='complete') W.setTimeout(function(){ land(location.hash); },350); else W.addEventListener('load',function(){ W.setTimeout(function(){ land(location.hash); },350); }); }
-    W.addEventListener('hashchange',function(){ if(ok(location.hash)) W.setTimeout(function(){ land(location.hash); },80); });
+    if(ok(location.hash)){ aim(find(location.hash)); var kind=''; try{ kind=(W.performance.getEntriesByType('navigation')[0]||{}).type||''; }catch(e){} var first=(kind==='back_forward'||kind==='reload')?0:++jump, came=function(){ W.setTimeout(function(){ land(location.hash,first); },350); };
+      if(D.readyState==='complete') came(); else W.addEventListener('load',came); }
+    W.addEventListener('hashchange',function(){ var mine=asked===location.hash?jump:0; if(!mine) ++jump; asked=''; if(ok(location.hash)) W.setTimeout(function(){ land(location.hash,mine); },80); });
     D.addEventListener('click',function(ev){ if(ev.defaultPrevented||ev.button||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey) return;
       var a=ev.target.closest&&ev.target.closest('a[href]'); if(!a) return; var u; try{ u=new URL(a.href,location.href); }catch(e){ return; }
-      if(u.origin!==location.origin||norm(u.pathname)!==CUR||!ok(u.hash)||u.hash!==location.hash) return;   /* the same place tapped again: no hashchange comes */
-      W.setTimeout(function(){ land(u.hash); },80); });
+      if(u.origin!==location.origin||norm(u.pathname)!==CUR||!ok(u.hash)) return;
+      var id=++jump, to=find(u.hash); hand=false; asked=u.hash; if(to&&!calm()){ var was=H.style.scrollBehavior; H.style.scrollBehavior='smooth'; W.setTimeout(function(){ still(function(){ H.style.scrollBehavior=was; }); },120); }   /* a link along the page glides, as on the home page */
+      aim(to); if(u.hash!==location.hash) return;   /* the same place tapped again: no hashchange comes */
+      asked=''; W.setTimeout(function(){ land(u.hash,id); },80); });
   }
   function init(persisted){ CUR=norm(location.pathname); arrive(); restore(persisted); build(); paint(); tell(); goInit(); if(!persisted) glowInit(); }
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ init(false); }); else init(false);
