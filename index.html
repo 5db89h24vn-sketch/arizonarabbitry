@@ -1057,6 +1057,32 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 #viewerLitters .kit[data-kit] .nowNote{font-family:var(--sans);color:var(--open);font-size:12px;line-height:1.14;font-weight:600;display:block;text-align:left;margin:0}#viewerLitters .kit[data-kit] .markedKit{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.16;gap:1px}#viewerLitters .kit[data-kit].isListed{border-color:var(--open-line);background:var(--open-tint);color:var(--ink);padding-block:2px;padding-right:6px;max-width:100%;flex-wrap:wrap}#viewerLitters .kit[data-kit].isListed .kc{white-space:normal}
 #viewerLitters .litrow:has(.isListed) a.kit[data-kit]{min-height:46px;padding-inline:3px;box-sizing:border-box;display:inline-flex;align-items:center;padding-block:2px}#viewerLitters .litrow:has(.isListed) .kn{line-height:1.16;font-size:14px}#viewerLitters .litrow:has(.isListed) .nowNote{font-size:12px}
 </style>
+<style id="fam-row">
+.fam{display:block;container-type:inline-size;margin:10px 0 6px}
+.fam-in{display:flex;flex-wrap:wrap;gap:8px}
+.vmix-two>.vmix-one{display:flex;flex-direction:column}
+.vmix-two>.vmix-one>.fam{margin-top:auto;padding-top:10px}
+.fam-b{flex:1 1 0;display:flex;align-items:center;gap:9px;min-width:max-content;min-height:48px;box-sizing:border-box;margin:0;padding:0 12px 0 9px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:600 15px/1.2 var(--sans);letter-spacing:0;text-align:left;text-transform:none;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .15s,background-color .15s}
+.fam-b:active{background:var(--paper-2)}
+.fam-faces{flex:none;display:flex}
+.fam-face{flex:none;display:block;width:30px;height:30px;border-radius:50%;object-fit:cover;background:var(--paper-2);box-shadow:0 0 0 2px var(--card)}
+.fam-face+.fam-face{margin-left:-9px}
+.fam-t{flex:1 1 auto;white-space:nowrap}
+.fam-t2{display:flex;flex-direction:column;gap:1px}
+.fam-t2 b{font-weight:600}
+.fam-t2 small{font-size:12.5px;font-weight:500;line-height:1.25;color:var(--ink-soft)}
+.fam-go{flex:none;width:7px;height:7px;margin:0 2px 0 0;border-right:1.8px solid var(--ink-soft);border-bottom:1.8px solid var(--ink-soft);transform:rotate(-45deg)}
+.vped-full.fam-full{gap:0;margin:10px 0 2px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fam-full>.fam-b{border:0;background:none;min-width:0;padding-right:8px}
+.fam-full>.fam-b .fam-t{white-space:normal}
+.fam-full .fam-t2 small{display:flex;flex-wrap:wrap;column-gap:.28em;height:1.25em;overflow:hidden;white-space:nowrap}
+.fam-full>.vpf-i{margin:0 2px 0 0}
+.fam-full>.vpf-say{margin:0 14px 11px 48px}
+.ls-ped .fam{margin:2px 0 4px}
+@media(hover:hover){.fam-b:hover{border-color:var(--control-line)}.fam-full>.fam-b:hover b{text-decoration:underline;text-underline-offset:3px}}
+@container (max-width:339px){.fam-b{gap:7px;padding:0 9px 0 8px;font-size:14.5px}.fam-face,.fam-b .vpf-ic{width:28px;height:28px}.fam-go{margin-right:1px}}
+@container (max-width:289px){.fam-b{gap:5px;padding:0 7px 0 6px;font-size:14px}.fam-face,.fam-b .vpf-ic{width:26px;height:26px}.fam-b .vpf-ic svg{width:16px;height:16px}.fam-face+.fam-face{margin-left:-10px}}
+</style>
 </head>
 <body>
 
@@ -7010,7 +7036,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function paintPed(s){
       if(!vPed) return;
       if(!s){ vPed.hidden=true; vPed.innerHTML=''; return; }
-      var t=pedTree(s), open=pedOpenNext; pedOpenNext=false;
+      var t=pedTree(s), open=pedOpenNext; pedOpenNext=false; if(open) vPed._seen=0;   /* (Site Idea 402) every pedigree link lands on the pedigree; only the first of a visit did */
       var two=[t.sire,t.dam].filter(Boolean);
       var faces=two.map(function(n){ return pedFace(n,'','26px'); }).join('');
       var names=two.map(function(n){ return '<b>'+esc(n.rec.name||'')+'</b>'; }).join(' and\u00a0');
@@ -7162,9 +7188,11 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var w=pedFromHash();
       shutPed();
       if(!w) return;
+      var fromLitter=document.getElementById('litSheet'); fromLitter=!!(fromLitter&&!fromLitter.hidden);
       pedOpenNext=true;
       history.replaceState(history.state,'',(w.kind==='p'?'#p-':'#r-')+w.id);
       window.dispatchEvent(new HashChangeEvent('hashchange'));
+      if(fromLitter&&document.activeElement&&document.activeElement.closest('#litterShelf .lsh-open')) lastFocus=document.activeElement;
     }
     window.__pedSheet=function(kind,id){ return openPed(kind,id,false); };
     window.__pedSubjects=function(){
@@ -7280,7 +7308,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
           vSt.innerHTML=(p.page&&pslug)?((es0?'Su página ':(p.role==='mother'?'Her page ':'His page '))+'<a class="chip" href="'+(es0?'/conejos/':'/rabbits/')+esc(pslug)+'">'+(es0?'Historia, video y árbol':'Story, video and family tree')+'<i class="chev" aria-hidden="true"></i></a>'):'';
           vSt.hidden=!(p.page&&pslug); }
       }
-      paintRecord(parentRecordRows(p));
+      paintRecord(parentRecordRows(p)); placeRecord(null);   /* (Site Idea 402) a parent's record stays in About. Opened after a sold rabbit, it used to stay up between the breed chart and the pedigree, so the same profile had two layouts */
       vGrow.innerHTML='';
       born='';
       vNote.innerHTML=nameLinkHTML(p.note||'', p.name); vNote.style.display=p.note?'':'none';   // Round 112
@@ -7446,20 +7474,34 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
           var on=b.getAttribute('aria-expanded')!=='true'; b.setAttribute('aria-expanded',on?'true':'false'); say.hidden=!on; }); }
       vMix.classList.toggle('vmix-ench',!!ench); vMix.classList.remove('vmix-shine'); vPedFull.hidden=!ench; vPedFull.innerHTML=''; if(!ench) return;   /* (25 Nov 2026, 4:51pm fix) the shine never outlives the gold bar */
       var ES=document.documentElement.lang==='es';
-      vPedFull.innerHTML='<span class="vpf-ic">'+PED_IC+'</span><span class="vpf-t"><b>'+(ES?'Pedigrí completo':'Full pedigree')+'</b> '+(ES?'Tres generaciones registradas':'Three generations recorded')+'</span>'+
+      var own=ench.own||'', pfT=ES?'Pedigrí completo':'Full pedigree', pfG=ES?'Tres generaciones registradas':'Three generations recorded';   /* (Site Idea 402) on a parent's own profile this line is the way to the pedigree: a real button, the (i) beside it */
+      vPedFull.classList.toggle('fam-full',!!own);
+      vPedFull.innerHTML=(own?'<button type="button" class="fam-b" data-fam-ped="" aria-label="'+esc(pfT+(ES?' de ':' of ')+own+'. '+pfG)+'"><span class="vpf-ic" aria-hidden="true">'+PED_IC+'</span><span class="fam-t fam-t2"><b>'+pfT+'</b><small><span>'+pfG.replace(/ (\S+)$/,'</span> <span>$1')+'</span></small></span>'+FAM_GO+'</button>'
+          :'<span class="vpf-ic">'+PED_IC+'</span><span class="vpf-t"><b>'+pfT+'</b> '+pfG+'</span>')+
         '<button type="button" class="vpf-i" aria-expanded="false" aria-controls="viewerPedFullSay" aria-label="'+(ES?'Qué significa':'What this means')+'">i</button>'+
         '<p class="vpf-say" id="viewerPedFullSay" hidden>'+esc(ES?('Sus padres, sus cuatro abuelos y sus ocho bisabuelos están registrados. Puede verlos en Pedigrí, más abajo.')
           :('Both parents, all four grandparents and all eight great-grandparents are on record. You can see them under Pedigree below.'))+'</p>';
       if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){ vMix.classList.remove('vmix-shine'); void vMix.offsetWidth; vMix.classList.add('vmix-shine'); } }
+    /* (29 Dec 2026, Site Idea 402, his pick A: "I want to redo the parents and see the pedigree buttons altogether ... because of how small it is, it just looks like an
+       afterthought button that will get thrown around") the family row: one place, straight under the breed chart, full width. Parents wears the two parents' own faces,
+       Pedigree the gold icon its section wears. A button shows only where it has somewhere to go; on the pair sheet each rabbit has its own row and its own pedigree. */
+    var FAM_GO='<i class="fam-go" aria-hidden="true"></i>'; window.__famBits={ic:PED_IC,go:FAM_GO};
+    function famFace(k){ var p=pedPar(k), f=p?framesOf(p.photos||[]):[], src=(f[0]&&f[0].src)||'';
+      return src?'<img class="fam-face" src="'+esc(src)+'"'+sizedAttrs(src,'30px')+' alt="" width="30" height="30" decoding="async">':''; }
+    function famHasPed(z){ return z.rabbit?!!pedForRabbit(z.rabbit):!!(z.key&&pedForParent(z.key)); }
+    function famRow(z,goTo,noPed){ var r=z.rabbit, id=r?esc(addrOf(r)):'', ES=document.documentElement.lang==='es', h='';
+      if(goTo&&r&&(r.mother||r.father)){ var f=famFace(r.mother)+famFace(r.father);
+        h+='<button type="button" class="fam-b" data-mix-rabbit="'+id+'" aria-label="'+esc((ES?'Padres de ':'Parents of ')+z.name)+'">'+(f?'<span class="fam-faces" aria-hidden="true">'+f+'</span>':'')+'<span class="fam-t">'+(ES?'Padres':'Parents')+'</span>'+FAM_GO+'</button>'; }
+      if(!noPed&&famHasPed(z)) h+='<button type="button" class="fam-b" data-fam-ped="'+id+'" aria-label="'+esc((ES?'Pedigrí de ':'Pedigree of ')+z.name)+'"><span class="vpf-ic" aria-hidden="true">'+PED_IC+'</span><span class="fam-t">'+(ES?'Pedigrí':'Pedigree')+'</span>'+FAM_GO+'</button>';
+      return h?'<span class="fam"><span class="fam-in">'+h+'</span></span>':''; }
     var mixJump=0;
     function paintMixSets(sets,goTo,ench){ if(!vMix) return; mixJump++; vMix.innerHTML=''; vMix.classList.remove('vmix-rows','vmix-pair'); vMix.style.removeProperty('--mixcols');
       paintPedFull(sets.length===1?ench:null);
       vMix.hidden=!sets.length; vMix.removeAttribute('data-go'); if(!sets.length){ vMix.removeAttribute('aria-label'); return; }
       var ES=document.documentElement.lang==='es';
-      function one(z,pair){ var o=mixOne(z.parts), r0=z.rabbit, active=!!(goTo&&r0&&(r0.mother||r0.father));   /* (Stage FA, owner 1:17pm 12 Dec: a quick button for the parents on every rabbit, "more like a button") */
-        var go=active?('<button type="button" class="chip vmix-gochip" data-mix-rabbit="'+esc(addrOf(r0))+'" aria-label="'+esc((ES?'Padres de ':'Parents of ')+z.name)+'">'+(ES?'Padres':'Parents')+'<i class="chev" aria-hidden="true"></i></button>'):'';
+      function one(z,pair){ var o=mixOne(z.parts);   /* (Site Idea 402) the chart, then the family row; a listing with no chart keeps the row */
         return '<span class="'+(pair?'vmix-one ':'')+'vmix-static'+(z.parts.length===1?' vmix-solo':'')+'" style="--mixcols:'+o.cols+'">'+
-          (pair?'<span class="vmix-who">'+esc(z.name)+'</span>':'')+o.bar+'<span class="vmix-k">'+o.key+'<span class="vmix-acts">'+go+(pair?'':'<button type="button" class="chip vmix-pedchip" aria-label="'+(ES?'Ver el pedigr\u00ed':'See the pedigree')+'">'+(ES?'Pedigr\u00ed':'Pedigree')+'<i class="chev" aria-hidden="true"></i></button>')+'</span></span></span>'; }   /* (Stage UA) Parents and Pedigree, one group */
+          (pair?'<span class="vmix-who">'+esc(z.name)+'</span>':'')+(z.parts.length?o.bar+'<span class="vmix-k">'+o.key+'</span>':'')+famRow(z,goTo,!!(ench&&ench.own))+'</span>'; }
       if(sets.length===1){ var o=mixOne(sets[0].parts); vMix.style.setProperty('--mixcols',o.cols); vMix.innerHTML=one(sets[0],false); }
       else { vMix.classList.add('vmix-pair'); vMix.innerHTML='<span class="vmix-two">'+sets.map(function(z){ return one(z,true); }).join('')+'</span>'; }
       vMix.setAttribute('aria-label',(ES?'Ascendencia: ':'Ancestry: ')+sets.map(function(z){ return z.name; }).join(ES?' y ':' and '));
@@ -7470,13 +7512,13 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function paintMix(r,w){ if(!w){ var p1=mixFor(r);
         if(!p1){ var pb=pureParts(r&&r.breed), ps=pb&&pedForRabbit(r); if(pb&&pedFull(ps)){ paintMixSets([{name:r.name,parts:pb,rabbit:r}],true,{breed:pb[0][0]}); return; }
           if(pb&&pureFrom(r,pb[0][0])){ paintMixSets([{name:r.name,parts:pb,rabbit:r}],true,null); return; } }
-        paintMixSets(p1?[{name:r.name,parts:p1,rabbit:r}]:[],true); return; }
+        paintMixSets((p1||pedForRabbit(r))?[{name:r.name,parts:p1||[],rabbit:r}]:[],true); return; }
       var a=mixFor(r), b=mixFor(w); if(!a&&!b){ paintMixSets([],false); return; }
-      paintMixSets([{name:r.name,parts:a||pureParts(r.breed),rabbit:r},{name:w.name,parts:b||pureParts(w.breed),rabbit:w}].filter(function(z){ return z.parts; }),true); }
+      paintMixSets([{name:r.name,parts:a||pureParts(r.breed),rabbit:r},{name:w.name,parts:b||pureParts(w.breed),rabbit:w}].filter(function(z){ if(!z.parts&&pedForRabbit(z.rabbit)) z.parts=[]; return z.parts; }),true); }
     function paintMixProducer(key){ var p=HAVE_PARENTS&&PARENTS[key]; if(!p){ paintMixSets([],false); return; }
       var m=mixOf(key,0), parts=m?Object.keys(m).map(function(k){ return [k,m[k]]; }).sort(function(x,y){ return y[1]-x[1]||(x[0]<y[0]?-1:1); }):null;
-      var full=!!(parts&&parts.length===1&&pedFull(pedForParent(key)));
-      paintMixSets(parts?[{name:p.name,parts:parts}]:[],false,full?{breed:parts[0][0]}:null);
+      var ps=pedForParent(key), full=!!(parts&&parts.length===1&&pedFull(ps));
+      paintMixSets((parts||ps)?[{name:p.name,parts:parts||[],key:key}]:[],false,full?{breed:parts[0][0],own:p.name}:null);
       if(full&&vNote&&/^\s*pedigreed\.?\s*$/i.test(p.note||'')) vNote.style.display='none'; }   /* (25 Nov 2026, owner 4:13pm) the full-pedigree line already says it: no "Pedigreed." under it */
     function mixFit(){ if(!vMix||vMix.hidden) return;
       var blocks=vMix.classList.contains('vmix-pair')?[].slice.call(vMix.querySelectorAll('.vmix-one')):[vMix];
@@ -7504,6 +7546,14 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         try{ row.focus({preventScroll:true}); }catch(x){}
         vLandOn(t,t===vParents?row:null);
       },320);
+    });
+    vw.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-fam-ped]'); if(!b||!vw.contains(b)) return;   /* (Site Idea 402) the pedigree of the rabbit named on the button: on the pair sheet the About panel turns to that rabbit first */
+      e.preventDefault(); var id=b.getAttribute('data-fam-ped'), jump=++mixJump;
+      if(id){ var rabbit=aboutR&&addrOf(aboutR)===id?aboutR:(vWith&&addrOf(vWith)===id?vWith:null), row=rabbit&&rabbit===vWith?document.getElementById('viewerAbout2'):vAbout;
+        if(!rabbit||!row||!vAboutPanel) return;
+        if(aboutWho!==rabbit) aboutSwap(rabbit,row);
+        if(vAboutPanel.hidden&&!row.hidden) row.click(); }
+      if(typeof window.__pedReach==='function') window.__pedReach(function(){ return jump===mixJump&&vw.classList.contains('open'); });
     });
     function landStill(sc,cb){ var el=(sc&&sc!==window&&typeof sc.scrollTop==='number')?sc:null, last=null, same=0, n=0;
       (function tick(){ var y=el?el.scrollTop:(window.scrollY||0); if(y===last){ if(++same>=6){ cb(); return; } } else { same=0; last=y; } if(++n>120){ cb(); return; } requestAnimationFrame(tick); })(); }
@@ -11596,45 +11646,38 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
     for(i=0;i<L.length;i++) if(L[i].kind==='p'&&L[i].id===key) return '#ped-p-'+key;
     for(i=0;i<L.length;i++) if(L[i].kind==='r'&&name&&L[i].name===name) return '#ped-r-'+L[i].id;
     return ''; }
-  function chip(href,text){ var a=D.createElement('a'); a.className='chip'; a.href=href; a.textContent=text; var i=D.createElement('i'); i.className='chev'; i.setAttribute('aria-hidden','true'); a.appendChild(i); return a; }
+  function famLink(href,name,mom){ var bits=window.__famBits||{ic:'',go:''}, a=D.createElement('a'), w=es?'Pedigr\u00ed':'Pedigree'; a.className='fam-b'; a.href=href;   /* (Site Idea 402) the family row's button, "Pedigree" over the parent's name */
+    a.setAttribute('aria-label',w+' '+name+(mom?(es?', la madre':', the mother'):(es?', el padre':', the father')));
+    a.innerHTML='<span class="vpf-ic" aria-hidden="true">'+bits.ic+'</span><span class="fam-t fam-t2"><small>'+w+'</small><b></b></span>'+bits.go; a.querySelector('b').textContent=name; return a; }
   function litter(){
     var sh=D.getElementById('litSheet'), box=D.getElementById('lsPed'), sub=D.getElementById('lsSub'); if(!sh||!box||!sub||sh.hidden) return;
     box.textContent=''; box.hidden=true;
     var tiles=sub.querySelectorAll('a.parent[data-parent]'), links=[];
     [].forEach.call(tiles,function(t,ix){ var key=t.getAttribute('data-parent'), b=t.querySelector('b'), small=t.querySelector('small');
       var mom=small?/mother|madre/i.test(small.textContent):(ix===0), h=hrefFor(key,b?b.textContent.trim():'');
-      if(h){ var c=chip(h,mom?(es?'Madre':'Mother'):(es?'Padre':'Father')); c.setAttribute('aria-label',mom?(es?'Pedigrí de la madre':'Mother’s pedigree'):(es?'Pedigrí del padre':'Father’s pedigree')); links.push(c); } });
+      if(h) links.push(famLink(h,b?b.textContent.trim():(mom?(es?'Madre':'Mother'):(es?'Padre':'Father')),mom)); });
     if(!links.length) return;
-    var row=D.createElement('span'); row.className='ls-ped-row'; var k=D.createElement('b'); k.className='ls-ped-k'; k.textContent=es?'Pedigríes':'Pedigrees'; row.appendChild(k); links.forEach(function(a){ row.appendChild(a); });   /* (owner 10:53am: conserve vertical space) one row of chips, no sentence */
+    var row=D.createElement('span'), line=D.createElement('span'); row.className='fam'; line.className='fam-in'; links.forEach(function(a){ line.appendChild(a); }); row.appendChild(line);   /* (owner 10:53am: conserve vertical space) one row, no heading: each button names its parent */
     box.appendChild(row); box.hidden=false; }
   function openAbout(){   /* the Pedigree card sits in the listing's About panel, closed by default: open it the site's own way (its opener); #viewerPed is display:contents, so its card (.vped-card) is what scrolls into view */
     var pan=D.getElementById('viewerAboutPanel'); if(!pan||!pan.hidden) return;
     var o=['viewerAbout','viewerAbout2'].map(function(i){ return D.getElementById(i); }).filter(function(e){ return e&&!e.hidden&&e.getClientRects().length; })[0];
     if(o) o.click(); }
+  function reach(current){ var p=D.getElementById('viewerPed'); if(!p||p.hidden) return; openAbout();
+    var f=p.querySelector('details.ped-fold'), sm=f&&f.querySelector('summary'); if(f&&!f.open){ if(sm) sm.click(); else f.open=true; }
+    if(sm) try{ sm.focus({preventScroll:true}); }catch(e){}   /* a keyboard goes on from the pedigree, not from the button above */
+    setTimeout(function(){ if(!current()||!f||!f.isConnected||!f.open) return; ((p.closest&&p.closest('.vped-card'))||p).scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },420); }   /* after the About panel's own opening scroll settles */
+  window.__pedReach=reach;
   function listing(){
-    var ped=D.getElementById('viewerPed'), mix=D.getElementById('viewerMix'); if(!ped||!mix) return;
-    var go=D.getElementById('viewerPedGo');
-    if(!go){ go=D.createElement('p'); go.className='vped-go'; go.id='viewerPedGo';
-      var b=D.createElement('button'); b.type='button'; b.className='chip'; b.textContent=es?'Ver el pedigrí':'See the pedigree';
-      var i=D.createElement('i'); i.className='chev'; i.setAttribute('aria-hidden','true'); b.appendChild(i);
-      b.addEventListener('click',function(){ var p=D.getElementById('viewerPed'); if(!p||p.hidden) return; openAbout();
-        var f=p.querySelector('details.ped-fold'); if(f&&!f.open){ var sm=f.querySelector('summary'); if(sm) sm.click(); else f.open=true; }
-        setTimeout(function(){ ((p.closest&&p.closest('.vped-card'))||p).scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },420); });   /* after the About panel's own opening scroll settles */
-      go.appendChild(b); }
-    var after=D.getElementById('viewerPedFull'); after=(after&&after.parentNode===mix.parentNode)?after:mix; var rtop=D.getElementById('viewerWhen'); if(after===mix&&rtop&&rtop.classList.contains('when-top')&&rtop.previousElementSibling===mix) after=rtop;   /* (Stage GB) the breed bar, then the record, then the pedigree */
-    if(go.previousSibling!==after) after.parentNode.insertBefore(go,after.nextSibling);
-    go.hidden=!!(ped.hidden||!ped.textContent.trim());
-    mix.setAttribute('data-ped',go.hidden?'0':'1');   /* (Stage UA) the breed block's Pedigree button shows when this does */
+    var ped=D.getElementById('viewerPed'); if(!ped) return;   /* (Site Idea 402) the buttons stand in the family row under the breed chart; what they open is reach(), below */
     var f=ped.querySelector('details.ped-fold[open]');   /* opened by a pedigree link (#ped-...): bring it into view once */
-    if(f&&!ped._seen){ ped._seen=1; setTimeout(function(){ try{ openAbout(); setTimeout(function(){ ((ped.closest&&ped.closest('.vped-card'))||ped).scrollIntoView({block:'start'}); },60); }catch(e){} },60); }
+    if(f&&!ped._seen){ ped._seen=1; setTimeout(function(){ try{ if(!f.isConnected||!f.open) return; openAbout(); setTimeout(function(){ if(!f.isConnected||!f.open||!f.getClientRects().length) return; var sm=f.querySelector('summary'); if(sm) sm.focus({preventScroll:true}); ((ped.closest&&ped.closest('.vped-card'))||ped).scrollIntoView({block:'start'}); },60); }catch(e){} },60); }
     if(!f) ped._seen=0; }
   function start(){
     try{ var sh=D.getElementById('litSheet'), sub=D.getElementById('lsSub');
       if(sh&&'MutationObserver' in window){ var mo=new MutationObserver(function(){ litter(); }); mo.observe(sh,{attributes:true,attributeFilter:['hidden']}); if(sub) mo.observe(sub,{childList:true}); }
       var ped=D.getElementById('viewerPed');
       if(ped&&'MutationObserver' in window){ var m2=new MutationObserver(function(){ listing(); }); m2.observe(ped,{attributes:true,attributeFilter:['hidden'],childList:true}); }
-      var mx=D.getElementById('viewerMix'); if(mx) mx.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest('.vmix-pedchip'); if(!c) return;   /* (Stage UA) the group's Pedigree presses See the pedigree */
-        var g=D.getElementById('viewerPedGo'), bt=g&&g.querySelector('button'); if(bt){ e.preventDefault(); bt.click(); } });
       litter(); listing(); }catch(e){}
   }
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',start); else start();
