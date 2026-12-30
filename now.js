@@ -322,6 +322,7 @@
     var HOME=ES?'/es':'/', a=slug(r);
     /* 228: the photos as small squares */
     var fig=main.querySelector('figure.photo'), shots=(r.photos||[]).filter(function(p){ return p&&(p.video?real(p.poster):real(p.src)); });
+    for(var ci=0;ci<shots.length&&!shots[ci].video;ci++); if(ci>1&&ci<shots.length) shots.splice(1,0,shots.splice(ci,1)[0]);   /* (30 Dec 2026, Site Idea 350) the clip stands second, where a phone shows it whole */
     var ready=main.querySelector('.thumbs-bar[data-own] .thumbs');   /* (379) the small photos stand in the page; other photos in the record since: written again in their place */
     var same=!!ready&&ready.children.length===shots.length&&shots.every(function(p,i){ var im=ready.children[i].querySelector('img'), k=abs(p.video?p.poster:p.src).split('/').pop().replace(/\.jpg$/,''); return !!im&&String(im.getAttribute('src')).split('/').pop().split('.')[0]===k; });
     if(ready&&!same) ready.textContent='';
@@ -451,7 +452,7 @@ if(!same) b.innerHTML=(fp?'<picture style="display:contents"><source type="image
     var buttons=function(){
     var opens=r.opensAt&&Date.parse(r.opensAt)>Date.now();
     var held=main.querySelector('.go2[data-own]');   /* (379) the pair stands in the page: its price follows the record, and it goes with a rabbit that is no longer for sale */
-    if(held&&(r.status!=='available'||opens)){ [].forEach.call(main.querySelectorAll('.go2[data-own],.ow-ready,.ow-terms,li[data-own]'),function(x){ x.remove(); }); held=null; }
+    if(held&&(r.status!=='available'||opens)){ [].forEach.call(main.querySelectorAll('.go2[data-own],.ow-more,.ow-ready,.ow-terms,li[data-own]'),function(x){ x.remove(); }); held=null; }
     if(held){ var at=priceOf(r), pay=held.querySelector('.buy'), dep=main.querySelector('.ow-terms b'), says=(ES?'Comprar':'Buy')+' · $'+at;
       if(pay&&pay.textContent!==says){ pay.textContent=says;
         if(dep) dep.textContent=hasDeal(r)?(ES?'El depósito de $50 se resta de los'+NB+'$'+at+'.':'The $50 deposit counts toward the $'+at+'.'):(ES?'Depósito $50 · Quedan $'+(at-50)+' sin'+NB+'descuentos.':'$50 deposit · $'+(at-50)+' left before'+NB+'discounts.'); } }

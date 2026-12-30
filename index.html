@@ -8636,7 +8636,9 @@ a.parent::before{left:4px;top:31px}
       return opened;
     }
     if(/~look-[a-z0-9-]+$/.test(location.hash||'')){ try{ history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/~look-[a-z0-9-]+$/,'')); }catch(e){} lastRouted=location.hash||''; }
-    if(!openFromHash()) releaseCards();
+    /* (30 Dec 2026, Site Idea 351) #r-taro~plans, from "Payment plans" on a rabbit's own page: its listing opens with that part open and in the middle; the address becomes the listing's own */
+    if(/^#r-[a-z0-9-]+~plans$/.test(location.hash||'')){ window.payOpenNext=true; try{ history.replaceState(null,'',location.pathname+location.search+location.hash.replace(/~plans$/,'')); }catch(e){} lastRouted=location.hash||''; }
+    if(!openFromHash()){ window.payOpenNext=false; releaseCards(); }
     window.addEventListener('popstate',route);
     window.addEventListener('hashchange',function(){ route(); });
     document.addEventListener('click',function(ev){
