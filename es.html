@@ -11453,6 +11453,19 @@ land-lit.land-low{border-top:0}
 @media(pointer:coarse){html[data-sz="smaller"] .corner-pill{padding:0 7px}html[data-sz="smaller"] .corner-pill::after{right:15px}html[data-sz="smaller"] .corner-pill[aria-expanded="true"]::after{right:18px}}
 @media(prefers-reduced-motion:reduce){.corner-label,.corner-pill{transition:none}}
 </style>
+<style id="side-163">/* (30 Dec 2026, Site Idea 163) sideways, while a countdown shows */
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:1099px){
+.soonbar:not([hidden]) .soonbar-in{padding-top:2px;padding-bottom:2px;min-height:45px}
+.soonbar:not([hidden]) .soonbar-what{display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.soonbar:not([hidden]) .soonbar-left{display:flex;align-items:center;gap:10px;margin-left:10px}
+.soonbar:not([hidden]) .lkclock{margin:0}
+.soonbar:not([hidden]) .lkc b{padding-top:2px;padding-bottom:1px}
+.soonbar:not([hidden]) ~ #top .hero-sub{display:none}
+html[lang=es] .soonbar:not([hidden]) ~ #top .hero-cta .btn-ghost,html[lang=es] .soonbar:not([hidden]) ~ #top .hero-cta .btn-tonal{font-size:14.5px;padding-left:9px;padding-right:9px;gap:7px}
+}
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:839px){
+.soonbar:not([hidden]) ~ #top .hero-img{height:clamp(132px,calc(100svh - 237px),180px)}
+}</style>
 <style id="corner-narrow">@media(max-width:359px){.corner-up.say .words{max-width:0;margin-left:0;opacity:0}}</style>
 <style id="ped-rows">
 
