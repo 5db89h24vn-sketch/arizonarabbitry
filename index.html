@@ -11354,7 +11354,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     if(!/^(ArrowLeft|ArrowRight|Home|End)$/.test(event.key))return;
     var button=event.target.closest&&event.target.closest('[data-breed-choice]');if(!button)return;
     var at=buttons.indexOf(button),next=event.key==='Home'?0:event.key==='End'?buttons.length-1:(at+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
-    event.preventDefault();event.stopPropagation();choose(buttons[next]);buttons[next].focus();
+    event.preventDefault();event.stopPropagation();if(document.documentElement.classList.contains('gone-on')||document.documentElement.classList.contains('week-on'))buttons[next].click();else choose(buttons[next]);buttons[next].focus();
   });
   if(window.MutationObserver)new MutationObserver(function(){paint(false);}).observe(rail,{childList:true});
   paint(false);
@@ -11393,7 +11393,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   view.addEventListener('click',function(ev){ var b=ev.target.closest&&ev.target.closest('.gone-mh'); if(!b) return; var s=b.parentNode, o=!s.classList.contains('open'); s.classList.toggle('open',o); b.setAttribute('aria-expanded',o?'true':'false'); b.querySelector('.gone-more').textContent=o?(ES?'Fotos':'Photos'):(ES?'Lista':'List'); });
   function set(on){ btn.setAttribute('aria-pressed',on?'true':'false'); view.hidden=!on; H.classList.toggle('gone-on',on);
     if(on){ [].forEach.call(document.querySelectorAll('#rabbitBreedFilters [data-breed-choice]'),function(b){ b.setAttribute('aria-pressed','false'); }); } }
-  btn.addEventListener('click',function(){ var on=btn.getAttribute('aria-pressed')!=='true'; set(on); if(!on){ var all=document.querySelector('#rabbitBreedFilters [data-breed-choice="all"]'); if(all) all.click(); } });
+  btn.addEventListener('click',function(){ var on=btn.getAttribute('aria-pressed')!=='true'; set(on); if(!on){ var rail=document.getElementById('rail'), prior=rail&&rail.getAttribute('data-breed-filter'), restore=document.querySelector('#rabbitBreedFilters [data-breed-choice="'+(/^(lop|dwarf)$/.test(prior)?prior:'all')+'"]'); if(restore) restore.click(); } });
   var bf=document.getElementById('rabbitBreedFilters'); if(bf) bf.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('[data-breed-choice]')) set(false); },true);
 })();
 </script>
@@ -11495,7 +11495,7 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
       if(on){ [].forEach.call(D.querySelectorAll('#rabbitBreedFilters [data-breed-choice]'),function(b){ b.setAttribute('aria-pressed','false'); }); } }
     s.addEventListener('click',function(){ var on=s.getAttribute('aria-pressed')!=='true';
       if(on&&gb&&gb.getAttribute('aria-pressed')==='true') gb.click();
-      set(on); if(!on){ var all=D.querySelector('#rabbitBreedFilters [data-breed-choice="all"]'); if(all) all.click(); } });
+      set(on); if(!on){ var rail=D.getElementById('rail'), prior=rail&&rail.getAttribute('data-breed-filter'), restore=D.querySelector('#rabbitBreedFilters [data-breed-choice="'+(/^(lop|dwarf)$/.test(prior)?prior:'all')+'"]'); if(restore) restore.click(); } });
     if(gb) gb.addEventListener('click',function(){ if(s.getAttribute('aria-pressed')==='true') set(false); },true);
     var bf=D.getElementById('rabbitBreedFilters'); if(bf) bf.addEventListener('click',function(ev){ if(ev.target.closest&&ev.target.closest('[data-breed-choice]')) set(false); },true);
   }
