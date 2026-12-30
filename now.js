@@ -472,8 +472,11 @@ if(!same) b.innerHTML=(fp?'<picture style="display:contents"><source type="image
     }
     };
     buttons();
-    var wait=(r.status==='available'&&r.opensAt)?Date.parse(r.opensAt)-Date.now():0;
-    if(wait>0&&wait<2e9) setTimeout(function(){ try{ rabbitPage(); buttons(); }catch(e){} },wait+400);   /* (29 Dec 2026) its hour comes while the page is open */
+    /* (29 and 30 Dec 2026) an hour of this rabbit comes while the page is open, awake or asleep: its opening, the end of "one per customer", the day the 20% for a second one starts. The timer and every way back to the page ask how many have passed; the page is written again only when that number has changed */
+    var hours=r.status!=='available'?[]:[Date.parse(r.opensAt||''),Date.parse(r.onePerUntil||''),r.pairOffFrom?Date.parse(r.pairOffFrom):r.opensAt?Date.parse(r.opensAt)+7*864e5:NaN].filter(function(x){ return x>0; }), alarm=0, passed=-1;
+    function turn(){ clearTimeout(alarm); var now=Date.now(), next=0, k=0; hours.forEach(function(x){ if(x<=now) k++; else if(!next||x<next) next=x; });
+      if(next) alarm=setTimeout(turn,Math.min(next-now+400,36e5)); if(passed>=0&&k!==passed) try{ rabbitPage(); buttons(); }catch(e){} passed=k; }
+    if(hours.length){ turn(); window.addEventListener('pageshow',turn); window.addEventListener('focus',turn); D.addEventListener('visibilitychange',function(){ if(!D.hidden) turn(); }); }
     /* (379) the request sheet is on the front page: the tap is answered at once, and Back finds the button as it was */
     var opening=0;
     function asWas(){ clearTimeout(opening); [].forEach.call(main.querySelectorAll('.go2 a[data-says]'),function(x){ x.textContent=x.getAttribute('data-says'); x.removeAttribute('data-says'); }); }
@@ -608,7 +611,10 @@ if(!same) b.innerHTML=(fp?'<picture style="display:contents"><source type="image
           (!x.opensAt||Date.parse(x.opensAt)<=now);
       }).map(function(id){return [id,unique[id].name];});
     }
+    var alarm=0;
     function refresh(){
+      clearTimeout(alarm); var now=Date.now(), soon=0; R.forEach(function(x){ if(!x||x.status!=='available'||ids.indexOf(slug(x))<0) return; var at=Date.parse(x.opensAt||''); if(at>now&&(!soon||at<soon)) soon=at; });
+      if(soon) alarm=setTimeout(refresh,Math.min(soon-now+400,36e5));   /* (30 Dec 2026) the next opening in this litter, for a page that stays open */
       var rows=eligible(), sig=JSON.stringify(rows);
       if(sig===last) return;
       last=sig;
@@ -661,6 +667,7 @@ if(!same) b.innerHTML=(fp?'<picture style="display:contents"><source type="image
       }
     });
     window.addEventListener('pageshow',refresh);
+    window.addEventListener('focus',refresh);
     D.addEventListener('visibilitychange',function(){if(!D.hidden)refresh();});
   }
   try{otherKits();}catch(e){}

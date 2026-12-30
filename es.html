@@ -9452,6 +9452,8 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       if(vDeal){ vDeal.innerHTML=dealHTML(r,true); vDeal.hidden=!vDeal.innerHTML; }
       if(vHist){ vHist.innerHTML=histHTML(r); vHist.hidden=!vHist.innerHTML; }
       if(vNote) vNote.innerHTML=nameLinkHTML(r.note||'',r.name);
+      if(vPair&&!vPair.hidden){ vPair.innerHTML=pairHTML(r)||stillHTML(r); vPair.hidden=!vPair.innerHTML;   /* (30 Dec 2026) what two together cost, in the same words as when the listing was opened */
+        if(pair) [].forEach.call(vPair.querySelectorAll('.pairmates,.pairbuy a[href$="~pick"]'),function(x){ (x.closest('.pairbuy')||x).hidden=true; }); pcRestore(r); }
       pairNotes(r); payFill(r);
     }
     window.arViewerLaunchSync=function(){ try{
@@ -9470,7 +9472,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
         var foot=vCta.parentNode, cover=foot.querySelector('.lkcover');
         if(cover) cover.remove(); foot.classList.remove('bget-locked');
       }
-      if(lrCh&&[r,vWith,vConfirm].some(function(x){ return x&&x.dealOn==='2026-12-23'; })) lrPrices(r);
+      if(lrCh) lrPrices(r);
     }catch(e){} };   /* (Stage LR) the open listing at a launch moment */
     function paintCalm(r){
       var avail=(r.status==='available'), p=+priceOf(r);
