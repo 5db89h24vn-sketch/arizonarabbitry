@@ -525,7 +525,7 @@ html[data-look="dim"] .moon{display:none}
 })();
 </script>
 <script src="/rabbits.js?v=2572bd1a" defer></script>
-<script src="/now.js?v=f1e307c2" defer></script>
+<script src="/now.js?v=d6cb46fb" defer></script>
 <script id="ready-label">
 (function(){
   var list=document.getElementById('ready'),head=document.getElementById('ready-h');
@@ -543,8 +543,8 @@ html[data-look="dim"] .moon{display:none}
 })();
 </script>
 <script>
-/* 391. Read the sections after now.js has applied current status and price. */
-document.addEventListener('DOMContentLoaded',function(){
+/* 391. Read the sections after now.js has applied current status and price; again when it has counted again (an opening's hour, waking). */
+function see391(){
   var rules=window.ARNow, es=document.documentElement.lang==='es';
   if(!rules||typeof RABBITS==='undefined'||!Array.isArray(RABBITS)||!RABBITS.length) return;
   var groups={'Holland Lop':'hl','Netherland Dwarf':'nd','Holland Lop cross':'x','Netherland Dwarf cross':'x'};
@@ -557,7 +557,7 @@ document.addEventListener('DOMContentLoaded',function(){
   }
   [].forEach.call(document.querySelectorAll('.cmp td [data-now="range"]'),function(price){
     var k=price.dataset.kind, group=open[k], sec=document.getElementById('ready-'+k);
-    if(!group||!sec||!sec.querySelector('h3')||price.parentNode.querySelector('a')) return;
+    if(!group||!sec||!sec.querySelector('h3')||price.parentNode.querySelector('a:not(.see391)')) return;
     var entries=sec.querySelectorAll('ul.rbs a.rb'), n=entries.length;
     if(group.length!==n) return;
     if(n){
@@ -581,9 +581,11 @@ document.addEventListener('DOMContentLoaded',function(){
     link.textContent=!n?(es?'Ver camada':'Next litter'):n===1?(es?'Ver 1':'See 1'):(es?'Ver los ':'See the ')+n;
     link.setAttribute('aria-label',link.textContent+' · '+sec.querySelector('h3').textContent);
     sec.tabIndex=-1;
+    var was=price.parentNode.querySelector('.see391'); if(was){ if(was.textContent===link.textContent) return; was.remove(); }
     price.parentNode.appendChild(link);
   });
-});
+}
+document.addEventListener('DOMContentLoaded',see391); document.addEventListener('az:guide',see391);
 </script>
 <script src="trail.js?v=cf6163b3" defer></script>
 <script defer src="/way.js?v=3abd46ec"></script>

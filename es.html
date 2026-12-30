@@ -11466,6 +11466,10 @@ html[lang=es] .soonbar:not([hidden]) ~ #top .hero-cta .btn-ghost,html[lang=es] .
 @media (orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:839px){
 .soonbar:not([hidden]) ~ #top .hero-img{height:clamp(132px,calc(100svh - 237px),180px)}
 }</style>
+<style id="parents-fit">/* (30 Dec 2026) a parent's name stays in its own box */
+.viewer-parents{flex-wrap:wrap}
+.viewer-parents>.parent{min-width:max-content;max-width:100%}
+@media (max-width:389px){.viewer-parents>.parent{gap:6px;padding:5px 6px 5px 4px}.viewer-parents>.parent img{width:36px;height:36px}.viewer-parents>a.parent::before{left:3px;top:27px}}</style>
 <style id="corner-narrow">@media(max-width:359px){.corner-up.say .words{max-width:0;margin-left:0;opacity:0}}</style>
 <style id="ped-rows">
 
