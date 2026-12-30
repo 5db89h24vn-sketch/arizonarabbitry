@@ -72,6 +72,14 @@
     else if(full)return dress(li,a,pic,copy,r,addr);
     a.appendChild(pic);a.appendChild(copy);li.appendChild(a);return li;
   }
+  /* (Site Idea 340, 30 Dec 2026) None of the breed for sale: its next litter stands right there, the row from Coming litters. It goes when one is for sale or has its hour. */
+  function next(sec,on){
+    var old=sec.querySelector('.breed-next');if(old)old.remove();
+    var rows=on?[].slice.call(D.querySelectorAll('#coming .rows a[href*="litters#L"]')):[];if(!rows.length)return;
+    rows.sort(function(a,b){return a.hash<b.hash?-1:1;});
+    var ul=elem('ul','rows breed-next'),li=elem('li'),say=sec.querySelector('[data-breed-summary]');
+    li.appendChild(rows[0].cloneNode(true));ul.appendChild(li);say.textContent=words.none+' '+(es?'La pr\u00f3xima\u00a0camada:':'The next\u00a0litter:');say.after(ul);
+  }
   function paint(){
     var records=RABBITS.filter(function(r){return r&&(catalog||r.breed===data.breed||r.breed===data.breed+' cross')&&available(r)&&data.photos[rules.slug(r)];});
     var sig=JSON.stringify(records.map(function(r){return [rules.slug(r),r.name,r.breed,kindText(r),rules.priceOf(r),locked(r),r.opensAt].concat(full?[was(r),onSale(r),isNew(r),r.colour,frames(r).n]:[]);}));
@@ -83,6 +91,7 @@
       var prices=ready.map(rules.priceOf),summary=words.none;
       if(prices.length){var lo=Math.min.apply(null,prices),hi=Math.max.apply(null,prices);summary=(ready.length===1&&words.count1?words.count1:words.count.replace('%d',ready.length))+' · $'+lo+(lo!==hi?words.to+'$'+hi:'');}
       sec.querySelector('[data-breed-summary]').textContent=summary;
+      next(sec,!catalog&&breed===data.breed&&!prices.length&&!future.length);
       [[sec.querySelector('[data-breed-ready]'),ready,false],[sec.querySelector('[data-breed-future]'),future,true]].forEach(function(row){
         row[0].replaceChildren.apply(row[0],row[1].map(function(r){return card(r,row[2]);}));
       });
