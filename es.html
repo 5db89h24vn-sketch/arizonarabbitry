@@ -4508,12 +4508,16 @@ a.parent::before{left:4px;top:31px}
     }
     var STAGE_RM=null; function stageReady(born){ if(STAGE_RM===null){ try{ STAGE_RM=JSON.parse(document.getElementById('readyModel').textContent).litters||{}; }catch(e){ STAGE_RM={}; } } return STAGE_RM[born]||null; }
     function stageToday(){ try{ return new Intl.DateTimeFormat('en-CA',{timeZone:'America/Phoenix',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()); }catch(e){ return new Date().toISOString().slice(0,10); } }
+    function saleAt(k){ var t=Math.min.apply(null,k.map(function(r){ return Date.parse(r.opensAt); })), d=new Date(t-7*36e5), q=new Date(Date.now()-7*36e5), es=document.documentElement.lang==='es', N='\u00a0', h=d.getUTCHours(), m=d.getUTCMinutes(), on=d.toISOString().slice(0,10)===q.toISOString().slice(0,10);   /* (29 Dec 2026) the hour not come yet, in the words of an opening; Arizona time */
+      var day=d.getUTCDate()+N+(es?['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[d.getUTCMonth()], hr=((h%12)||12)+(m?':'+(m<10?'0':'')+m:'')+N+(es?((h<12?'a.':'p.')+N+'m.'):(h<12?'AM':'PM'));
+      return (es?'A'+N+'la'+N+'venta'+(on?'':N+'el'):'On'+N+'sale')+' '+(on?(es?'hoy':'today'):day)+','+N+hr; }
     function litState(l){
       if(l.never||typeof RABBITS==='undefined'||!Array.isArray(RABBITS)) return null;
       var kits=RABBITS.filter(function(r){ return r&&r.dob===l.born; });
       if(kits.length){
-        var n=kits.filter(function(r){ return r.status==='available'; }).length;
+        var av=kits.filter(function(r){ return r.status==='available'; }), n=av.filter(function(r){ return !(Date.parse(r.opensAt||'')>Date.now()); }).length;
         if(n) return {cls:'open', text:n+' available'};
+        if(av.length) return {cls:'soon', text:saleAt(av)};
         return {cls:'hold', text:kits.some(function(r){ return r.status==='kept'; })?'None for sale':(kits.some(function(r){ return r.status==='reserved'; })?'All reserved':'All went home')};
       }
       var c=litterCount(l), es=document.documentElement.lang==='es', NBs='\u00a0', rd=stageReady(l.born);

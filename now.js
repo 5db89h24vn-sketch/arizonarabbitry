@@ -78,6 +78,14 @@
         go.innerHTML=esc(ES?'Ver su anuncio para reservar':'See '+r.name+'’s listing to reserve or buy')+chev;
         if(sub) sub.textContent=ES?'Fotos y video, el pago en partes y la entrega gratis en'+NB+'Arizona.':'Photos and video, payment plans and free delivery in'+NB+'Arizona.';
       }
+      /* (29 Dec 2026) up before its hour: the tag and the line under the button say it, in the words of the card and the listing; at the hour the page reads as any other */
+      var at=/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(String(r.opensAt||''));
+      if(at&&Date.parse(r.opensAt)>Date.now()){
+        var on=todayISO()===at[1]+'-'+at[2]+'-'+at[3], h=+at[4], dd=(+at[3])+NB+MON[+at[2]-1], hr=((h%12)||12)+(at[5]==='00'?'':':'+at[5])+NB+(ES?((h<12?'a.':'p.')+NB+'m.'):(h<12?'AM':'PM'));
+        st.querySelector('.badge').textContent=(on?(ES?'Hoy':'Today'):dd)+NB+hr;
+        if(sub){ if(!sub.hasAttribute('data-was')) sub.setAttribute('data-was',sub.textContent);
+          sub.textContent=ES?('Reservar y Comprar se abren '+(on?'hoy':'el'+NB+dd)+' a '+(h%12===1?'la':'las')+NB+hr):('Reserve and Buy open '+(on?'today':'on'+NB+dd)+' at'+NB+hr+'.'); }
+      } else if(sub&&sub.hasAttribute('data-was')){ sub.textContent=sub.getAttribute('data-was'); sub.removeAttribute('data-was'); }
     } else if(want!==had||want==='hold'){
       var text=(want==='hold')?(ES?'Reservado':'Reserved')
               :(s==='kept')?(ES?'Se queda aquí':'Stays here')
@@ -103,7 +111,7 @@
   /* ---- Which rabbit ---- */
   function which(){
     var ready=D.getElementById('ready'), fit=D.getElementById('fit'); if(!ready||!fit) return;
-    var K={};
+    var K={}, soon=0;
     [].forEach.call(ready.querySelectorAll('section.kind'),function(sec){
       var kind=String(sec.id||'').replace(/^ready-/,''), prices=[], known=false;
       [].slice.call(sec.querySelectorAll('ul.rbs')).forEach(function(ul){
@@ -112,6 +120,7 @@
           if(!r){ var t=/\$(\d+)/.exec(a.textContent||''); if(t) prices.push(+t[1]); return; }     /* not in the records: counted as written */
           known=true;
           if(r.status!=='available'){ var li=a.closest('li'); if(li&&li.parentNode) li.parentNode.removeChild(li); return; }
+          var at=Date.parse(r.opensAt||''), row=a.closest('li'); if(row) row.hidden=at>Date.now(); if(at>Date.now()){ soon=Math.min(soon||at,at); return; }   /* (29 Dec 2026) its hour has not come: its row waits, hidden, and it is in no count */
           var sm=a.querySelector('small'); if(sm) sm.textContent='$'+priceOf(r);
           prices.push(priceOf(r));
         });
@@ -131,12 +140,13 @@
         var what=el.getAttribute('data-now');
         el.textContent=(what==='count')?w.count:(what==='range')?w.range:w.both;
         if(what==='count'&&w.none){ var b=el.closest('a.btn'); if(b) b.hidden=true; }
-        if(what==='count-range'&&w.none){ var k=el.closest('a.kbl'); if(k){ k.removeAttribute('href'); k.classList.add('none'); } }   /* (24 Dec 2026, Site Ideas 303) a kind with none left is not a link */
+        if(what==='count-range'){ var k=el.closest('a.kbl'); if(k&&w.none){ k.removeAttribute('href'); k.classList.add('none'); } else if(k&&!k.hasAttribute('href')){ k.setAttribute('href','#ready-'+el.getAttribute('data-kind')); k.classList.remove('none'); } }   /* (24 Dec 2026, Site Ideas 303) a kind with none left is not a link; it is one again when its first opens */
       });
     }
     fill(D);
     var out=D.getElementById('fitAns');
-    if(out) fit.addEventListener('change',function(){ fill(out); });   /* the page redraws its answer on a change; this runs after it */
+    if(out){ if(!fit.__now) fit.addEventListener('change',function(){ fit.__now(out); }); fit.__now=fill; }   /* the page redraws its answer on a change; this runs after it */
+    if(soon&&soon-Date.now()<2e9) setTimeout(function(){ try{ which(); }catch(e){} },soon-Date.now()+400);
   }
 
 
@@ -392,6 +402,7 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
       sharedStamp(fig,row,bar,shots);
     }
     /* 228: the two buttons, and a row to the full listing */
+    var buttons=function(){
     var opens=r.opensAt&&Date.parse(r.opensAt)>Date.now();
     var go=main.querySelector('a.go');
     if(r.status==='available'&&!opens&&go&&!main.querySelector('.go2')){
@@ -403,6 +414,10 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
       var rows=main.querySelector('ul.rows');
       if(rows){ var li=D.createElement('li'); li.innerHTML='<a href="'+HOME+'#r-'+escA(a)+'"><span><b>'+(ES?'El anuncio completo':'The full listing')+'</b><small>'+(ES?'Todas las fotos y el video, el historial de precios, los pagos':'Every photo and the clip, the price history, payment plans')+'</small></span>'+chev+'</a>'; rows.insertBefore(li,rows.firstChild); }
     }
+    };
+    buttons();
+    var wait=(r.status==='available'&&r.opensAt)?Date.parse(r.opensAt)-Date.now():0;
+    if(wait>0&&wait<2e9) setTimeout(function(){ try{ rabbitPage(); buttons(); }catch(e){} },wait+400);   /* (29 Dec 2026) its hour comes while the page is open */
     /* 227: who is still here. (Site Idea 426, 29 Dec 2026) Littermates also on the page of a rabbit that is reserved, staying, or sold and still here; the row of others of its
        kind stays with the rabbits that went home. */
     if(r.status!=='available'&&!main.querySelector('.still')){

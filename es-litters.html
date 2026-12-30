@@ -3046,13 +3046,17 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   try{
     var LCW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,
              uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,once:11,doce:12};
+    function saleAt(k){ var t=Math.min.apply(null,k.map(function(r){ return Date.parse(r.opensAt); })), d=new Date(t-7*36e5), q=new Date(Date.now()-7*36e5), es=document.documentElement.lang==='es', N='\u00a0', h=d.getUTCHours(), m=d.getUTCMinutes(), on=d.toISOString().slice(0,10)===q.toISOString().slice(0,10);   /* (29 Dec 2026) the hour not come yet, in the words of an opening; Arizona time */
+      var day=d.getUTCDate()+N+(es?['ene','feb','mar','abr','may','jun','jul','ago','sept','oct','nov','dic']:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'])[d.getUTCMonth()], hr=((h%12)||12)+(m?':'+(m<10?'0':'')+m:'')+N+(es?((h<12?'a.':'p.')+N+'m.'):(h<12?'AM':'PM'));
+      return (es?'A'+N+'la'+N+'venta'+(on?'':N+'el'):'On'+N+'sale')+' '+(on?(es?'hoy':'today'):day)+','+N+hr; }
+    function litStates(){
     [].slice.call(document.querySelectorAll('article.litter[id]')).forEach(function(a){
       var born=a.id.slice(1); if(!/^\d{4}-\d{2}-\d{2}$/.test(born)) return;
       if(a.querySelector('[data-kits="never-listed"],[data-kits="none-raised"]')) return;
       var body=a.querySelector('.litter-body'); if(!body) return;
       var kits=RABBITS.filter(function(r){ return r&&r.dob===born; }), cls, text;
-      if(kits.length){ var n=kits.filter(function(r){ return r.status==='available'; }).length, kp=kits.some(function(r){ return r.status==='kept'; });
-        cls=n?'open':'hold'; text=n?n+' available':(kp?'None for sale':(kits.some(function(r){ return r.status==='reserved'; })?'All reserved':'All went home')); }   /* (6 Dec 2026) reserved only while one is waiting to be picked up */
+      if(kits.length){ var av=kits.filter(function(r){ return r.status==='available'; }), n=av.filter(function(r){ return !(Date.parse(r.opensAt||'')>Date.now()); }).length, soon=!n&&av.length, kp=kits.some(function(r){ return r.status==='kept'; });
+        cls=n?'open':(soon?'soon':'hold'); text=n?n+' available':soon?saleAt(av):(kp?'None for sale':(kits.some(function(r){ return r.status==='reserved'; })?'All reserved':'All went home')); }   /* (6 Dec 2026) reserved only while one is waiting to be picked up */
       else{ var h=((a.querySelector('h2')||{}).textContent||'').replace(/\s+/g,' ').trim(),
           m=/\b(\w+) alive\b/i.exec(h)||/\bvive[n]? (\w+)/i.exec(h)||/\b(\w+) (?:estaban )?vivos?\b/i.exec(h)||/\b(\w+) raised\b/i.exec(h)||/^(\w+) born\b/i.exec(h)||/\bsobrevivieron (\w+)/i.exec(h)||/^Nacieron (\w+)/i.exec(h);
         var w=m?m[1].toLowerCase():'', c=/^\d+$/.test(w)?+w:(LCW[w]||0), esL=document.documentElement.lang==='es'; cls='wait';
@@ -3060,9 +3064,17 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       if(cls!=='wait') [].forEach.call(document.querySelectorAll('a.tile[href="#'+a.id+'"] .tile-state'),function(t){ t.className='tile-state lit-state '+cls; t.textContent=text; });
       var at=body.querySelector(':scope > .litter-line:not(:empty)')||body.querySelector(':scope > .litter-age:not([hidden])')||body.querySelector(':scope > time');
       if(!at) return;
+      var was=body.querySelector(':scope > .lit-state'); if(was){ was.className='lit-state '+cls; was.textContent=text; return; }
       var s=document.createElement('span'); s.className='lit-state '+cls; s.textContent=text;
       at.parentNode.insertBefore(s, at.nextSibling); at.parentNode.insertBefore(document.createTextNode(' '), s);
     });
+    }
+    litStates();
+    /* (30 Dec 2026, found by Codex) a page that stays open says the new thing at the hour, at the midnight before it, and when the phone wakes after it */
+    (function(){ var T=[], c=0; RABBITS.forEach(function(r){ var x=r&&r.status==='available'?Date.parse(r.opensAt||''):0; if(x>Date.now()&&T.indexOf(x)<0) T.push(x); }); if(!T.length) return;
+      T.slice().forEach(function(x){ var m=Math.floor((x-7*36e5)/864e5)*864e5+7*36e5; if(m>Date.now()&&T.indexOf(m)<0) T.push(m); }); T.sort(function(a,b){ return a-b; });
+      function due(){ var n=Date.now(), had=T.length; while(T.length&&T[0]<=n) T.shift(); if(T.length<had){ litStates(); if(window.litOrgApply) window.litOrgApply(); } clearTimeout(c); if(T.length) c=setTimeout(due,Math.min(T[0]-n+250,36e5)); }
+      due(); document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') due(); }); window.addEventListener('pageshow',due); window.addEventListener('focus',due); })();
   }catch(e){}
   try{
     var FMN=['January','February','March','April','May','June','July','August',
