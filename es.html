@@ -2221,18 +2221,19 @@ a.parent::before{left:4px;top:31px}
 
           <p><b>Un depósito de $50 reserva un conejo y se descuenta del precio.</b> Le doy un recibo, y ese conejo es suyo hasta que se lo lleve. Reservar un segundo con precio de pareja funciona <a class="litterlink" href="#faq-pair">un poco distinto</a>.</p>
           <p><b>Las reservas abren el día en que se publica el conejo.</b> Publico un conejo cuando ya está fotografiado y he comprobado que está sano.</p>
-          <p><b>¿Cambia de opinión antes de llevárselo? Los $50 pasan a otro conejo.</b> O a la próxima camada. No se reembolsan, porque reservar un conejo significa decirles que no a otras personas.</p>
+          <div class="ifc" data-show="mind" role="group" aria-labelledby="ifcH"><p id="ifcH"><b>Si cambian los planes:</b></p><button type="button" data-to="mind" aria-pressed="true">Cambio de opinión</button><button type="button" data-to="switch" aria-pressed="false">Quiero otro</button><button type="button" data-to="back" aria-pressed="false">Usted cancela o se enferma</button><button type="button" data-to="coat" aria-pressed="false">Cambia de color</button></div>
+          <p data-if="mind"><b>¿Cambia de opinión antes de llevárselo? Los $50 pasan a otro conejo.</b> O a la próxima camada. No se reembolsan, porque reservar un conejo significa decirles que no a otras personas.</p>
 
-          <p><b>¿Cambia de opinión el día que se lo lleva? Los $50 no se devuelven.</b> Solo se devuelven por una razón que sea culpa mía, según los hechos.</p>
+          <p data-if="mind"><b>¿Cambia de opinión el día que se lo lleva? Los $50 no se devuelven.</b> Solo se devuelven por una razón que sea culpa mía, según los hechos.</p>
           
-          <p><b>Su primer cambio a otro conejo es gratis, uno por persona, aunque se lleve dos.</b> Después, cada cambio cuesta $25, la mitad del depósito. Cada cambio después del primero devuelve un conejo a la lista semanas después.</p>
-          <p><b>Tres cosas le devuelven los $50, sin discusión:</b></p>
-          <ul>
+          <p data-if="switch"><b>Su primer cambio a otro conejo es gratis, uno por persona, aunque se lleve dos.</b> Después, cada cambio cuesta $25, la mitad del depósito. Cada cambio después del primero devuelve un conejo a la lista semanas después.</p>
+          <p data-if="back"><b>Tres cosas le devuelven los $50, sin discusión:</b></p>
+          <ul data-if="back">
             <li>El conejo se enferma o no sobrevive mientras sigue a mi cuidado.</li>
             <li>Yo soy quien cancela, por cualquier razón.</li>
             <li><b>El conejo no es lo que le dije.</b> Sexo equivocado, un color claramente distinto al del anuncio, no es el conejo que reservó, o no pasa la revisión de salud el día que se lo lleva.</li>
           </ul>
-          <p><b>Los cambios normales al crecer no le devuelven los $50.</b> El color y las marcas todavía pueden cambiar mientras un bebé crece. Le diré qué ya es seguro cuando reserve, y recibirá fotos todo el tiempo.</p>
+          <p data-if="coat"><b>Los cambios normales al crecer no le devuelven los $50.</b> El color y las marcas todavía pueden cambiar mientras un bebé crece. Le diré qué ya es seguro cuando reserve, y recibirá fotos todo el tiempo.</p>
         </div>
       </details>
       <details id="faq-pay">
@@ -8877,7 +8878,7 @@ a.parent::before{left:4px;top:31px}
         var left=words.filter(function(w){ return !has(q0,w); }), pick=S.filter(function(s){ return s.length<=170&&/[.!?…:]["”’)]?$/.test(s)&&left.every(function(w){ return has(s,w); }); })[0]; if(!pick) return;
         y=document.createElement('span'); y.className='faq-why'; pick.split(/([^A-Za-zÀ-ÿ0-9]+)/).forEach(function(k){ var f=fold(k).replace(/[^a-z0-9]+/g,''), on=f&&words.some(function(w){ return f.indexOf(w.split(' ')[0])===0; }); if(on){ var m=document.createElement('mark'); m.textContent=k; y.appendChild(m); } else y.appendChild(document.createTextNode(k)); }); sm.appendChild(y); }
       topics.forEach(function(t){ [].slice.call(t.children).forEach(function(d){ if(d.tagName==='DETAILS') rows.push({t:t,d:d,x:''}); }); });
-      function read(){ rows.forEach(function(r){ var c=r.d.cloneNode(true); [].slice.call(c.querySelectorAll('.faq-share,script,style,template')).forEach(function(e){ e.parentNode.removeChild(e); }); r.x=' '+fold(c.textContent).replace(/[^a-z0-9]+/g,' '); }); }
+      function read(){ rows.forEach(function(r){ var c=r.d.cloneNode(true); [].slice.call(c.querySelectorAll('.faq-share,.ifc,script,style,template')).forEach(function(e){ e.parentNode.removeChild(e); }); r.x=' '+fold(c.textContent).replace(/[^a-z0-9]+/g,' '); }); }
       /* (24 Dec 2026, Site Ideas 305) how many answers match, at the end of the field; said once, when typing pauses. None has its own line below. */
       var nEl=document.getElementById('faqN'), nSay=document.getElementById('faqNSay'), nT=0;
       function tally(n,told){ if(!nEl) return; clearTimeout(nT); nEl.hidden=!n; if(nSay) nSay.textContent=''; if(!n) return;
@@ -11470,6 +11471,16 @@ html[lang=es] .soonbar:not([hidden]) ~ #top .hero-cta .btn-ghost,html[lang=es] .
 .viewer-parents{flex-wrap:wrap}
 .viewer-parents>.parent{min-width:max-content;max-width:100%}
 @media (max-width:389px){.viewer-parents>.parent{gap:6px;padding:5px 6px 5px 4px}.viewer-parents>.parent img{width:36px;height:36px}.viewer-parents>a.parent::before{left:3px;top:27px}}</style>
+<style id="ifc-99">/* (30 Dec 2026, Site Idea 99) the deposit answer: the rule for each case, one at a time */
+.ifc{display:flex;flex-wrap:wrap;gap:8px 7px;margin-top:15px}.faq .ifc>p{flex:0 0 100%;margin:0 0 1px}
+.ifc button{position:relative;display:inline-flex;align-items:center;min-height:36px;margin:0;padding:6px 13px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s,border-color .18s,color .18s}
+.ifc button::after{content:"";position:absolute;inset:-5px -3px}
+.ifc button[aria-pressed="true"]{border-color:var(--brick);background:var(--brick-tint);color:var(--brick-dk)}
+.ifc button:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
+.ifc~[data-if]{display:none}.ifc[data-show="mind"]~[data-if="mind"],.ifc[data-show="switch"]~[data-if="switch"],.ifc[data-show="back"]~[data-if="back"],.ifc[data-show="coat"]~[data-if="coat"]{display:block}.ifc[data-show="back"]~ul[data-if="back"]{display:grid}
+.faq .faq-body>.ifc~[data-if]{margin-top:13px}.faq .faq-body>.ifc+[data-if="mind"],.faq .faq-body>.ifc[data-show="switch"]~[data-if="switch"],.faq .faq-body>.ifc[data-show="back"]~p[data-if="back"],.faq .faq-body>.ifc[data-show="coat"]~[data-if="coat"]{margin-top:16px}
+@media(max-width:359px){.ifc{gap:8px 6px}.ifc button{padding:6px 10px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.ifc button{transition:none}}@media print{.ifc{display:none}.ifc~[data-if]{display:block!important}}</style>
 <style id="corner-narrow">@media(max-width:359px){.corner-up.say .words{max-width:0;margin-left:0;opacity:0}}</style>
 <style id="ped-rows">
 
@@ -12237,5 +12248,12 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   build(); hash();
 })();
 </script>
+<script id="ifc-99-js">(function(){ var g=document.querySelector('#faq-deposit .ifc'); if(!g) return; var body=g.parentNode, d=body.parentNode, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  function show(k,soft){ if(!k||g.getAttribute('data-show')===k) return; var h=body.offsetHeight; g.setAttribute('data-show',k); [].forEach.call(g.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-to')===k?'true':'false'); });
+    if(!soft||calm&&calm.matches||!body.animate) return; body.animate([{height:h+'px',overflow:'hidden'},{height:body.offsetHeight+'px',overflow:'hidden'}],{duration:230,easing:'cubic-bezier(.3,.7,.2,1)'});
+    [].forEach.call(body.querySelectorAll('[data-if="'+k+'"]'),function(e){ e.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'}); }); }
+  g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) show(b.getAttribute('data-to'),true); });
+  d.addEventListener('toggle',function(){ if(!d.open) return; var y=d.querySelector('summary .faq-why'), T=function(e){ return e.textContent.replace(/\s+/g,' ').trim(); }, s=y?T(y):''; if(!s) return; var hit=[].filter.call(body.querySelectorAll('[data-if]'),function(e){ return T(e).indexOf(s)>=0; })[0]; if(hit) show(hit.getAttribute('data-if')); });   /* opened from the search: the choice that holds the sentence found */
+})();</script>
 </body>
 </html>

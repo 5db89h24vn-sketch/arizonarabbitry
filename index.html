@@ -2049,20 +2049,21 @@ a.parent::before{left:4px;top:31px}
           <a class="litterlink" href="#faq-pair">a little differently</a>.</p>
           <p><b>Reservations open the day a rabbit is listed.</b> I list a rabbit once it's
           photographed and I've checked it's in good health.</p>
-          <p><b>Change your mind before pickup? The $50 moves to another rabbit.</b> Or to the next litter. It isn't refunded, because reserving a rabbit means turning other people away.</p>
+          <div class="ifc" data-show="mind" role="group" aria-labelledby="ifcH"><p id="ifcH"><b>If plans change:</b></p><button type="button" data-to="mind" aria-pressed="true">I change my mind</button><button type="button" data-to="switch" aria-pressed="false">I want another one</button><button type="button" data-to="back" aria-pressed="false">You cancel, or it gets ill</button><button type="button" data-to="coat" aria-pressed="false">Its color changes</button></div>
+          <p data-if="mind"><b>Change your mind before pickup? The $50 moves to another rabbit.</b> Or to the next litter. It isn't refunded, because reserving a rabbit means turning other people away.</p>
 
-          <p><b>Change your mind at pickup? The $50 isn't refunded.</b> It comes back only for a reason that's my fault, judged on the facts.</p>
+          <p data-if="mind"><b>Change your mind at pickup? The $50 isn't refunded.</b> It comes back only for a reason that's my fault, judged on the facts.</p>
           
-          <p><b>Your first switch to another rabbit is free, one per person, even if you take two.</b> After that, each switch is $25, half the deposit. Each one after the first puts a rabbit back on the list weeks late.</p>
-          <p><b>Three things get the $50 back, no argument:</b></p>
-          <ul>
+          <p data-if="switch"><b>Your first switch to another rabbit is free, one per person, even if you take two.</b> After that, each switch is $25, half the deposit. Each one after the first puts a rabbit back on the list weeks late.</p>
+          <p data-if="back"><b>Three things get the $50 back, no argument:</b></p>
+          <ul data-if="back">
             <li>The rabbit gets ill or doesn't make it while still in my care.</li>
             <li>I'm the one who cancels, for any reason.</li>
             <li><b>The rabbit isn't what I told you it was.</b> Wrong sex, a color clearly
             different from the listing, not the rabbit you reserved, or it fails the health
             check at pickup.</li>
           </ul>
-          <p><b>Normal changes as it grows don't get the $50 back.</b> Color and markings can still shift
+          <p data-if="coat"><b>Normal changes as it grows don't get the $50 back.</b> Color and markings can still shift
           as a baby grows. I'll say what's certain when you reserve, and you'll get photos the
           whole way.</p>
         </div>
@@ -8830,7 +8831,7 @@ a.parent::before{left:4px;top:31px}
         var left=words.filter(function(w){ return !has(q0,w); }), pick=S.filter(function(s){ return s.length<=170&&/[.!?…:]["”’)]?$/.test(s)&&left.every(function(w){ return has(s,w); }); })[0]; if(!pick) return;
         y=document.createElement('span'); y.className='faq-why'; pick.split(/([^A-Za-zÀ-ÿ0-9]+)/).forEach(function(k){ var f=fold(k).replace(/[^a-z0-9]+/g,''), on=f&&words.some(function(w){ return f.indexOf(w.split(' ')[0])===0; }); if(on){ var m=document.createElement('mark'); m.textContent=k; y.appendChild(m); } else y.appendChild(document.createTextNode(k)); }); sm.appendChild(y); }
       topics.forEach(function(t){ [].slice.call(t.children).forEach(function(d){ if(d.tagName==='DETAILS') rows.push({t:t,d:d,x:''}); }); });
-      function read(){ rows.forEach(function(r){ var c=r.d.cloneNode(true); [].slice.call(c.querySelectorAll('.faq-share,script,style,template')).forEach(function(e){ e.parentNode.removeChild(e); }); r.x=' '+fold(c.textContent).replace(/[^a-z0-9]+/g,' '); }); }
+      function read(){ rows.forEach(function(r){ var c=r.d.cloneNode(true); [].slice.call(c.querySelectorAll('.faq-share,.ifc,script,style,template')).forEach(function(e){ e.parentNode.removeChild(e); }); r.x=' '+fold(c.textContent).replace(/[^a-z0-9]+/g,' '); }); }
       /* (24 Dec 2026, Site Ideas 305) how many answers match, at the end of the field; said once, when typing pauses. None has its own line below. */
       var nEl=document.getElementById('faqN'), nSay=document.getElementById('faqNSay'), nT=0;
       function tally(n,told){ if(!nEl) return; clearTimeout(nT); nEl.hidden=!n; if(nSay) nSay.textContent=''; if(!n) return;
@@ -11423,6 +11424,16 @@ html[lang=es] .soonbar:not([hidden]) ~ #top .hero-cta .btn-ghost,html[lang=es] .
 .viewer-parents{flex-wrap:wrap}
 .viewer-parents>.parent{min-width:max-content;max-width:100%}
 @media (max-width:389px){.viewer-parents>.parent{gap:6px;padding:5px 6px 5px 4px}.viewer-parents>.parent img{width:36px;height:36px}.viewer-parents>a.parent::before{left:3px;top:27px}}</style>
+<style id="ifc-99">/* (30 Dec 2026, Site Idea 99) the deposit answer: the rule for each case, one at a time */
+.ifc{display:flex;flex-wrap:wrap;gap:8px 7px;margin-top:15px}.faq .ifc>p{flex:0 0 100%;margin:0 0 1px}
+.ifc button{position:relative;display:inline-flex;align-items:center;min-height:36px;margin:0;padding:6px 13px;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font-family:inherit;font-size:14px;font-weight:500;line-height:1.2;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .18s,border-color .18s,color .18s}
+.ifc button::after{content:"";position:absolute;inset:-5px -3px}
+.ifc button[aria-pressed="true"]{border-color:var(--brick);background:var(--brick-tint);color:var(--brick-dk)}
+.ifc button:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
+.ifc~[data-if]{display:none}.ifc[data-show="mind"]~[data-if="mind"],.ifc[data-show="switch"]~[data-if="switch"],.ifc[data-show="back"]~[data-if="back"],.ifc[data-show="coat"]~[data-if="coat"]{display:block}.ifc[data-show="back"]~ul[data-if="back"]{display:grid}
+.faq .faq-body>.ifc~[data-if]{margin-top:13px}.faq .faq-body>.ifc+[data-if="mind"],.faq .faq-body>.ifc[data-show="switch"]~[data-if="switch"],.faq .faq-body>.ifc[data-show="back"]~p[data-if="back"],.faq .faq-body>.ifc[data-show="coat"]~[data-if="coat"]{margin-top:16px}
+@media(max-width:359px){.ifc{gap:8px 6px}.ifc button{padding:6px 10px;font-size:13.5px}}
+@media(prefers-reduced-motion:reduce){.ifc button{transition:none}}@media print{.ifc{display:none}.ifc~[data-if]{display:block!important}}</style>
 <style id="corner-narrow">@media(max-width:359px){.corner-up.say .words{max-width:0;margin-left:0;opacity:0}}</style>
 <style id="ped-rows">
 
@@ -12190,5 +12201,12 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   build(); hash();
 })();
 </script>
+<script id="ifc-99-js">(function(){ var g=document.querySelector('#faq-deposit .ifc'); if(!g) return; var body=g.parentNode, d=body.parentNode, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  function show(k,soft){ if(!k||g.getAttribute('data-show')===k) return; var h=body.offsetHeight; g.setAttribute('data-show',k); [].forEach.call(g.querySelectorAll('button'),function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-to')===k?'true':'false'); });
+    if(!soft||calm&&calm.matches||!body.animate) return; body.animate([{height:h+'px',overflow:'hidden'},{height:body.offsetHeight+'px',overflow:'hidden'}],{duration:230,easing:'cubic-bezier(.3,.7,.2,1)'});
+    [].forEach.call(body.querySelectorAll('[data-if="'+k+'"]'),function(e){ e.animate([{opacity:0,transform:'translateY(7px)'},{opacity:1,transform:'none'}],{duration:260,easing:'ease-out'}); }); }
+  g.addEventListener('click',function(e){ var b=e.target.closest('button'); if(b) show(b.getAttribute('data-to'),true); });
+  d.addEventListener('toggle',function(){ if(!d.open) return; var y=d.querySelector('summary .faq-why'), T=function(e){ return e.textContent.replace(/\s+/g,' ').trim(); }, s=y?T(y):''; if(!s) return; var hit=[].filter.call(body.querySelectorAll('[data-if]'),function(e){ return T(e).indexOf(s)>=0; })[0]; if(hit) show(hit.getAttribute('data-if')); });   /* opened from the search: the choice that holds the sentence found */
+})();</script>
 </body>
 </html>
