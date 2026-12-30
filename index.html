@@ -1027,6 +1027,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 #rail>.bunny>.bunny-body>.bget-after,#rail>.bunny>.bunny-body>.bget:not(.bget-one):not(.bget-locked)>.bget-b{display:none}
 </style>
 <style id="disp8">.pk-ends{flex-wrap:wrap;gap:0 8px}.pk-ends>span{white-space:nowrap}.pk-ends>span:last-child{margin-left:auto}@media (max-width:359px){.vped-card .ped-sum>.ped-ic{display:none}}</style>
+<style id="form320">@media(max-width:345px){html[lang=es] .gs-send .btn{padding-left:4px;padding-right:4px;font-size:14px}}.gs-disc{margin:0 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.gs-disc[hidden],.gs-recap[hidden]{display:none}.gs-disc>summary{font-family:var(--sans);display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 13px;cursor:pointer;list-style:none;border-radius:14px}.gs-disc>summary::-webkit-details-marker{display:none}.gs-disc>summary>span{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}.gs-disc summary b{font-weight:600;font-size:15px;line-height:1.3}.gs-disc summary small{font-size:13px;line-height:1.35;color:var(--ink-soft);text-wrap:balance}.gs-disc>summary::after{content:"";flex:none;width:8px;height:8px;margin:-4px 4px 0 0;border:solid var(--ink-soft);border-width:0 1.6px 1.6px 0;transform:rotate(45deg)}.gs-disc[open]>summary::after{margin-top:4px;transform:rotate(-135deg)}.gs-disc.on{border-color:var(--brick-fill);background:var(--brick-tint)}.gs-disc-in{padding:0 13px 2px}.gs-disc .gs-mil,.gs-disc .gs-switch{margin:0 0 11px}.gs-disc .gs-mil{background:var(--card)}.gs-two{margin:0 0 14px}.gs-recap{margin:2px 0 11px;font-size:14.5px;line-height:1.4;color:var(--ink-soft);text-wrap:balance}.gs-recap b{font-weight:600;color:var(--ink)}</style>
 <style id="cardslots">.bunnies>.bunny:not([data-avail])>.bunny-body>.plan-meta{order:1}.bunnies>.bunny:not([data-avail])>.bunny-body>.bunny-cta{order:2}.bunnies>.bunny>.bunny-body>.meta{flex-grow:1}@media not all and (min-width:360px){html[lang="es"] .bunnies>.bunny:not([data-avail])>.bunny-body>.bunny-cta{font-size:13.5px}html[lang="es"] .bunnies>.bunny:not([data-avail])>.bunny-body>a.bunny-cta[href="#waitlist"]>svg{display:none}}@supports not (grid-template-rows:subgrid){html[lang="es"] .bunnies>.bunny:not([data-avail])>.bunny-body>.bunny-cta{font-size:13.5px}html[lang="es"] .bunnies>.bunny:not([data-avail])>.bunny-body>a.bunny-cta[href="#waitlist"]>svg{display:none}}@media(min-width:360px){@supports (grid-template-rows:subgrid){.bunnies>.bunny:not([data-avail])>.bunny-body>.plan-meta{grid-row:9}.bunnies>.bunny:not([data-avail])>.bunny-body>.bunny-cta{grid-row:10;align-self:center}.bunnies>.bunny:not([data-avail])>.bunny-body>.plan-meta:not(.state-meta)~.state-meta{grid-row:10}.bunnies>.bunny:not([data-avail])>.bunny-body>.plan-meta:not(.state-meta)~.state-meta~.bunny-cta{grid-row:11;align-self:end}}}</style>
 <style id="lockslots">#rail:not(.grid-compact) .bget-locked{flex:1 1 auto;min-height:67px;align-items:flex-end}#rail:not(.grid-compact) .bget-locked>.bget-b{display:none}#rail:not(.grid-compact) .bget-locked>.btn{flex:0 0 auto;width:100%;min-height:46px}#rail:not(.grid-compact) .bget-locked>.lkcover{gap:4px;padding:0 4px;background:color-mix(in srgb,var(--card) 76%,transparent)}#rail:not(.grid-compact) .bget-locked .bopen-k{font-size:10.5px;line-height:1.15}#rail:not(.grid-compact) .bget-locked .lkclock{gap:4px;margin:0}#rail:not(.grid-compact) .bget-locked .lkc{gap:3px}#rail:not(.grid-compact) .bget-locked .lkc b{min-width:0;padding:0;font-size:19px}#rail:not(.grid-compact) .bget-locked .lkclock>i{padding:0;font-size:17px}#rail:not(.grid-compact) .bget-locked .lkcover-at{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}@media(min-width:360px){#rail:not(.grid-compact) .bget-locked .lkclock{gap:7px}#rail:not(.grid-compact) .bget-locked .lkc b{font-size:21px}#rail:not(.grid-compact) .bget-locked .lkclock>i{font-size:19px}@supports (grid-template-rows:subgrid){#rail:not(.grid-compact) .bget-locked{grid-row:9/span 2;margin-top:8px}#rail:not(.grid-compact)>.bunny>.bunny-body>.bget:not(.bget-locked){align-self:end}}}@media(min-width:600px){#rail:not(.grid-compact) .bget-locked .lkclock{gap:10px}#rail:not(.grid-compact) .bget-locked .lkc b{font-size:24px}#rail:not(.grid-compact) .bget-locked .lkclock>i{font-size:22px}}</style>
 <style id="q83">
@@ -6335,9 +6336,7 @@ a.parent::before{left:4px;top:31px}
           '<label class="opt"><input type="radio" name="gsopt" value="buy"><span><b class="gs-buyword">Buy</b><small class="gs-say-buy"></small></span><em class="gs-price"></em></label>'+
         '</div></fieldset>'+
         '<fieldset class="gs-pick gs-with" hidden><legend>Taking two?</legend><div class="opts"></div></fieldset>'+
-        '<p class="gs-sum" hidden></p><p class="gs-switch" hidden></p>'+
-        '<label class="opt gs-mil"><span class="gs-mil-t"><span class="gs-mil-n">'+MIL_GLYPH+'<b id="gsMilB"></b></span><small id="gsMilS"></small></span>'+
-          '<input type="checkbox" name="gsmil" class="sw-in" role="switch" aria-labelledby="gsMilB" aria-describedby="gsMilS"><i class="sw" aria-hidden="true"></i></label>'+
+        '<p class="gs-sum" hidden></p>'+
         '<p class="gs-visit-head"><b class="gs-vtitle"></b><span>By appointment. No purchase needed.</span></p>'+
         '<p class="gs-photos-head"><b class="gs-ptitle"></b><span>Free. I take them the next time I’m with the rabbit, and send them to you.</span></p>'+
         '<fieldset class="gs-pick gs-how"><legend>How would you like to meet?</legend><div class="opts">'+
@@ -6352,6 +6351,11 @@ a.parent::before{left:4px;top:31px}
         '<div class="field gs-when"><label for="gsWhenIn">Your preferred day and time <span class="opt-note">Optional</span></label><input type="text" id="gsWhenIn" name="when" maxlength="200" placeholder="Like: Saturday morning, or flexible"></div>'+
         '<div class="field"><label for="gsNoteIn">Your town, and times you’re hard to reach <span class="opt-note">Optional</span></label><input type="text" id="gsNoteIn" name="note" maxlength="140" placeholder="Like: Marana, at work 9 to 5" aria-describedby="gsNoteHelp">'+
           '<small class="gs-help" id="gsNoteHelp">So I can plan the delivery, and a missed call doesn’t cost you your place.</small></div>'+
+        '<p class="gs-sum gs-two" hidden></p>'+   /* (30 Dec 2026, Site Idea 320) the offers stand after the person's own fields: the second rabbit on a line of its own, the military switch and the free switch in one row that says what is inside */
+        '<details class="gs-disc" hidden><summary><span><b></b><small></small></span></summary><div class="gs-disc-in">'+
+        '<label class="opt gs-mil"><span class="gs-mil-t"><span class="gs-mil-n">'+MIL_GLYPH+'<b id="gsMilB"></b></span><small id="gsMilS"></small></span>'+
+          '<input type="checkbox" name="gsmil" class="sw-in" role="switch" aria-labelledby="gsMilB" aria-describedby="gsMilS"><i class="sw" aria-hidden="true"></i></label>'+
+          '<p class="gs-switch" hidden></p></div></details>'+
         '<fieldset class="gs-pick gs-rest" hidden><legend></legend><div class="opts">'+
           '<label class="opt"><input type="radio" name="gsrest" value="pickup"><span><b class="gs-rest-t1"></b><small class="gs-say-pickup"></small></span><em class="gs-rest-e1"></em></label>'+
           '<label class="opt"><input type="radio" name="gsrest" value="plan"><span><b class="gs-rest-t2"></b><small class="gs-say-plan"></small></span><em class="gs-rest-e2"></em></label>'+
@@ -6360,6 +6364,7 @@ a.parent::before{left:4px;top:31px}
         '<ol class="gs-rules"><li>First come, first served, by when your message reaches me.</li><li>I call you and request the payment on Zelle.</li><li>Pay within an hour of my call, or I go to the next person in line.</li></ol>'+
         '<ol class="gs-vrules"><li class="gs-vset">I reply to confirm your time or offer another.</li><li class="gs-vaddr">Once it’s on the books, I send you the apartment number.</li><li class="gs-vhold"></li></ol>'+
         '<ol class="gs-prules"><li class="gs-pwhen">I send them as soon as I’m next with the rabbit.</li><li class="gs-pway">By text to the number you write, or in reply to your email.</li><li class="gs-phold"></li></ol>'+
+        '<p class="gs-recap" hidden></p>'+   /* (30 Dec 2026, Site Idea 332) what is asked, once more, in the message's own words */
         '<div class="gs-send"><a class="btn btn-primary gs-text" href="sms:+15202702827">Send by text</a><a class="btn btn-tonal gs-mail" href="#">Send by email</a>'+
           '<button type="button" class="btn btn-tonal gs-copyb" hidden>Copy for a text</button></div>'+
         '<p class="gs-line" role="status" hidden></p>'+
@@ -6409,13 +6414,12 @@ a.parent::before{left:4px;top:31px}
         if(ev.key==='Escape'){ ev.preventDefault(); ev.stopPropagation(); gsClose(); return; }
         if(ev.key==='Tab'){
           ev.stopPropagation();
-          var c=[].filter.call(gs.querySelectorAll('button:not([disabled]), a[href], input:not([type=radio]), input[type=radio]:checked'),function(e){ return e.getClientRects().length>0; });
+          var c=[].filter.call(gs.querySelectorAll('button:not([disabled]), a[href], summary, input:not([type=radio]), input[type=radio]:checked'),function(e){ return e.getClientRects().length>0; });
           if(!c.length) return;
-          var first=c[0], last=c[c.length-1];
-          if(ev.shiftKey&&(document.activeElement===first||document.activeElement===gs.firstElementChild)){ ev.preventDefault(); last.focus(); }
-          else if(!ev.shiftKey&&document.activeElement===last){ ev.preventDefault(); first.focus(); }
+          tabStep(c,ev);
         }
       });
+      document.addEventListener('keydown',function(ev){ if(ev.key==='Tab'&&gs&&!gs.hidden&&document.activeElement===document.body){ ev.stopPropagation(); tabStep(gs.querySelectorAll('button:not([disabled]), a[href], summary, input:not([type=radio]), input[type=radio]:checked'),ev); } },true);   /* opened by its address (/#visit) nothing on it has the focus yet: the first Tab goes in, not behind it */
       return gs;
     }
     var gsInset=0;
@@ -6459,6 +6463,8 @@ a.parent::before{left:4px;top:31px}
       f.elements.note.setAttribute('placeholder',photos?'Like: the ears, or next to a hand for size':!visit?'Like: Marana, at work 9 to 5':fc?'Like: the ones I’d like to see':'Like: bringing my rabbit along');
       nh.textContent=visit?'Your rabbit is welcome too, to see which of mine it gets along with.':'So I can plan the delivery, and a missed call doesn’t cost you your place.';
       nh.hidden=fc||photos;
+      if(visit){ var wl=gs.querySelector('label[for="gsWhenIn"]'); if(wl.firstChild&&wl.firstChild.nodeType===3) wl.firstChild.data=(gsES()?'Día y hora en Tucson ':'Day and time in Tucson ');   /* (30 Dec 2026, Site Idea 327) whose clock it is */
+        f.elements.when.setAttribute('placeholder',gsES()?'Sábado a las 10 a. m., o flexible':'Saturday at 10 am, or flexible'); }
       gs.querySelector('.gs-err').hidden=true; gs.querySelector('.gs-copy').hidden=true;
       gsPaintMoney();
     }
@@ -6487,7 +6493,8 @@ a.parent::before{left:4px;top:31px}
         return (hm?x.name+' — ':'')+String(words).trim().replace(/[.!]*$/,'.');
       }).join(' ');
       hb.hidden=!hn; hb.querySelector('.gs-hnote').textContent=hn;
-      if(!r||!wb){ var sw0=gs.querySelector('.gs-switch'); if(sw0){ sw0.hidden=true; sw0.innerHTML=''; } if(sm){ sm.hidden=true; sm.innerHTML=''; } gs.removeAttribute('data-plan'); var f0=gs.querySelector('.gs-face'); if(f0) f0.classList.remove('two'); return; }
+      var tw=gs.querySelector('.gs-two'), dc=gs.querySelector('.gs-disc'); if(tw){ tw.hidden=true; tw.innerHTML=''; }
+      if(!r||!wb){ if(dc) dc.hidden=true; gsRecap(); var sw0=gs.querySelector('.gs-switch'); if(sw0){ sw0.hidden=true; sw0.innerHTML=''; } if(sm){ sm.hidden=true; sm.innerHTML=''; } gs.removeAttribute('data-plan'); var f0=gs.querySelector('.gs-face'); if(f0) f0.classList.remove('two'); return; }
       gsPaintVisit();   /* (Round 183) */
       var visit=gsMode==='visit', photos=gsMode==='photos', plan=gsMode==='plan', mate=gsMate(), q=mate?gsQuote(r,mate):null, p=+priceOf(r), one=gsOne(r);
       wb.hidden=true;   /* (26 Nov 2026) "Taking two?" has no rows any more: one line under the first question says it (gs-sum, below) */
@@ -6532,12 +6539,16 @@ a.parent::before{left:4px;top:31px}
         sm.innerHTML=(q.bundle&&typeof SPECIAL_GLYPH!=='undefined'?SPECIAL_GLYPH:'')+'<b>'+n2+(esM?' juntos: ':' together: ')+'<s>$'+q.sum+'</s> $'+T+'.</b> '+
           (q.bundle?(esM?(mil?'Oferta especial, y luego '+gsMilOff()+'% menos: se ahorra\u00a0$':'Comprados a la vez, se ahorra\u00a0$'):(mil?'A special, then '+gsMilOff()+'% off: you save\u00a0$':'Bought at the same time, you save\u00a0$'))
                    :(esM?('El segundo con '+gsPairOff()+'% menos'+(mil?', y luego '+gsMilOff()+'% menos':'')+': se ahorra\u00a0$'):('The second '+gsPairOff()+'% off'+(mil?', then '+gsMilOff()+'% off':'')+': you save\u00a0$')))+(q.sum-T)+'.'+chg;
-      } else if(!q&&buyK&&!plan&&!one&&gsMates(r).length){ sm.hidden=false;
-        sm.innerHTML='<b>'+(esM?'¿Se lleva dos?':'Taking two?')+'</b> '+(window.pairHeld(r,null)?(window.pairHeldSingle(r,esM)+' '):(esM?'El segundo tiene '+gsPairOff()+'% de\u00a0descuento. ':'The second is '+gsPairOff()+'%\u00a0off. '))+
+      } else if(!q&&buyK&&!plan&&!one&&gsMates(r).length){ sm.hidden=true; sm.innerHTML=''; tw.hidden=false;
+        tw.innerHTML='<b>'+(esM?'¿Se lleva dos?':'Taking two?')+'</b> '+(window.pairHeld(r,null)?(window.pairHeldSingle(r,esM)+' '):(esM?'El segundo tiene '+gsPairOff()+'% de\u00a0descuento. ':'The second is '+gsPairOff()+'%\u00a0off. '))+
           '<a class="gs-add" href="#r-'+esc(addrOf(r))+'~pick">'+(esM?'Agregar un segundo conejo':'Add a second rabbit')+'</a>';
       } else { sm.hidden=true; sm.innerHTML=''; }
       var swl=gs.querySelector('.gs-switch'); if(swl){ var lm=(!q&&buyK&&!one)?RABBITS.filter(function(x){ return x&&x!==r&&x.name!==r.name&&x.dob&&x.dob===r.dob&&x.mother===r.mother&&x.status==='available'; }).length:0;
         swl.innerHTML=lm?'<b>Torn between littermates?</b> Reserve one. Your first switch to another rabbit is free, one per\u00a0person.':''; swl.hidden=!lm; }
+      if(dc){ var hasM=buyK&&!plan, hasS=!!(swl&&!swl.hidden), off5=hasM&&mil; dc.hidden=!(hasM||hasS); dc.classList.toggle('on',off5);
+        dc.querySelector('summary b').textContent=hasM&&hasS?(esM?'Descuentos y cambio de\u00a0conejo':'Discounts and\u00a0switching'):hasM?(esM?'Descuentos':'Discounts'):(esM?'Cambio de\u00a0conejo':'Switching to another\u00a0rabbit');
+        dc.querySelector('summary small').textContent=off5?(esM?gsMilOff()+'% aplicado: $'+T+' en lugar de\u00a0$'+base+'.':gsMilOff()+'% off is on: $'+T+' instead of\u00a0$'+base+'.')
+          :[hasM?(esM?gsMilOff()+'% menos para militares y personal de\u00a0emergencias':gsMilOff()+'% off for military and first\u00a0responders'):'',hasS?(esM?'el primer cambio es\u00a0gratis':'your first switch is\u00a0free'):''].filter(Boolean).join('; ').replace(/^./,function(c){ return c.toUpperCase(); })+'.'; }
       var rest=gs.querySelector('.gs-rest');
       if(rest){ rest.hidden=!((gsMode==='reserve'||plan)&&gsPlanOK());
         if(!rest.hidden){ var term=gsPlanTerm(!!q,esM), dl=[]; if(q&&!q.bundle&&!q.held) dl.push(gsPairOff()+'%'); if(mil) dl.push(gsMilOff()+'%');
@@ -6553,7 +6564,11 @@ a.parent::before{left:4px;top:31px}
           rest.querySelector('.gs-rest-e1').innerHTML='$'+T+inAll; rest.querySelector('.gs-rest-e2').innerHTML='$'+full+inAll;
           [].forEach.call(f.querySelectorAll('input[name="gsrest"]'),function(x){ x.checked=(x.value===(plan?'plan':'pickup')); });
           var rn=rest.querySelector('.gs-rest-note'); rn.hidden=!plan; rn.textContent=esM?'Organizamos los pagos juntos cuando lo llame.':'We set up the payments together when I call.'; } }
+      gsRecap();
     }
+    /* (30 Dec 2026, Site Idea 332) one line above the Send buttons, from the lines that write the message: "Reserve Taro · $50 now, $400 in all" */
+    function gsRecap(){ var e=gs&&gs.querySelector('.gs-recap'), y=null; if(!e) return; try{ y=gsSay(); }catch(x){ y=null; }
+      e.hidden=!(y&&y.subj); e.innerHTML=e.hidden?'':'<b>'+esc(y.subj)+'</b>'+(y.cost?' \u00b7 '+esc(String(y.cost).replace(/\.$/,'')):''); }
     function gsRowsSmall(q){
       var t=gsCut(q.two);
       if(q.held) return gsES()?('Los dos por $'+t+': '+window.pairHeldUntil(q.held,true)+'.'):('The two for $'+t+': '+window.pairHeldUntil(q.held,false)+'.');   /* (Stage LR) */
@@ -6715,11 +6730,8 @@ a.parent::before{left:4px;top:31px}
     }
     function gsTelOK(v){ var d=String(v||'').replace(/\D/g,''); if(d.length===11&&d.charAt(0)==='1') d=d.slice(1); return d.length===10?d:''; }
     function gsTelWords(d){ return '('+d.slice(0,3)+') '+d.slice(3,6)+'-'+d.slice(6); }
-    function gsMessage(){
-      var f=gs.querySelector('form'), r=gsR, p=r?+priceOf(r):0, es=gsES(), m=gsMode;
-      if(!gsStamp) gsStamp=gsWhen();      /* one code for this sheet: the text, the email and a second try */
-      var w=gsStamp, tel=gsTelWords(gsTelOK(f.elements.tel.value)), nm=f.elements.name.value.trim(), note=f.elements.note.value.trim();
-      var zel=f.elements.zelle.value.trim(), when=f.elements.when.value.trim();
+    function gsSay(){   /* what is asked and what it costs: the first two lines of the message, and the line above the Send buttons */
+      var r=gsR, p=r?+priceOf(r):0, es=gsES(), m=gsMode;
       var fc=gsVals.how==='facetime', vm=(r&&(m==='visit'||m==='photos'))?gsMate():null, say, cost='', subj;
       var who=r?(vm?(r.name+(es?' y ':' and ')+vm.name):r.name):(es?'los conejos':'the rabbits');   /* (Round 183) a visit or photos for the two names both */
       var mate=(gsKind(m)==='buy')?gsMate():null, q=mate?gsQuote(r,mate):null, both=r?(mate?(r.name+(es?' y ':' and ')+mate.name):r.name):'';   /* (Round 174) */
@@ -6745,6 +6757,14 @@ a.parent::before{left:4px;top:31px}
         subj=es?{reserve:'Reservar a '+both,buy:'Comprar a '+both,plan:'Plan de pagos para '+both}[m]
                :{reserve:'Reserve '+both,buy:'Buy '+both,plan:'Payment plan for '+both}[m];
       }
+      return {say:say,cost:cost,subj:subj,q:q,fc:fc};
+    }
+    function gsMessage(){
+      var f=gs.querySelector('form'), r=gsR, p=r?+priceOf(r):0, es=gsES(), m=gsMode;
+      if(!gsStamp) gsStamp=gsWhen();      /* one code for this sheet: the text, the email and a second try */
+      var w=gsStamp, tel=gsTelWords(gsTelOK(f.elements.tel.value)), nm=f.elements.name.value.trim(), note=f.elements.note.value.trim();
+      var zel=f.elements.zelle.value.trim(), when=f.elements.when.value.trim();
+      var y=gsSay(), say=y.say, cost=y.cost, subj=y.subj, q=y.q, fc=y.fc;
       var lines=[(es?'¡Hola, William! ':'Hi William! ')+say];
       if(cost) lines.push(cost);
       if(m==='reserve'||m==='buy'||m==='plan'){ var lnW=lnWaiting(), lnC=lnCode(); if(lnW.length) lines.push((es?(lnW.length>1?'Lugares en la fila: ':'Lugar en la fila: '):(lnW.length>1?'Places in line: ':'Place in line: '))+
@@ -9446,14 +9466,18 @@ a.parent::before{left:4px;top:31px}
       else if(ev.key==='ArrowLeft'&&!vw.classList.contains('vpair')) paint(at-1);
       else if(ev.key==='ArrowRight'&&!vw.classList.contains('vpair')) paint(at+1);
       else if(ev.key==='Tab'){
-        var f=[].filter.call(vw.querySelectorAll('button:not([disabled]), a[href]'),function(e){ return e.getClientRects().length>0; });
+        var f=[].filter.call(vw.querySelectorAll('button:not([disabled]), a[href], summary, input:not([type=radio]), input[type=radio]:checked'),function(e){ return e.getClientRects().length>0; });
         if(!f.length) return;
-        var first=f[0], last=f[f.length-1];
-        if(ev.shiftKey && document.activeElement===first){ ev.preventDefault(); last.focus(); }
-        else if(!ev.shiftKey && document.activeElement===last){ ev.preventDefault(); first.focus(); }
+        tabStep(f,ev);
       }
     });
   }
+
+  /* (30 Dec 2026, found by Codex in Safari) every Tab in an open sheet is taken here, one control after the other and round again: Safari's own plain Tab knows only the fields, and went on to the ones behind the sheet */
+  function tabStep(c,ev){ var f=[].filter.call(c,function(e){ if(e.tabIndex<0||!e.getClientRects().length||getComputedStyle(e).visibility==='hidden'||(e.closest&&e.closest('[inert]'))) return false;
+      for(var d=e.parentElement;d;d=d.parentElement) if(d.tagName==='DETAILS'&&!d.open&&!(e.tagName==='SUMMARY'&&e.parentElement===d)) return false; return true; }), a=document.activeElement, n=f.length, at=f.indexOf(a), by=ev.shiftKey?-1:1, i; if(!n) return;
+    if(at<0){ for(i=0;i<n&&!(a&&a.compareDocumentPosition(f[i])&4);i++){} if(i>=n) i=0; at=ev.shiftKey?i:i-1; }
+    ev.preventDefault(); for(i=0;i<n;i++){ at=(at+by+n)%n; f[at].focus(); if(document.activeElement===f[at]) return; } }
 
   function railCounts(rail,prev,next,word){
     if(!rail||!prev||!next) return;
