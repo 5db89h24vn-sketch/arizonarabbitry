@@ -220,11 +220,11 @@
     strip.className='shared-stamp'; strip.hidden=true; strip.setAttribute('aria-live','polite');
     strip.setAttribute('aria-atomic','true');
     strip.style.cssText='margin:7px 0 0;font-size:14px;line-height:1.35;color:var(--ink-soft);overflow-wrap:anywhere';
-    bar.after(strip);
+    var line=D.createElement('div'); line.className='clip-line'; bar.after(line); line.appendChild(strip);   /* the day at the left, the clip's HD button at the right */
     function showing(p){
       var media=fig.querySelector(p.video?'video':'img');
       if(!media) return false;
-      var src=(media.currentSrc||media.src||'').split('?')[0];
+      var src=(p.video&&media.getAttribute('data-clip')||media.currentSrc||media.src||'').split('?')[0];
       if(p.video) return src.endsWith(abs(p.video));
       if(!media.complete||!media.naturalWidth) return false;
       var name=abs(p.src);
@@ -339,7 +339,7 @@
     }
   function choose(b,p,i,mini){
     var n=++order; delayedMini=null; said.textContent='';
-    clearTimeout(warmTimer);
+    clearTimeout(warmTimer); if(window.azClipOff)window.azClipOff(D.querySelector('.clip-line'));
     if(!i){fig.replaceChildren(original); later(0);return}
     if(p.video){
       var v=D.createElement('video'); v.controls=true; v.muted=true;
@@ -348,7 +348,7 @@
       var poster=image(posterSet?sized(p.poster,960,format(),posterSet):abs(p.poster));
       poster.decode().then(function(){if(n===order&&v.isConnected&&v.readyState<2)v.poster=poster.currentSrc||poster.src},function(){});
       v.addEventListener('error',function(){clipFailure(v,b);},{once:true});
-      v.src=abs(p.video);fig.replaceChildren(v);return
+      var hd=D.querySelector('.clip-line'); if(window.azClip)window.azClip(v,abs(p.video),hd);else v.src=abs(p.video); fig.replaceChildren(v);return
     }
     if(mini&&mini.naturalWidth)fig.replaceChildren(mini);
     else delayedMini={button:b,order:n};

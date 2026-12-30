@@ -5608,6 +5608,7 @@ a.parent::before{left:4px;top:31px}
       try{ vVideo.pause(); }catch(e){}
       setCaptions(vVideo, null);
       if(vVideo.getAttribute('src')){ vVideo.removeAttribute('src'); vVideo.removeAttribute('poster'); vVideo.load(); }
+      if(window.azClipOff) window.azClipOff(vw.querySelector('.viewer-photo-tools'));
       vVideo.hidden=true;
       vImg.hidden=false;
       vStage.classList.remove('video');
@@ -5657,7 +5658,7 @@ a.parent::before{left:4px;top:31px}
         setFocus(vImg, s.src);
         setFrame(s.src); vImg.hidden=true;
         vVideo.setAttribute('poster', s.src);
-        vVideo.setAttribute('src', s.video);
+        if(window.azClip) window.azClip(vVideo,s.video,vw.querySelector('.viewer-photo-tools')); else vVideo.setAttribute('src', s.video);
         setCaptions(vVideo, s.video);
         vVideo.setAttribute('aria-label', who+', video '+(at+1)+' of '+shots.length+(s.date?(', filmed '+niceDate(s.date)):'')+(s.note?(': '+s.note):''));   /* (3 Dec 2026, Site Idea 89) the frame's own note, when it has one */
         vVideo.hidden=false;
@@ -10655,10 +10656,10 @@ a.parent::before{left:4px;top:31px}
     var im=a.querySelector('img'), v=document.createElement('video');
     v.setAttribute('playsinline',''); v.controls=true; v.preload='metadata';
     if(im) v.poster=im.currentSrc||im.src;
-    v.src=a.getAttribute('href');
+    var cap=a.parentNode.querySelector('figcaption'), clip=a.getAttribute('href'); if(window.azClip) window.azClip(v,clip,cap); else v.src=clip;
     var t=document.createElement('track');
     t.kind='captions'; t.srclang='en'; t.label='English';
-    t.src=v.getAttribute('src').replace(/\.mp4(\?.*)?$/,'.vtt');
+    t.src=clip.replace(/\.mp4(\?.*)?$/,'.vtt');
     v.appendChild(t);
     v.setAttribute('aria-label', a.getAttribute('aria-label')||'');
     a.parentNode.replaceChild(v, a);
@@ -10667,6 +10668,7 @@ a.parent::before{left:4px;top:31px}
 })();
 </script>
 
+<script src="clips.js?v=a13a3f72" defer></script>
 <script src="trail.js?v=cf6163b3" defer></script>
 <script src="count.js?v=215595bf" defer></script>
 <script>

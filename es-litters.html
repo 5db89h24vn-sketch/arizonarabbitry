@@ -3424,7 +3424,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       try{ vVideo.pause(); }catch(e){}
       setCaptions(vVideo, null);
       if(vVideo.getAttribute('src')){ vVideo.removeAttribute('src'); vVideo.removeAttribute('poster'); vVideo.load(); }
-      vVideo.hidden=true; vImg.hidden=false; vStage.classList.remove('video');
+      if(window.azClipOff) window.azClipOff(vw.querySelector('.viewer-gallery')); vVideo.hidden=true; vImg.hidden=false; vStage.classList.remove('video');
     }
 
     function stripEdges(){
@@ -3534,7 +3534,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       if(s.video){
         empty(); vImg.alt=''; vImg.hidden=true;
         vVideo.setAttribute('poster', s.src);
-        vVideo.setAttribute('src', s.video);
+        if(window.azClip) window.azClip(vVideo,s.video,vw.querySelector('.viewer-gallery')); else vVideo.setAttribute('src', s.video);
         setCaptions(vVideo, s.video);
         vVideo.setAttribute('aria-label', label+', video '+(at+1)+' of '+shots.length+(s.date?(', filmed '+nice(s.date)):''));
         vVideo.hidden=false; vVideo.load(); vStage.classList.add('video'); clipReset(); vClipGo.hidden=false; vClipGo.setAttribute('aria-label','Play this video');
@@ -3903,6 +3903,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   const observer=new MutationObserver(sync);
   for(const section of archive.querySelectorAll('.lmon'))observer.observe(section,{attributeFilter:['hidden']});
 })();</script>
+<script src="clips.js?v=a13a3f72" defer></script>
 <script src="trail.js?v=cf6163b3" defer></script>
 <script src="count.js?v=215595bf" defer></script>
 <script>
