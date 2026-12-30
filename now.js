@@ -130,7 +130,7 @@
     });
     function words(k){
       var v=K[k]; if(!v) return null;
-      if(!v.n) return {count:'0', range:ES?'Ninguno':'None', both:ES?'Ninguno a la venta por ahora':'None for sale right now', none:true};
+      if(!v.n) return {count:'0', range:k==='x'?(ES?'Ninguno':'None'):(ES?'Ninguno puro':'No purebreds'), both:ES?'Ninguno a la venta por ahora':'None for sale right now', none:true};
       var rng=(v.lo===v.hi)?('$'+v.lo):('$'+v.lo+(ES?' a':' to')+NB+'$'+v.hi);
       return {count:String(v.n), range:rng, both:v.n+(ES?' a la venta ahora, ':' for sale now, ')+rng};
     }
