@@ -10898,7 +10898,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
 
 <script src="clips.js?v=a13a3f72" defer></script>
 <script src="trail.js?v=cf6163b3" defer></script>
-<script src="count.js?v=215595bf" defer></script>
+<script src="count.js?v=79b25282" defer></script>
 <script>
 (function(){
   var rows=document.querySelectorAll('.subnav,.mnav-track');
@@ -12053,6 +12053,7 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
 })();
 </script>
 <style id="faq-share-css">
+.faq-share{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px}.faq-share .chip{padding:0 11px}.faq-share .faq-share-btn{margin-left:auto}.faq-share-said{flex:1 0 100%}.fh{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:14.5px;line-height:1.3}.fh-q{font-weight:600;color:var(--ink);margin-right:3px;white-space:nowrap}.fh .chip{white-space:nowrap}.fh-q:focus{outline:none}.faq-share-btn .fsi{display:none;width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}@media(max-width:374.98px){.faq-share-btn .fsw,.fhw{display:none}.faq-share-btn .fsi{display:block}}@media print{.fh{display:none}}
 
 .faq-share-said{display:block;margin-top:6px;font-size:13.5px;line-height:1.5;color:var(--ink-faint);overflow-wrap:anywhere}
 .faq-share-said:empty{display:none}
@@ -12060,14 +12061,23 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
 <script id="faq-share">(function(){
   var es=document.documentElement.lang==='es', base=es?'https://arizonarabbits.com/es':'https://arizonarabbits.com/';
   var canShare=!!navigator.share, canCopy=!!(navigator.clipboard&&navigator.clipboard.writeText);
-  if(!canShare&&!canCopy) return;
+  var big=!window.matchMedia||!matchMedia('(pointer:coarse)').matches;   /* (Site Idea 133) a computer writes an email, a phone a text */
+  var SHARE='<svg class="fsi" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 15V4M8 7.5 12 3.5l4 4M6 11.5H5a1 1 0 0 0-1 1V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-6.5a1 1 0 0 0-1-1h-1"/></svg><span class="fsw">'+(es?'Compartir':'Share')+'</span>';
+  function ask(p,id,title){ var key=id.replace(/^faq-/,''), g=document.createElement('span'); g.className='fh'; g.setAttribute('role','group'); g.setAttribute('aria-label',es?'¿Le sirvió esta respuesta?':'Did this answer help?');
+    g.innerHTML='<span class="fh-q">'+(es?'¿Le sirvió?':'Did this help?')+'</span><button type="button" class="chip fh-y" data-tap="helped-'+key+'">'+(es?'Sí':'Yes')+'</button><button type="button" class="chip fh-n" data-tap="notyet-'+key+'">'+(es?'Todavía no':'Not yet')+'</button>';
+    function say(html){ g.removeAttribute('role'); g.removeAttribute('aria-label'); g.innerHTML=html; var q=g.querySelector('.fh-q'); q.setAttribute('tabindex','-1'); q.focus({preventScroll:true}); }
+    g.querySelector('.fh-y').addEventListener('click',function(){ say('<span class="fh-q">'+(es?'Gracias, qué bueno saberlo.':'Thanks, good to know.')+'</span>'); });
+    g.querySelector('.fh-n').addEventListener('click',function(){ var t=es?'Hola William, en su sitio, en "'+title+'", todavía quiero saber: ':'Hi William, on your site, under "'+title+'", I still want to know: ';
+      say('<span class="fh-q">'+(es?'¿Qué faltó?':'What\u2019s missing?')+'</span><a class="chip fh-go"></a>'); var a=g.querySelector('a'); if(big&&es){ a.innerHTML='Escríbame<span class="fhw"> un correo</span>'; a.setAttribute('aria-label','Escríbame un correo'); } else a.textContent=big?'Email me':(es?'Escríbame':'Text me');   /* a narrow window on a computer: the short word, the whole name for a screen reader */
+      a.setAttribute('href',big?'mail'+'to:hello'+'@'+'arizonarabbits.com?subject='+encodeURIComponent(es?'Una pregunta de su sitio':'A question from your site')+'&body='+encodeURIComponent(t):'sms:+15202702827?&body='+encodeURIComponent(t)); });
+    p.insertBefore(g,p.firstChild); }
   [].forEach.call(document.querySelectorAll('#faq details[id^="faq-"]'),function(d){
     var body=d.querySelector('.faq-body'), q=d.querySelector('summary'); if(!body||!q) return;
     var p=document.createElement('p'), b=document.createElement('button'), s=document.createElement('span');
-    p.className='faq-share'; b.type='button'; b.className='chip faq-share-btn'; b.textContent=es?'Compartir esta respuesta':'Share this answer';
+    p.className='faq-share'; b.type='button'; b.className='chip faq-share-btn'; b.innerHTML=SHARE; b.setAttribute('aria-label',es?'Compartir esta respuesta':'Share this answer');
     b.setAttribute('data-faq',d.id); b.setAttribute('data-title',q.textContent.trim()+' \u00B7 Arizona Rabbits');
     s.className='faq-share-said'; s.setAttribute('role','status');
-    p.appendChild(b); p.appendChild(s); body.appendChild(p);
+    if(canShare||canCopy) p.appendChild(b); p.appendChild(s); ask(p,d.id,q.textContent.replace(/\s+/g,' ').trim()); body.appendChild(p);
   });
   document.addEventListener('click',function(ev){
     var b=ev.target.closest&&ev.target.closest('.faq-share-btn'); if(!b) return;

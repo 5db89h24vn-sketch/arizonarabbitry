@@ -100,6 +100,7 @@
   /* which control was it: named by what it does, never by who pressed it */
   function nameOf(el){
     var a=el.closest && el.closest('a,button,summary'); if(!a) return '';
+    if(a.hasAttribute('data-tap')) return a.getAttribute('data-tap');   /* (30 Dec 2026, Site Idea 133) a control that carries its own short name */
     var href=(a.getAttribute('href')||'').toLowerCase();
     if(href.indexOf('sms:')===0) return 'text';
     if(href.indexOf('tel:')===0) return 'call';
