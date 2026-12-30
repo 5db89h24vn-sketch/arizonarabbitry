@@ -1009,6 +1009,19 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 .vothers.vo-few .vo-pic img,.vothers.vo-few .vo-pic .face-none{transform:scale(.875)}
 .vothers.vo-few .vo-i b{color:var(--ink)}
 </style>
+<style id="vothers378">
+.vothers:not(.vo-few){position:relative}
+.vothers:not(.vo-few)>small{display:flex;align-items:center;min-height:36px;padding-inline:0 94px;text-align:left}
+.vothers:not(.vo-few) .vo-car{position:static;display:block;margin:9px 0 0}
+.vothers:not(.vo-few) .vo-car>.lsh-arr{position:absolute;z-index:1;top:var(--vo-top,12px);margin:0}
+.vothers:not(.vo-few) .vo-car>.lsh-arr::before{inset:-6px -4px -5px}
+.vothers:not(.vo-few) .vo-prev{left:auto;right:calc(var(--vo-side,13px) + 46px)}
+.vothers:not(.vo-few) .vo-next{left:auto;right:var(--vo-side,13px)}
+.vothers:not(.vo-few) .vo-track{max-width:none;padding-inline:0;margin-inline:calc(1px - var(--vo-side,13px));-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 7px,#000 calc(100% - 7px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 7px,#000 calc(100% - 7px),transparent 100%)}
+.vothers:not(.vo-few) .vo-track>li{position:relative;min-width:0}
+.vothers:not(.vo-few) .vo-track>li:not(.on) .vo-i b{max-width:100%}
+.vothers:not(.vo-few) .vo-track>.vo-first::before{content:"";position:absolute;left:0;top:10px;width:1px;height:44px;background:var(--line)}
+</style>
 <style id="cards296">
 #rail>.bunny>.bunny-body>.parts.partsline,#rail>.bunny>.bunny-body>.grow,#rail>.bunny>.bunny-body>.desc,
 #rail>.bunny>.bunny-body>.bget-after,#rail>.bunny>.bunny-body>.bget:not(.bget-one):not(.bget-locked)>.bget-b{display:none}
@@ -4372,22 +4385,31 @@ a.parent::before{left:4px;top:31px}
       try{ history.replaceState(Object.assign({},history.state||{},{vo:{r:me,y:sc?Math.round(sc.scrollTop):0,on:(a.getAttribute('href')||'').replace(/^#r-/,'')}}),''); }catch(e){} };
     if(ret&&ret.y>0){ var put=function(){ var sc=scroller(); if(sc&&box.isConnected&&!box.hidden) sc.scrollTop=ret.y; };   /* after the listing has opened at its top (openFor's toTop) and before the next paint */
       Promise.resolve().then(put);
-      requestAnimationFrame(function(){ put(); requestAnimationFrame(function(){ put(); var f=ret.on&&box.querySelector('a.vo-i[href="#r-'+ret.on+'"]'); if(f&&box.isConnected){ try{ f.focus({preventScroll:true}); }catch(e){} } }); }); }
+      requestAnimationFrame(function(){ put(); requestAnimationFrame(function(){ put(); var f=ret.on&&box.querySelector('a.vo-i[href="#r-'+ret.on+'"]:not([tabindex="-1"])'); if(f&&box.isConnected){ try{ f.focus({preventScroll:true}); }catch(e){} } }); }); }
     if(few) return;
-    var track=box.querySelector('.vo-track'), items=[].slice.call(track.children), prev=box.querySelector('.vo-prev'), next=box.querySelector('.vo-next'), raf=0, on=-1, placed=false;
+    /* (30 Dec 2026, Site Idea 378) THE STRIP NEVER ENDS: the list stands several times in a row, `side` times before and after the real one. Only the real one is there for a screen reader and the keyboard; at rest the
+       strip always stands on it (home), so a swipe can go round for ever. A faint line marks where the list starts over. */
+    var track=box.querySelector('.vo-track'), own=[].slice.call(track.children), N=own.length, side=Math.max(1,Math.ceil(1600/(N*84))), prev=box.querySelector('.vo-prev'), next=box.querySelector('.vo-next'), raf=0, on=-1, aim=-1, placed=false, touch=false, rest=0;
+    own[0].className='vo-first';
+    (function(){ var a=document.createDocumentFragment(), b=document.createDocumentFragment(), k; function copy(li){ var c=li.cloneNode(true), l=c.querySelector('a'); c.setAttribute('aria-hidden','true'); l.tabIndex=-1; return c; }
+      for(k=0;k<side;k++) own.forEach(function(li){ a.appendChild(copy(li)); b.appendChild(copy(li)); }); track.insertBefore(a,own[0]); track.appendChild(b); })();
+    var items=[].slice.call(track.children), base=side*N;
+    function whose(i){ return ((i%N)+N)%N; }
+    function home(){ if(touch||on<0||!track.clientWidth||(on>=base&&on<base+N)) return; var to=base+whose(on), d=leftOf(to)-leftOf(on); track.style.scrollBehavior='auto'; track.scrollLeft+=d; aim=-1; paint(); track.style.scrollBehavior=''; }
+    function settle(){ clearTimeout(rest); rest=setTimeout(function(){ aim=-1; home(); },160); }
     function leftOf(i){ var li=items[i]; return li.offsetLeft-(track.clientWidth-li.offsetWidth)/2; }
     function paint(){ raf=0; var tr=track.getBoundingClientRect(); if(!tr.width) return; var mid=tr.left+tr.width/2, best=0, bd=1e9;
       items.forEach(function(li,i){ var b=li.getBoundingClientRect(), d=Math.abs(b.left+b.width/2-mid)/(b.width||1); if(d<bd){ bd=d; best=i; }
         var f=li.querySelector('.vo-pic>*'); if(f) f.style.transform='scale('+(1-0.25*Math.min(1,d)).toFixed(3)+')'; });
       if(best===on) return;
       if(items[on]) items[on].classList.remove('on'); items[best].classList.add('on'); on=best;
-      prev.disabled=best===0; next.disabled=best===items.length-1;
-      prev.setAttribute('aria-label','Previous: '+others[Math.max(0,best-1)].name); next.setAttribute('aria-label','Next: '+others[Math.min(items.length-1,best+1)].name); }
-    function go(i){ i=Math.max(0,Math.min(items.length-1,i)); var calm=false; try{ calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
+      prev.setAttribute('aria-label','Previous: '+others[whose(best-1)].name); next.setAttribute('aria-label','Next: '+others[whose(best+1)].name); }
+    function go(d){ var i=(aim<0?on:aim)+d; if(i<2||i>items.length-3){ home(); i=on+d; } aim=i; var calm=false; try{ calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
       try{ track.scrollTo({left:leftOf(i),behavior:calm?'auto':'smooth'}); }catch(e){ track.scrollLeft=leftOf(i); } }
-    track.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(paint); },{passive:true});
-    prev.addEventListener('click',function(){ go(on-1); }); next.addEventListener('click',function(){ go(on+1); });
-    function place(){ if(!track.clientWidth) return; track.scrollLeft=leftOf(placed&&on>=0?on:start); placed=true; paint(); }
+    track.addEventListener('scroll',function(){ if(!raf) raf=requestAnimationFrame(paint); settle(); },{passive:true});
+    track.addEventListener('touchstart',function(){ touch=true; clearTimeout(rest); },{passive:true}); ['touchend','touchcancel'].forEach(function(v){ track.addEventListener(v,function(e){ if(!e.touches||!e.touches.length){ touch=false; settle(); } },{passive:true}); });
+    prev.addEventListener('click',function(){ go(-1); }); next.addEventListener('click',function(){ go(1); });
+    function place(){ if(!track.clientWidth) return; var c=getComputedStyle(box); box.style.setProperty('--vo-side',c.paddingRight); box.style.setProperty('--vo-top',c.paddingTop); track.scrollLeft=leftOf(placed&&on>=0?on:base+start); placed=true; paint(); }
     if(window.ResizeObserver){ box._ro=new ResizeObserver(place); box._ro.observe(track); } else setTimeout(place,60);
     place();
   }
