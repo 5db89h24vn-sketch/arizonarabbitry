@@ -892,7 +892,7 @@ html:not(.js) .lit-tools{display:none}
 .lit-chips:empty{display:none}
 .lit-chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border:0;border-radius:100px;background:var(--paper-2);
   color:var(--ink);font:600 14px/1 var(--sans);cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
-.lit-chip .c{font-weight:500;color:var(--ink-soft)}
+.lit-chip .c{font-weight:500;color:var(--ink-soft)}.lit-sale>i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--open,#2C6E49)}.lit-chip[hidden]{display:none}.lit-chip:disabled{opacity:.5;cursor:default}
 .lit-chip[aria-pressed="true"]{background:var(--brick-tint);box-shadow:inset 0 0 0 2px var(--brick-fill);color:var(--brick-dk)}
 .lit-chip[aria-pressed="true"] .c{color:var(--brick-dk)}
 @media(hover:hover){ .lit-chip:hover{background:var(--line)} .lit-chip[aria-pressed="true"]:hover{background:var(--brick-tint)} }
@@ -2407,29 +2407,38 @@ a.parent::before{left:4px;top:31px}
   if(nh&&gn) nh.textContent=ES?('Próximamente: '+gn+(gn===1?' camada':' camadas')):(gn===1?'1 litter coming soon':gn+' litters coming soon');
 
   var NAME={all:ES?'Todas':'All', hl:'Holland Lop', nd:'Netherland Dwarf', x:ES?'Cruzas':'Crosses'};
-  function countOf(k){ return k==='all'?lits.length:lits.filter(function(l){ return l.kind===k; }).length; }
+  /* (30 Dec 2026, Site Idea 329) the litters that still have a rabbit for sale, asked of the records each time: born that day, of that mother; not one whose hour has not come */
+  var forSale=false, soon=0;
+  function onSale(l){ var R=(typeof RABBITS!=='undefined'&&RABBITS)||[]; return R.some(function(r){ if(!r||r.status!=='available'||r.dob!==l.born) return false; var t=r.opensAt?Date.parse(r.opensAt):0; if(t>Date.now()){ soon=soon?Math.min(soon,t):t; return false; } return true; }); }
+  function countOf(k){ return lits.filter(function(l){ return (k==='all'||l.kind===k)&&(!forSale||onSale(l)); }).length; }
+  function saleOf(k){ return lits.filter(function(l){ return (k==='all'||l.kind===k)&&onSale(l); }).length; }
   var order=['hl','nd','x'].map(function(k,i){ return [k,countOf(k),i]; }).filter(function(x){ return x[1]>0; })
     .sort(function(a,b){ return b[1]-a[1]||a[2]-b[2]; }).map(function(x){ return x[0]; });
   var filter='all';
   if(chips&&order.length>1){
     chips.setAttribute('aria-label',ES?'Mostrar':'Show');
-    chips.innerHTML=['all'].concat(order).map(function(k){ return '<button type="button" class="lit-chip" data-k="'+k+'" aria-pressed="'+(k==='all'?'true':'false')+'">'+esc(NAME[k])+'<span class="c">'+countOf(k)+'</span></button>'; }).join('');
+    chips.innerHTML=['all'].concat(order).map(function(k){ return '<button type="button" class="lit-chip" data-k="'+k+'" aria-pressed="'+(k==='all'?'true':'false')+'">'+esc(NAME[k])+'<span class="c">'+countOf(k)+'</span></button>'; }).join('')+'<button type="button" class="lit-chip lit-sale" aria-pressed="false" hidden><i aria-hidden="true"></i>'+(ES?'A la venta':'For sale now')+'<span class="c"></span></button>';
   }
-  var KIND={}; lits.forEach(function(l){ KIND[l.id]=l.kind; });
+  var KIND={}, LIT={}; lits.forEach(function(l){ KIND[l.id]=l.kind; LIT[l.id]=l; });
   function litWord(n){ return n+NB+(ES?(n===1?'camada':'camadas'):(n===1?'litter':'litters')); }
+  function saleChip(){ var c=chips&&chips.querySelector('.lit-sale'); if(!c) return; soon=0; var n=saleOf(filter), all=saleOf('all'); if(!n) forSale=false; c.hidden=!all; c.disabled=!n; c.setAttribute('aria-pressed',forSale?'true':'false'); c.querySelector('.c').textContent=n;
+    [].forEach.call(chips.querySelectorAll('.lit-chip[data-k]'),function(x){ x.querySelector('.c').textContent=countOf(x.getAttribute('data-k')); });
+    if(soon&&soon-Date.now()<864e5){ clearTimeout(saleChip.t); saleChip.t=setTimeout(function(){ apply(false); },soon-Date.now()+500); } }   /* an open page counts again at the hour */
   function apply(say){
-    var shown=0;
-    [].forEach.call(list.children,function(li){ li.hidden=!(filter==='all'||li.getAttribute('data-kind')===filter); });
+    var shown=0; saleChip();
+    [].forEach.call(list.children,function(li){ li.hidden=forSale||!(filter==='all'||li.getAttribute('data-kind')===filter); });
     now.hidden=now.getAttribute('data-off')==='1'||!grow.length||![].some.call(list.children,function(li){ return !li.hidden; });
     [].forEach.call(D.querySelectorAll('#every .lmon, #families .pfam'),function(g){ var n=0;
-      [].forEach.call(g.querySelectorAll('.lrows > .tile'),function(t){ var k=KIND[(t.getAttribute('href')||'').slice(1)]; var on=filter==='all'||(!!k&&k===filter); t.hidden=!on; if(on) n++; });
+      [].forEach.call(g.querySelectorAll('.lrows > .tile'),function(t){ var k=KIND[(t.getAttribute('href')||'').slice(1)]; var on=(filter==='all'||(!!k&&k===filter))&&(!forSale||!!LIT[(t.getAttribute('href')||'').slice(1)]&&onSale(LIT[(t.getAttribute('href')||'').slice(1)])); t.hidden=!on; if(on) n++; });
       g.hidden=!n; var c=g.querySelector('.lmon-n'); if(c) c.textContent=litWord(n); if(g.classList.contains('lmon')) shown+=n; });
-    if(say&&live) live.textContent=filter==='all'?(ES?('Todas las camadas: '+litWord(shown)):('Every litter: '+litWord(shown))):((NAME[filter]||'')+': '+litWord(shown));
+    if(say&&live) live.textContent=filter==='all'?(ES?('Todas las camadas: '+litWord(shown)):('Every litter: '+litWord(shown))):((NAME[filter]||'')+': '+litWord(shown)); if(say&&live&&forSale) live.textContent=(ES?'A la venta: ':'For sale now: ')+litWord(shown);
   }
   if(chips) chips.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.lit-chip'); if(!b) return;
+    var at=b.getBoundingClientRect().top, still=function(){ var d=b.getBoundingClientRect().top-at; if(Math.abs(d)>1) window.scrollBy({top:d,left:0,behavior:'instant'}); };   /* the list above or below gets shorter: the chip stays under the thumb */
+    if(b.classList.contains('lit-sale')){ forSale=!forSale; apply(true); still(); return; }
     filter=b.getAttribute('data-k')||'all';
-    [].forEach.call(chips.querySelectorAll('.lit-chip'),function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
-    apply(true); });
+    [].forEach.call(chips.querySelectorAll('.lit-chip[data-k]'),function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); });
+    apply(true); still(); });
   window.litOrgApply=function(){ apply(false); };
   if(D.readyState==='loading') D.addEventListener('DOMContentLoaded',function(){ apply(false); }); else apply(false);
 })();
