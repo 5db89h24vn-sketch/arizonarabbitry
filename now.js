@@ -431,6 +431,87 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
         var st=main.querySelector('p.state'); if(st) st.insertAdjacentElement('afterend',sec); }
     }
   }
+  function ageAt(dob,when){
+    if(!dob||!when) return '';
+    var a=Date.parse(dob+'T00:00:00Z'), b=Date.parse(when+'T00:00:00Z');   /* (6 Dec 2026) whole days in UTC: a local midnight is an hour short across a clock change */
+    if(isNaN(a)||isNaN(b)||b<a) return '';
+    var d=Math.round((b-a)/86400000);
+    if(d===0) return 'the day it was born';
+    if(d<14)  return d+(d===1?' day old':' days old');
+    if(d<56){
+      var w=Math.floor(d/7), rem=d%7;
+      return w+' week'+(w===1?'':'s')+
+             (rem?(', '+rem+' day'+(rem===1?'':'s')):'')+' old';
+    }
+    var A=new Date(a), B=new Date(b);
+    var mo=(B.getUTCFullYear()-A.getUTCFullYear())*12+(B.getUTCMonth()-A.getUTCMonth())-(B.getUTCDate()<A.getUTCDate()?1:0);
+    if(mo<12){
+      var h=Math.round(d/30.44*2)/2; if(h>11.5) h=11.5;
+      var whole=Math.floor(h);
+      return (h>whole?whole+'\u00BD':String(whole))+' months old';
+    }
+    var y=Math.floor(mo/12), rm=mo%12;
+    return y+' year'+(y===1?'':'s')+(rm?(', '+rm+' month'+(rm===1?'':'s')):'')+' old';
+  }
+
+  function sharedAge(){
+    var m=/^\/(rabbits|conejos)\/([a-z0-9-]+?)(?:\.html)?\/?$/.exec(location.pathname);
+    if(!m || (m[1]==='conejos')!==ES) return;
+    var r=BY[m[2]], facts=D.querySelectorAll('main p.facts'), title=D.querySelector('main h1');
+    if(!r || R.filter(function(x){return x && x.name && slug(x)===m[2];}).length!==1 ||
+       facts.length!==1 || !title || title.textContent.trim()!==r.name || D.querySelector('[data-today-age]')) return;
+    var box=facts[0], dob=r.dob, t, line;
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(dob||'')) return;
+    var birth=Date.parse(dob+'T00:00:00Z');
+    if(!isFinite(birth) || new Date(birth).toISOString().slice(0,10)!==dob) return;
+    function agrees(){
+      var state=r.status==='available'?'open':r.status==='reserved'?'hold':'';
+      if(!state || r.wentHome || r.dob!==dob || !D.querySelector('main p.state .badge.'+state)) return false;
+      var copy=box.cloneNode(true), old=copy.querySelector('[data-today-age]');
+      if(old) old.remove();
+      var time=copy.querySelector('time'), links=D.querySelectorAll('main a[href*="#L"]');
+      if(time && (copy.querySelectorAll('time').length!==1 || time.getAttribute('datetime')!==dob)) return false;
+      if(links.length!==1 || links[0].getAttribute('href')!==(ES?'/es-litters#L':'/litters#L')+dob) return false;
+      var phrase=copy.textContent.split('·').pop().trim().replace(/\s+/g,' '), date=day(dob).replace(/\s+/g,' ');
+      return ES?(phrase==='Nacido el '+date||phrase==='Nacida el '+date):phrase==='Born '+date;
+    }
+    function words(age){
+      if(age==='the day it was born') return ES?'Nació hoy':'Born today';
+      if(!ES) return age;
+      var units={day:'día',days:'días',week:'semana',weeks:'semanas',month:'mes',months:'meses',year:'año',years:'años'};
+      var parts=age.replace(/ old$/,'').split(', '), out=[];
+      for(var i=0;i<parts.length;i++){
+        var p=parts[i].split(' ');
+        if(!units[p[1]]) return '';
+        out.push(p[0]+NB+units[p[1]]);
+      }
+      return out.join(' y ');
+    }
+    function refresh(){
+      clearTimeout(t);
+      try{
+        var today=todayISO(), text=agrees()?words(ageAt(dob,today)):'';
+        if(text){
+          var next=Date.parse(today+'T07:00:00Z')+86400000-Date.now();
+          if(isFinite(next) && next>=0 && next<=86400000){
+            t=setTimeout(refresh,next+250);
+            if(!line){
+              line=D.createElement('span'); line.setAttribute('data-today-age','');
+              line.style.display='block';
+            }
+            if(line.textContent!==' '+text) line.textContent=' '+text;
+            if(!line.parentNode) box.appendChild(line);
+            return;
+          }
+        }
+      }catch(e){}
+      if(line) line.remove();
+    }
+    D.addEventListener('visibilitychange',function(){if(!D.hidden) refresh();});
+    window.addEventListener('pageshow',refresh);
+    refresh();
+  }
+  try{ sharedAge(); }catch(e){}
   try{ rabbitPage(); }catch(e){}
   try{ pageExtras(); }catch(e){}
   /* 407. Only IDs from the two published litterIndex records, cross-checked
