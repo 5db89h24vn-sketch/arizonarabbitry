@@ -356,6 +356,7 @@ html.xmas .hero .facts>details.fact-season+details.fact{grid-column:1 / -1}
 .vsale::before,.gs-sale::before{content:'';flex:none;width:10px;height:12px;transform:translateY(1px);background:var(--brick);
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.9.4c.5 2.1 2.3 3.2 3.4 4.8.9 1.3 1.4 2.7 1.4 4.3 0 3.1-2.5 5.6-5.7 5.6S2.3 12.6 2.3 9.5c0-1.9.9-3.5 2.2-4.7.2 1.3.9 2.3 2 2.7-.6-2.4.6-4.6 2.4-7.1z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8.9.4c.5 2.1 2.3 3.2 3.4 4.8.9 1.3 1.4 2.7 1.4 4.3 0 3.1-2.5 5.6-5.7 5.6S2.3 12.6 2.3 9.5c0-1.9.9-3.5 2.2-4.7.2 1.3.9 2.3 2 2.7-.6-2.4.6-4.6 2.4-7.1z'/%3E%3C/svg%3E") center/contain no-repeat}
 .vsale b,.gs-sale b{font-weight:600}
+.viewer-head #jumpLitters:not([hidden]){grid-row:1;grid-column:2;align-self:center;position:relative;display:flex;align-items:center;gap:5px;color:var(--brick-dk);background:var(--paper-2);font:600 14px/1.4 var(--sans);padding:5px 11px;border:0;border-radius:99px;margin:-5px 0;cursor:pointer;white-space:nowrap}.viewer-head #jumpLitters::before{content:"";position:absolute;inset:-8px 0}
 .viewer-head .vsale{grid-column:1 / -1;grid-row:3;margin-top:9px;font-size:14.5px;line-height:1.4}
 .gs-sale{margin-top:4px;font-size:13.5px;line-height:1.35}
 .gs-sub{text-wrap:balance}   
@@ -1050,6 +1051,11 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 .pair-choice-list{container-type:inline-size}
 @container (max-width:310px){.pair-choice{gap:10px;padding:10px}.pair-choice .pc-face{width:40px;height:40px}.pair-choice b{font-size:17px}}
 .vothers .vo-i small.vo-br{display:block;min-height:2.5em;max-width:84px;margin-top:1px;text-align:center;text-wrap:balance}
+</style>
+<style id="phoenix-arrival">#lead:target{scroll-margin-top:120px}</style>
+<style id="kitStatus">
+#viewerLitters .kit[data-kit] .nowNote{font-family:var(--sans);color:var(--open);font-size:12px;line-height:1.14;font-weight:600;display:block;text-align:left;margin:0}#viewerLitters .kit[data-kit] .markedKit{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;line-height:1.16;gap:1px}#viewerLitters .kit[data-kit].isListed{border-color:var(--open-line);background:var(--open-tint);color:var(--ink);padding-block:2px;padding-right:6px;max-width:100%;flex-wrap:wrap}#viewerLitters .kit[data-kit].isListed .kc{white-space:normal}
+#viewerLitters .litrow:has(.isListed) a.kit[data-kit]{min-height:46px;padding-inline:3px;box-sizing:border-box;display:inline-flex;align-items:center;padding-block:2px}#viewerLitters .litrow:has(.isListed) .kn{line-height:1.16;font-size:14px}#viewerLitters .litrow:has(.isListed) .nowNote{font-size:12px}
 </style>
 </head>
 <body>
@@ -1812,7 +1818,8 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   <div class="wrap">
     
     <div class="faq-find" role="search"><label class="sr-only" for="faqQ">Find an answer</label><svg class="faq-find-i" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><input id="faqQ" class="faq-q" type="search" placeholder="Find an answer" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"><span class="faq-n" id="faqN" aria-hidden="true" hidden></span><span class="sr-only" id="faqNSay" role="status"></span></div>
-    <p class="faq-none" id="faqNone" role="status" hidden>No answer here has those words. Text me, and I'll answer it.</p>
+    <p class="faq-none" id="faqNone" role="status" hidden style="text-wrap:balance">No answer here has those words. <br><a class="litterlink" href="sms:+15202702827">Text&nbsp;me</a>,&nbsp;and I'll answer&nbsp;it.</p>
+    <button id="restoreAnswers" type="button" class="mini" style="min-height:44px;align-items:center;padding-inline:14px;margin:4px 0 8px;font-size:15px" hidden>Show all answers</button>
     
     <p class="faq-near" id="faqNear" hidden><span id="faqNearSay" role="status"></span> <button type="button" class="mini" id="faqExact">Use my exact words</button></p>
     <div class="faq" style="text-align:left">
@@ -6675,6 +6682,64 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var done=function(ok){ cp.textContent=ok?('Copied. Paste it into a text to '+GS_TEL_WORDS+'.'):('Text this to '+GS_TEL_WORDS+': '+m.body.split('\n').filter(Boolean).join(' / ')); cp.hidden=false; };
       try{ navigator.clipboard.writeText(m.body).then(function(){ done(true); },function(){ done(false); }); }catch(e){ done(false); }
     }
+    function paintKitStatus(){
+      if(!parentOpen||!parentKey||!vLit||vLit.hidden) return;
+      var en=document.documentElement.lang==='en', word=en?'Available':'Disponible';
+      var kits=kpChips(), cards=[].slice.call(document.querySelectorAll('#rail>.bunny[data-rid]'));
+      var records=typeof RABBITS!=='undefined'&&Array.isArray(RABBITS)?RABBITS:[];
+      function unique(rows,key,id){
+        var match=null;
+        for(var i=0;i<rows.length;i++){
+          if(rows[i]&&(key?rows[i].getAttribute(key):rows[i].addr)===id){
+            if(match) return null;
+            match=rows[i];
+          }
+        }
+        return match;
+      }
+      function matches(a,id,name){
+        var r=unique(records,null,id), c=unique(cards,'data-rid',id);
+        if(!id||!r||!c||unique(kits,'data-kit',id)!==a||!name||name.nodeValue!==r.name) return false;
+        if(a.getAttribute('href')!=='#p-'+parentKey+'~'+id||r.mother!==parentKey&&r.father!==parentKey) return false;
+        var born=a.closest('.litrow').querySelector('time[datetime]');
+        if(!born||!r.dob||r.dob!==born.dateTime) return false;
+        if(!gsCan(r)||r.reservedOn||r.soldOn||r.wentHome||locked(r)) return false;
+        if(r.opensAt&&!(Date.parse(r.opensAt)<=Date.now())) return false;
+        if(c.dataset.avail!=='1'||c.dataset.ask!==r.name||c.dataset.price!==String(priceOf(r))) return false;
+        var link=c.querySelector('.bunny-link'), tag=c.querySelector('.status');
+        return !!(link&&link.getAttribute('href')===(en?'/rabbits/':'/conejos/')+id&&
+          link.dataset.rabbitView==='#r-'+id&&tag&&tag.classList.contains('st-open')&&
+          tag.textContent.trim()===word&&!c.querySelector('.bget-locked,.st-soon'));
+      }
+      kits.forEach(function(a){
+        var n=a.querySelector('.kn'); if(!n) return;
+        var tag=n.querySelector('.nowNote'), active=matches(a,a.dataset.kit,n.firstChild);
+        if(active&&!tag){
+          tag=document.createElement('span'); tag.className='nowNote'; tag.textContent=word;
+          n.appendChild(tag);
+        }else if(!active&&tag) tag.remove();
+        n.classList.toggle('markedKit',active);
+        a.classList.toggle('isListed',active);
+      });
+    }
+    var kitWatch=null;
+    function watchKitStatus(){
+      if(kitWatch) kitWatch.disconnect();
+      paintKitStatus();
+      var rail=document.getElementById('rail');
+      if(!rail||!window.MutationObserver) return;
+      if(!kitWatch) kitWatch=new MutationObserver(function(changes){
+        if(!parentOpen||!vLit||vLit.hidden){ kitWatch.disconnect(); return; }
+        if(changes.some(function(m){
+          var el=m.target.nodeType===1?m.target:m.target.parentElement;
+          return el&&(el.id==='rail'||el.matches('.bunny,.bunny-link,.bunny-media,.status,.bget')||el.closest('.status'));
+        })) paintKitStatus();
+      });
+      kitWatch.observe(rail,{subtree:true,childList:true,characterData:true,attributes:true,
+        attributeFilter:['data-rid','data-avail','data-ask','data-price','data-rabbit-view','href','class']});
+    }
+    window.addEventListener('pageshow',paintKitStatus);
+    document.addEventListener('visibilitychange',function(){ if(!document.hidden) paintKitStatus(); });
     function paintLitters(p,key){
       if(!vLit) return;
       var mine=LITTERS.filter(function(l){ return !!(l.parents&&l.parents[p.role]===key); });
@@ -6729,6 +6794,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       });
       vLit.innerHTML=html;
       vLit.hidden=false;
+      watchKitStatus();
     }
     var vPed=document.getElementById('viewerPed'),
         vTags=document.getElementById('viewerTags'),
@@ -7138,6 +7204,49 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         return openParentNow(key);
       });
     }
+        var litterJump=null, jumpObserver=null;
+    function dropLitterJump(){
+      if(jumpObserver){jumpObserver.disconnect();jumpObserver=null;}
+      if(litterJump){litterJump.remove();litterJump=null;}
+    }
+    function addLitterJump(){
+      dropLitterJump();
+      if(!parentOpen||!vLit||vLit.hidden||!vName||!vAbout||!vAboutPanel) return;
+      var links=vLit.querySelectorAll('a.litrow-main[href]'), ids=[];
+      for(var i=0;i<links.length;i++){
+        var id=links[i].hash;
+        if(/^#L\d{4}-\d{2}-\d{2}$/.test(id)&&ids.indexOf(id)<0) ids.push(id);
+      }
+      if(!ids.length) return;
+      var head=vName.parentNode, jump=document.createElement('button');
+      litterJump=jump;
+      jump.id='jumpLitters'; jump.type='button'; jump.setAttribute('aria-controls',vLit.id);
+      jump.textContent=ids.length+(gsES()?(ids.length===1?' camada':' camadas'):(ids.length===1?' litter':' litters'));
+      jump.insertAdjacentHTML('beforeend','<svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>');
+      function fit(){
+        if(litterJump!==jump||!parentOpen) return;
+        jump.hidden=false;
+        var a=vName.getBoundingClientRect(), b=jump.getBoundingClientRect();
+        var name=document.createRange();name.selectNodeContents(vName);
+        var t=name.getBoundingClientRect();
+        jump.hidden=!a.width||!b.width||t.right>b.left-6||t.height>parseFloat(getComputedStyle(vName).fontSize)*1.6||b.right>head.getBoundingClientRect().right+1||vName.scrollWidth>vName.clientWidth+1;
+      }
+      jump.addEventListener('click',function(){
+        if(litterJump!==jump||!parentOpen||!links[0].isConnected) return;
+        if(vAboutPanel.hidden){ vAboutPanel.hidden=false; vAbout.setAttribute('aria-expanded','true'); }
+        links[0].focus({preventScroll:true});
+        vLit.scrollIntoView({block:'center',behavior:'instant'});
+        links[0].scrollIntoView({block:'center',behavior:'instant'});
+      });
+      head.appendChild(jump);fit();
+      if(window.ResizeObserver){
+        var width=head.clientWidth;
+        jumpObserver=new ResizeObserver(function(){
+          if(width!==head.clientWidth){width=head.clientWidth;fit();}
+        }); jumpObserver.observe(head);
+      }
+      if(document.fonts)document.fonts.ready.then(fit);
+    }
     function openParentNow(key){
       var p=HAVE_PARENTS&&PARENTS[key]; if(!p) return false;
       vWith=null; vConfirm=null; vw.classList.remove('vpair');
@@ -7218,7 +7327,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       if(vShare){ vShare.hidden=!(shareAble&&parentShareable(p)); vShare.setAttribute('aria-label', 'Share ' + (p.name||role)); }   /* its own name (the Spanish page's runtime turns it into Compartir a ...) */
       setTimeout(kpSync,0);   /* (Round 144) an address naming one of its babies (#p-<key>~<baby>) opens that baby's card */
       writeAddr(parentFromHash()===key?location.hash:'#p-'+key);
-      vw.classList.add('open'); trailPaint();
+      vw.classList.add('open'); trailPaint(); addLitterJump();
       document.body.classList.add('locked');
       fitBlocks();
       fitCaption();
@@ -7852,7 +7961,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       var cover=r.photo||shots[0].src;
       cancelViewerClose();
       lastFocus=document.activeElement;
-      parentOpen=false;
+      parentOpen=false; dropLitterJump();
       var pq=vWith?gsQuote(r,vWith):null;
       var oldFaces=vName.parentNode&&vName.parentNode.querySelector('.vtwo-faces'); if(oldFaces) oldFaces.parentNode.removeChild(oldFaces);
       vName.textContent=vWith?(r.name+(gsES()?' y ':' and ')+vWith.name):r.name;
@@ -8091,7 +8200,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         lastRouted=location.hash||'';
       }
       var wasParent=parentOpen;
-      parentOpen=false;
+      parentOpen=false; dropLitterJump();
       var back=lastFocus;
       if(!back||back===document.body||back===document.documentElement||!document.documentElement.contains(back)||vw.contains(back)) back=null;
       var returnOrigin=back;   /* Safari restores scroll after popstate: the actual opener can be briefly offscreen. */
@@ -8317,7 +8426,10 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     })();
     (function(){
       var q=document.getElementById('faqQ'), none=document.getElementById('faqNone'), faq=document.querySelector('#faq .faq');
-      if(!q||!faq) return;
+      if(!q||!faq) return; var resetAnswers=document.getElementById('restoreAnswers');
+      if(resetAnswers) resetAnswers.addEventListener('click',function(){
+        q.value=''; q.dispatchEvent(new Event('input',{bubbles:true})); q.focus();
+      });
       var topics=[].slice.call(faq.querySelectorAll('details.topic'));
       var fold=function(t){ return String(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\s+/g,' '); };
       var rows=[], was=null, exact=false;
@@ -8341,7 +8453,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
         if(!words.length){
           rows.forEach(function(r){ r.d.hidden=false; });
           topics.forEach(function(t,i){ t.hidden=false; if(was) t.open=was[i]; });
-          was=null; if(none) none.hidden=true; if(near) near.hidden=true; tally(0); return;
+          was=null; if(none) none.hidden=true; if(resetAnswers) resetAnswers.hidden=true; if(near) near.hidden=true; tally(0); return;
         }
         if(!was){ was=topics.map(function(t){ return t.open; }); read(); }
         var n=0;
@@ -8353,7 +8465,7 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
             (qs.length>1?qs.slice(0,-1).join(', ')+(esF?' y ':' and ')+qs[qs.length-1]:qs[0]); }
         if(near) near.hidden=!shown.length;
         topics.forEach(function(t){ var any=rows.some(function(r){ return r.t===t&&!r.d.hidden; }); t.hidden=!any; if(any) t.open=true; });
-        if(none) none.hidden=n>0;
+        if(none) none.hidden=n>0; if(resetAnswers) resetAnswers.hidden=n>0;
         tally(n,!!shown.length);
       }
       q.addEventListener('input',function(){ exact=false; find(); });
