@@ -403,12 +403,13 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
       var rows=main.querySelector('ul.rows');
       if(rows){ var li=D.createElement('li'); li.innerHTML='<a href="'+HOME+'#r-'+escA(a)+'"><span><b>'+(ES?'El anuncio completo':'The full listing')+'</b><small>'+(ES?'Todas las fotos y el video, el historial de precios, los pagos':'Every photo and the clip, the price history, payment plans')+'</small></span>'+chev+'</a>'; rows.insertBefore(li,rows.firstChild); }
     }
-    /* 227: who is still here */
-    if(r.status==='adopted'&&!main.querySelector('.still')){
-      var avail=R.filter(function(x){ return x&&x.status==='available'&&x!==r&&!(x.opensAt&&Date.parse(x.opensAt)>Date.now()); });
+    /* 227: who is still here. (Site Idea 426, 29 Dec 2026) Littermates also on the page of a rabbit that is reserved, staying, or sold and still here; the row of others of its
+       kind stays with the rabbits that went home. */
+    if(r.status!=='available'&&!main.querySelector('.still')){
+      var avail=R.filter(function(x){ return x&&x.status==='available'&&!x.reservedOn&&!x.wentHome&&!x.keptOn&&priceOf(x)>0&&x!==r&&!(x.opensAt&&Date.parse(x.opensAt)>Date.now()); });
       var mates=avail.filter(function(x){ return x.dob&&x.dob===r.dob&&x.mother===r.mother; }), head;
       if(mates.length) head=ES?('Siguen aquí, de la camada de '+r.name):('Still here from '+r.name+'’s litter');
-      else { var fam=/^Holland Lop/i.test(String(r.breed||''))?/^Holland Lop/i:/^Netherland Dwarf/i; mates=avail.filter(function(x){ return fam.test(String(x.breed||'')); }).slice(0,6); head=ES?('A la venta, como '+r.name):('For sale now, like '+r.name); }
+      else if(r.status==='adopted'){ var fam=/^Holland Lop/i.test(String(r.breed||''))?/^Holland Lop/i:/^Netherland Dwarf/i; mates=avail.filter(function(x){ return fam.test(String(x.breed||'')); }).slice(0,6); head=ES?('A la venta, como '+r.name):('For sale now, like '+r.name); }
       if(mates.length){ var sec=D.createElement('section'); sec.className='still';
         sec.innerHTML='<h2>'+escA(tie3(head))+'</h2><ul>'+mates.map(function(x){ var ph=real(x.photo)?'<img src="'+escA(abs(x.photo))+'" alt="" loading="lazy" width="44" height="44">':'';
           return '<li><a href="/'+(ES?'conejos':'rabbits')+'/'+escA(slug(x))+'">'+ph+'<span><b>'+escA(x.name)+'</b><small>$'+priceOf(x)+'</small></span></a></li>'; }).join('')+'</ul>';
@@ -438,8 +439,8 @@ b.innerHTML=(fp?'<picture style="display:contents"><source type="image/avif" med
         unique[key]=unique[key]===undefined?item:null;
       });
       var me=unique[path[2]];
-      // 227 already has a separate "Still here" section on adopted pages.
-      if(!me||me.dob!==born||me.status==='adopted'||!me.mother) return [];
+      // 227 and 426 show them with their faces and prices on every page whose rabbit is not for sale.
+      if(!me||me.dob!==born||me.status!=='available'||!me.mother) return [];
       return ids.filter(function(id){
         var x=unique[id];
         return x&&x!==me&&x.status==='available'&&x.dob===born&&x.mother===me.mother&&
