@@ -3612,7 +3612,12 @@ a.parent::before{left:4px;top:31px}
         var shelfOn=shelf && shelf.width>0 && shelf.height>0 && shelf.top<h+(on?24:-8) && shelf.bottom>(on?-24:8);
         var wl=wlForm?wlForm.getBoundingClientRect():null;   /* (26 Dec 2026) the corner sat over the waitlist's Send button on a phone and took its taps: it steps aside for the form as it does for the grid and the shelf */
         var wlOn=wl && wl.width>0 && wl.height>0 && wl.top<h+(on?24:-8) && wl.bottom>(on?-24:8);
-        root.classList.toggle('at-rabbit-grid',(b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8)) || !!shelfOn || !!wlOn);
+        var railOn=b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8);
+        root.classList.toggle('at-rabbit-grid',railOn || !!shelfOn || !!wlOn);
+        /* (29 Dec 2026, owner) out from the first scroll: the ring and the menu lines alone over the first screen, the rabbits and the coming litters; the whole button past them; gone for the form.
+           Under 360px the words of a Reserve button come too near the edge, so there it leaves for the rabbits as before (matchMedia is the page's own, so Larger text counts) */
+        var hero=document.getElementById('top'), hb=hero?hero.getBoundingClientRect().bottom:0, cards=railOn || !!shelfOn;
+        root.classList.toggle('co-mini',!wlOn && scrollPos()>(root.classList.contains('co-mini')?40:72) && (cards ? !window.matchMedia('(max-width:359px)').matches : hb>h*.35));
       }
       onScrollChange(gridClear); window.addEventListener('resize',gridClear);
       if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
@@ -3623,7 +3628,7 @@ a.parent::before{left:4px;top:31px}
     function setLabel(t){
       if(lab.textContent===t) return;
       var from=pill.getBoundingClientRect().width;
-      if(!lab.textContent || !from){ lab.textContent=t; return; }
+      if(!lab.textContent || !from || lab.scrollWidth>lab.clientWidth+1){ pill.style.width=''; lab.textContent=t; return; }   /* short, or still growing back: only the word changes, its width is the style sheet's */
       pill.style.width=''; lab.textContent=t;
       var to=pill.getBoundingClientRect().width;
       pill.style.width=from+'px'; void pill.offsetWidth; pill.style.width=to+'px';
@@ -11057,6 +11062,24 @@ land-lit.land-low{border-top:0}
 @keyframes landlit{18%,56%{opacity:1}}
 @media (prefers-reduced-motion:reduce){land-lit{animation:none;opacity:1}}
 .vped-card .ped-fold>summary:focus-visible{outline-offset:-4px;border-radius:17px}
+</style>
+<style id="corner-sooner">
+@media(max-width:599px){
+  .corner-label{max-width:230px;transition:max-width .28s cubic-bezier(0,0,.2,1),opacity .18s}
+  .corner-ring{transition:width .28s cubic-bezier(0,0,.2,1),height .28s cubic-bezier(0,0,.2,1)}
+  .corner-pill{transition:width .22s cubic-bezier(0,0,.2,1),height .28s cubic-bezier(0,0,.2,1),padding .28s cubic-bezier(0,0,.2,1),margin .28s cubic-bezier(0,0,.2,1),opacity var(--cood,.16s) var(--cooe,ease-out) var(--coodl,0s)}
+  html.thumb.co-mini:not(.at-contact):not(.pick) body:not(.locked) .corner:not(.away){visibility:visible;--cox:0px;--cosx:1;--cosy:1;--coo:1;--cope:auto;--cod:var(--float-in);--coe:var(--float-in-ease);--cowd:var(--float-wob);--cowe:var(--float-wob-ease);--cov:0s;--cood:.16s;--cooe:ease-out;--coodl:0s}
+  html.thumb.co-mini .corner-pill{width:auto!important;height:44px;gap:0;padding:0 5px;margin-right:-4px}
+  html.thumb.co-mini .corner-ring{width:32px;height:32px}
+  html.thumb.co-mini .corner-ring circle{stroke-width:2}
+  html.thumb.co-mini .corner-pill::after{position:absolute;left:50%;top:50%;width:14px;height:10px;margin:-5px 0 0 -7px;border:0;transform:none;transition:none;background:linear-gradient(currentColor,currentColor) 0 0/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/14px 2px no-repeat}
+  html.thumb.co-mini .corner-pill[aria-expanded="true"]::after{width:8px;height:8px;margin:-6px 0 0 -4px;background:none;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+  html.thumb.co-mini .corner-label{max-width:0;opacity:0}
+  html.thumb.co-mini .corner-up{opacity:0;visibility:hidden}
+  html.thumb.co-mini .corner-sheet{bottom:54px}
+}
+@media(max-width:374px){html.thumb.co-mini .corner-pill{margin-right:-6px}}
+@media(max-width:599px) and (prefers-reduced-motion:reduce){.corner-label,.corner-ring,.corner-pill{transition:none}}
 </style>
 <style id="ped-rows">
 
