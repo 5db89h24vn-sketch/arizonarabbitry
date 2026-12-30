@@ -1455,6 +1455,20 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
 @media(max-width:459px){:lang(es) .wl-row,:lang(es) .alert-row,:lang(es) #viewerComing .vcm-form{flex-wrap:wrap}:lang(es) .wl-row input[type=email],:lang(es) .alert-row input[type=email],:lang(es) #viewerComing .vcm-form input[type=email]{flex:1 1 100%}:lang(es) .wl-row .btn,:lang(es) .alert-row .alert-btn,:lang(es) #viewerComing .vcm-form .btn{flex:1 1 100%}}
 </style>
 <style id="n24-skip">.skipc{position:absolute;left:16px;top:-90px;z-index:300;display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:9px;background:var(--brick-fill,#A0522D);color:#fff;font-weight:600;font-size:16px;text-decoration:none}.skipc:focus{top:10px;outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}#content:focus{outline:none}</style>
+<style id="month-jump-412">
+.monthHead{display:flex;align-items:center;justify-content:space-between;column-gap:8px;row-gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.monthHead #everyH{margin:0}
+.monthJump{position:relative;display:inline-flex;align-items:center;justify-content:center;margin:-9px 0;min-height:44px}
+.monthJump[hidden]{display:none}
+.monthFace{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;color:var(--brick-dk);font-weight:600;font-size:14px;background:var(--paper-2);border-radius:99px;line-height:1.4}
+.monthPicker{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font:inherit}
+.monthJump:focus-within .monthFace{outline:2px solid var(--brick-dk);outline-offset:2px}
+@media(max-width:355px){
+  html[lang="es"] .monthHead{column-gap:4px}
+  html[lang="es"] .monthFace{font-size:13px;letter-spacing:-.01em;gap:2px;padding-inline:4px}
+  html[lang="es"] .monthFace svg{width:10px}
+}
+</style>
 </head>
 <body><a class="skipc" href="#content">Saltar al contenido</a>
 
@@ -3769,6 +3783,37 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
 })();
 </script>
 
+<script id="month-select-412">(function(){
+  const archive=document.getElementById('every'), heading=document.getElementById('everyH');
+  if(!archive||!heading||!archive.contains(heading))return;
+  const es=document.documentElement.lang==='es', prompt=es?'Ir al mes':'Jump to month';
+  const row=document.createElement('div'), wrap=document.createElement('label');
+  const face=document.createElement('span'), picker=document.createElement('select');
+  row.className='monthHead';wrap.className='monthJump';wrap.hidden=true;
+  face.className='monthFace';face.setAttribute('aria-hidden','true');face.textContent=prompt;
+  face.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>');
+  picker.className='monthPicker';
+  picker.setAttribute('aria-label',es?'Ir al mes de nacimiento':'Jump to birth month');
+  wrap.append(face,picker);heading.before(row);row.append(heading,wrap);
+  function sync(){
+    const months=archive.querySelectorAll('.lmon:not([hidden]) .lmon-h[id]');
+    wrap.hidden=months.length<2;
+    const empty=new Option(prompt,'',true,true);empty.disabled=true;
+    picker.replaceChildren(empty);
+    for(const title of months)picker.add(new Option(title.textContent,title.id));
+  }
+  picker.addEventListener('change',()=>{
+    const title=document.getElementById(picker.value);
+    picker.selectedIndex=0;
+    if(!title||archive.hidden||wrap.hidden||!title.matches('#every .lmon:not([hidden]) .lmon-h'))return;
+    title.tabIndex=-1;title.focus({preventScroll:true});
+    title.scrollIntoView({block:'start',behavior:'instant'});
+    window.scrollBy({top:-18,behavior:'instant'});
+  });
+  sync();
+  const observer=new MutationObserver(sync);
+  for(const section of archive.querySelectorAll('.lmon'))observer.observe(section,{attributeFilter:['hidden']});
+})();</script>
 <script src="trail.js?v=0bd2f099" defer></script>
 <script src="count.js?v=215595bf" defer></script>
 <script>
