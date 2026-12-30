@@ -1084,6 +1084,23 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 @container (max-width:339px){.fam-b{gap:7px;padding:0 9px 0 8px;font-size:14.5px}.fam-face,.fam-b .vpf-ic{width:28px;height:28px}.fam-go{margin-right:1px}}
 @container (max-width:289px){.fam-b{gap:5px;padding:0 7px 0 6px;font-size:14px}.fam-face,.fam-b .vpf-ic{width:26px;height:26px}.fam-b .vpf-ic svg{width:16px;height:16px}.fam-face+.fam-face{margin-left:-10px}}
 </style>
+<style id="doe-buck">
+:root{--sx-doe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F3' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.4' r='5.6'/%3E%3Cpath d='M12 14v7.8M8.2 18.2h7.6'/%3E%3C/svg%3E") 50%/66% no-repeat #B34E67;--sx-buck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F3' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.6' cy='14.4' r='5.6'/%3E%3Cpath d='M13.6 10.4 20.6 3.4M14.6 3.4h6v6'/%3E%3C/svg%3E") 50%/66% no-repeat #57504A}
+html[data-look="dim"]{--sx-doe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D251F' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.4' r='5.6'/%3E%3Cpath d='M12 14v7.8M8.2 18.2h7.6'/%3E%3C/svg%3E") 50%/66% no-repeat #DE8999;--sx-buck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D251F' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.6' cy='14.4' r='5.6'/%3E%3Cpath d='M13.6 10.4 20.6 3.4M14.6 3.4h6v6'/%3E%3C/svg%3E") 50%/66% no-repeat #8F8072}
+.sx-doe::before,.side-dam>.ped-prow:has(>img)::before,a.lsh-p[aria-label^="Mother,"]::before,a.lsh-p[aria-label^="Madre,"]::before,a.parent[aria-label^="Mother,"]::before,a.parent[aria-label^="Madre,"]::before,.sx-buck::before,.side-sire>.ped-prow:has(>img)::before,a.lsh-p[aria-label^="Father,"]::before,a.lsh-p[aria-label^="Padre,"]::before,a.parent[aria-label^="Father,"]::before,a.parent[aria-label^="Padre,"]::before{content:"";position:absolute;z-index:1;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1.5px var(--sx-ring,var(--card));pointer-events:none}
+.sx-doe::before,.side-dam>.ped-prow:has(>img)::before,a.lsh-p[aria-label^="Mother,"]::before,a.lsh-p[aria-label^="Madre,"]::before,a.parent[aria-label^="Mother,"]::before,a.parent[aria-label^="Madre,"]::before{background:var(--sx-doe)}
+.sx-buck::before,.side-sire>.ped-prow:has(>img)::before,a.lsh-p[aria-label^="Father,"]::before,a.lsh-p[aria-label^="Padre,"]::before,a.parent[aria-label^="Father,"]::before,a.parent[aria-label^="Padre,"]::before{background:var(--sx-buck)}
+a.lsh-p,.ped-prow{position:relative}
+a.lsh-p::before{left:calc(50% - var(--lshf)/2 - 1px);top:calc(6px + var(--lshf) - 14px)}
+a.parent::before{left:4px;top:31px}
+.ped-prow::before{left:13px;top:calc(50% + 8px)}
+#producers .pq-pic::before{left:-4px;bottom:-3px}
+#producers .pro-face::before{left:0;bottom:0;width:22px;height:22px;box-shadow:0 0 0 2px var(--paper-2)}
+.sx-kd::before,.sx-kb::before{content:"";flex:none;display:inline-block;width:15px;height:15px;border-radius:50%;vertical-align:-3px;background:var(--sx-doe)}
+.sx-kb::before{background:var(--sx-buck)}
+.pq-l.sx-kd::before,.pq-l.sx-kb::before{align-self:center}
+.pro-sex.sx-kd::before,.pro-sex.sx-kb::before{margin-right:7px}
+</style>
 </head>
 <body>
 
@@ -5669,11 +5686,14 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function proTie3(s){ var w=s.split(' '); return w.length<3?s:w.slice(0,-1).join(' ')+' '+w[w.length-1]; }
     function proFace(p,size){ var frames=framesOf(p.photos||[]), src=(frames[0]&&frames[0].src)||'';
       return src?'<img src="'+esc(src)+'"'+sizedAttrs(src,size)+' alt="" loading="lazy">':''; }
+    var SXES=document.documentElement.lang==='es';   /* (Site Idea 403, his pick S1) the doe or buck mark at the corner of a producer's picture, from the record's role; and the role in words, once, for a screen reader */
+    function sxC(p){ return p.role==='mother'?' sx-doe':(p.role==='father'?' sx-buck':''); }
+    function sxW(p){ return p.role?('<span class="sr-only">'+(p.role==='mother'?(SXES?', hembra':', doe (female)'):(SXES?', macho':', buck (male)'))+'</span>'):''; }
     function proCard(k,c){
       var p=PARENTS[k];
       return '<a class="pro-card" href="#p-'+esc(k)+'" style="--c:'+c+'">'+
-        '<span class="pro-face">'+proFace(p,'100px')+(p.pedigreed?'<span class="pro-seal" aria-hidden="true"></span>':'')+'</span>'+
-        '<b>'+esc(p.name)+'</b>'+(p.variety?'<span class="pro-what">'+proTie3(esc(p.variety))+'</span>':'')+
+        '<span class="pro-face'+sxC(p)+'">'+proFace(p,'100px')+(p.pedigreed?'<span class="pro-seal" aria-hidden="true"></span>':'')+'</span>'+
+        '<b>'+esc(p.name)+'</b>'+sxW(p)+(p.variety?'<span class="pro-what">'+proTie3(esc(p.variety))+'</span>':'')+
         (p.pedigreed?'<span class="sr-only">Pedigreed</span>':'')+'</a>';
     }
     function srcOf(k){ var s=PARENTS[k]&&PARENTS[k].from; return (HAVE_SOURCES&&s&&SOURCES[s])?s:''; }
@@ -5685,9 +5705,9 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
     function proIsOpen(n,sub){ return Object.prototype.hasOwnProperty.call(proOpen,n) ? proOpen[n] : !!sub; }   /* a breed: closed until asked; its crosses: open with it */
     function proHead(n,id,open){ return '<button type="button" class="pro-tog pro-top" aria-expanded="'+(open?'true':'false')+'" aria-controls="'+id+'" data-pname="'+esc(n)+'"><span class="pro-tn">'+esc(n)+'</span><span class="pro-chip" aria-hidden="true"><i class="pro-car"></i></span></button>'; }
     function proQuick(G,subs,open){   /* the closed card's overview: every face, by sex, each its own link (outside the button) */
-      var row=function(label,ks){ return ks.length?'<div class="pq-row"><p class="pq-l"><span>'+label+'</span><b>'+ks.length+'</b></p><div class="pq-faces">'+ks.map(function(k){ var p=PARENTS[k];
-        return '<a class="pq-f" href="#p-'+esc(k)+'"><span class="pq-pic">'+proFace(p,'48px')+(p.pedigreed?'<span class="pro-seal" aria-hidden="true"></span>':'')+'</span><span class="pq-n">'+esc(p.name)+'</span>'+(p.pedigreed?'<span class="sr-only">Pedigreed</span>':'')+'</a>'; }).join('')+'</div></div>':''; };
-      return '<div class="pro-quick"'+(open?' hidden':'')+'>'+row('Does (females)',G.does)+row('Bucks (males)',G.bucks)+subs.map(function(x){ return row(esc(x),G.subs[x].does.concat(G.subs[x].bucks)); }).join('')+'</div>'; }
+      var row=function(label,ks,sx){ return ks.length?'<div class="pq-row"><p class="pq-l'+(sx?' '+sx:'')+'"><span>'+label+'</span><b>'+ks.length+'</b></p><div class="pq-faces">'+ks.map(function(k){ var p=PARENTS[k];
+        return '<a class="pq-f" href="#p-'+esc(k)+'"><span class="pq-pic'+sxC(p)+'">'+proFace(p,'48px')+(p.pedigreed?'<span class="pro-seal" aria-hidden="true"></span>':'')+'</span><span class="pq-n">'+esc(p.name)+'</span>'+sxW(p)+(p.pedigreed?'<span class="sr-only">Pedigreed</span>':'')+'</a>'; }).join('')+'</div></div>':''; };
+      return '<div class="pro-quick"'+(open?' hidden':'')+'>'+row('Does (females)',G.does,'sx-kd')+row('Bucks (males)',G.bucks,'sx-kb')+subs.map(function(x){ return row(esc(x),G.subs[x].does.concat(G.subs[x].bucks)); }).join('')+'</div>'; }
     function proTog(n,id,open,T){ var ks=T.does.concat(T.bucks).slice(0,5);
       return '<button type="button" class="pro-tog" aria-expanded="'+(open?'true':'false')+'" aria-controls="'+id+'" data-pname="'+esc(n)+'"><span class="pro-tn">'+esc(n)+'</span><i class="pro-car" aria-hidden="true"></i>'+
         '<span class="pro-peek" aria-hidden="true">'+ks.map(function(k){ return '<span class="pro-pf">'+proFace(PARENTS[k],'30px')+'</span>'; }).join('')+'</span></button>'; }
@@ -5738,13 +5758,13 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
       box.style.setProperty('--d',String(d)); box.style.setProperty('--b',String(b));
       box.style.setProperty('--dv',String(d+1));   /* the gap between the does and the bucks: the line's column (Round 193v) */
       var proGrid=function(T){ var h='';
-        if(T.does.length) h+='<p class="pro-sex" style="--cs:1;--ce:'+(d+1)+'">Does (females)</p>'+
+        if(T.does.length) h+='<p class="pro-sex sx-kd" style="--cs:1;--ce:'+(d+1)+'">Does (females)</p>'+
           T.does.map(function(k,i){ return proCard(k,i+1); }).join('');
-        else if(T.bucks.length) h+='<p class="pro-sex pro-empty" style="--cs:1;--ce:'+(d+1)+'">Does (females)</p>'+
+        else if(T.bucks.length) h+='<p class="pro-sex pro-empty sx-kd" style="--cs:1;--ce:'+(d+1)+'">Does (females)</p>'+
           '<p class="pro-none" style="--cs:1;--ce:'+(d+1)+'">There are no females in this group.</p>';
-        if(T.bucks.length) h+='<p class="pro-sex" style="--cs:'+(d+2)+';--ce:'+(d+2+b)+'">Bucks (males)</p>'+
+        if(T.bucks.length) h+='<p class="pro-sex sx-kb" style="--cs:'+(d+2)+';--ce:'+(d+2+b)+'">Bucks (males)</p>'+
           T.bucks.map(function(k,i){ return proCard(k,d+2+i); }).join('');
-        else if(T.does.length) h+='<p class="pro-sex pro-empty" style="--cs:'+(d+2)+';--ce:'+(d+2+b)+'">Bucks (males)</p>'+
+        else if(T.does.length) h+='<p class="pro-sex pro-empty sx-kb" style="--cs:'+(d+2)+';--ce:'+(d+2+b)+'">Bucks (males)</p>'+
           '<p class="pro-none" style="--cs:'+(d+2)+';--ce:'+(d+2+b)+'">There are no males in this group.</p>';
         return h?'<div class="pro-grid">'+h+'</div>':''; };
       box.innerHTML=order.map(function(g){

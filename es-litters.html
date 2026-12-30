@@ -1469,6 +1469,22 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
   html[lang="es"] .monthFace svg{width:10px}
 }
 </style>
+<style id="doe-buck">
+:root{--sx-doe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F3' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.4' r='5.6'/%3E%3Cpath d='M12 14v7.8M8.2 18.2h7.6'/%3E%3C/svg%3E") 50%/66% no-repeat #B34E67;--sx-buck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FBF8F3' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.6' cy='14.4' r='5.6'/%3E%3Cpath d='M13.6 10.4 20.6 3.4M14.6 3.4h6v6'/%3E%3C/svg%3E") 50%/66% no-repeat #57504A}
+html[data-look="dim"]{--sx-doe:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D251F' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8.4' r='5.6'/%3E%3Cpath d='M12 14v7.8M8.2 18.2h7.6'/%3E%3C/svg%3E") 50%/66% no-repeat #DE8999;--sx-buck:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232D251F' stroke-width='2.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9.6' cy='14.4' r='5.6'/%3E%3Cpath d='M13.6 10.4 20.6 3.4M14.6 3.4h6v6'/%3E%3C/svg%3E") 50%/66% no-repeat #8F8072}
+a.nc-p[aria-label^="Mother,"]::before,a.nc-p[aria-label^="Madre,"]::before,a.pfam-p[aria-label^="Mother,"]::before,a.pfam-p[aria-label^="Madre,"]::before,a.parent[aria-label^="Mother,"]::before,a.parent[aria-label^="Madre,"]::before,a.nc-p[aria-label^="Father,"]::before,a.nc-p[aria-label^="Padre,"]::before,a.pfam-p[aria-label^="Father,"]::before,a.pfam-p[aria-label^="Padre,"]::before,a.parent[aria-label^="Father,"]::before,a.parent[aria-label^="Padre,"]::before{content:"";position:absolute;z-index:1;width:15px;height:15px;border-radius:50%;box-shadow:0 0 0 1.5px var(--sx-ring,var(--card));pointer-events:none}
+a.nc-p[aria-label^="Mother,"]::before,a.nc-p[aria-label^="Madre,"]::before,a.pfam-p[aria-label^="Mother,"]::before,a.pfam-p[aria-label^="Madre,"]::before,a.parent[aria-label^="Mother,"]::before,a.parent[aria-label^="Madre,"]::before{background:var(--sx-doe)}
+a.nc-p[aria-label^="Father,"]::before,a.nc-p[aria-label^="Padre,"]::before,a.pfam-p[aria-label^="Father,"]::before,a.pfam-p[aria-label^="Padre,"]::before,a.parent[aria-label^="Father,"]::before,a.parent[aria-label^="Padre,"]::before{background:var(--sx-buck)}
+a.nc-p,a.pfam-p{position:relative}
+a.nc-p::before{left:-1px;bottom:-1px;width:16px;height:16px}
+a.pfam-p::before{left:-1px;bottom:-1px;--sx-ring:var(--paper)}
+a.parent::before{left:4px;top:31px}
+.sx-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 12px}
+.sx-hd>.lsec-h{margin:0}
+.sx-key{display:flex;align-items:center;margin:0;font-size:12.5px;font-weight:500;line-height:1.2;color:var(--ink-soft)}
+.sx-key i{flex:none;width:15px;height:15px;margin-right:5px;border-radius:50%;background:var(--sx-doe)}
+.sx-key span+i{margin-left:12px;background:var(--sx-buck)}
+</style>
 </head>
 <body><a class="skipc" href="#content">Saltar al contenido</a>
 
@@ -2464,7 +2480,7 @@ img[src*="litter-2026-11-26"]{object-fit:contain!important;background:var(--pape
 </div>
 <p class="sr-only" id="litLive" aria-live="polite"></p>
 <section class="lnow" id="now" aria-labelledby="nowH" hidden>
-  <h2 class="lsec-h" id="nowH"></h2>
+  <div class="sx-hd"><h2 class="lsec-h" id="nowH"></h2><p class="sx-key" aria-hidden="true"><i></i><span>Madre</span><i></i><span>Padre</span></p></div>
   <ul class="nc-row" id="nowRow"></ul>
 </section>
 <script>
