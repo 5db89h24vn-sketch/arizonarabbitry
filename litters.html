@@ -3344,7 +3344,8 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       var facts=[];
       if(line&&line.textContent.trim()) facts.push(line.textContent.trim());
       if(h&&h.textContent.trim()) facts.push(h.textContent.trim());
-      if(rdy&&rdy.textContent.trim()) facts.push(rdy.textContent.trim());
+      var day=rdy&&rdy.cloneNode(true), tick=day&&day.querySelector('.vchk'); if(tick) tick.parentNode.removeChild(tick);
+      if(day&&day.textContent.trim()) facts.push(day.textContent.trim());
       vMeta.textContent='';
       facts.forEach(function(x,k){
         var u=document.createElement('span'); u.className='u'; u.textContent=(k?'· ':'')+x;
