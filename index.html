@@ -983,6 +983,20 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
 .vothers .vo-i b{margin-top:5px;font-weight:500;font-size:12px;line-height:1.25;color:var(--ink-soft);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .vothers .vo-i small{font-size:12px;line-height:1.25;color:var(--ink-faint)}
 .vothers:not(.vo-few) .vo-track>li:not(.on) .vo-i b{max-width:64px}
+@media(min-width:320px) and (max-width:480px){
+  .vothers:not(.vo-few) .vo-track>li:not(.on) .vo-i b{max-width:100%}
+  .vothers:not(.vo-few) .vo-car{justify-content:center;margin-inline:-6px;gap:4px}
+  .vothers:not(.vo-few) .vo-track>li{min-width:0}
+  .vothers:not(.vo-few) .vo-track{max-width:252px;padding-inline:84px;mask-image:none}
+  @media(max-width:389px){
+    .vothers:not(.vo-few)>small{display:block;text-align:center;padding-inline:43px}
+    .vothers:not(.vo-few) .vo-car{position:relative;margin-inline:0}
+    .vothers:not(.vo-few) .vo-car>.lsh-arr{position:absolute;z-index:1;top:-31px;margin:0}
+    .vothers:not(.vo-few) .vo-car>.lsh-arr::before{inset:-7px -5px -3px}
+    .vothers:not(.vo-few) .vo-prev{left:0}
+    .vothers:not(.vo-few) .vo-next{right:0}
+  }
+}
 .vothers .vo-track>li.on .vo-i b{font-weight:600;color:var(--ink)}
 .vothers .vo-track>li.on .vo-i small{color:var(--ink-soft)}
 .vothers .vo-i:focus-visible{outline-offset:-2px;border-radius:10px}
