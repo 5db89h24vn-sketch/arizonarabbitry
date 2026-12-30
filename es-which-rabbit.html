@@ -247,7 +247,7 @@ html[data-look="dim"] .moon{display:none}
 .kbl{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 10px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.5;text-decoration:none}
 .kbl b{display:block;font-weight:600}
 .kbl .chev{flex:none;color:var(--ink-soft)}
-.kbl.none{background:none;color:var(--ink-soft)}.kbl.none .chev{display:none}
+.kbl.none{background:none;color:var(--ink-soft)}.kbl.none .chev{display:none}.kbl-f{display:inline-flex;vertical-align:middle;margin:-4px 0 -4px 10px}.kbl-f img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:2px solid var(--card);margin-left:-8px;background:var(--paper-2)}.kbl-f img:first-child{margin-left:0}
 .kbl:not(.none):active{background:var(--paper-2)}
 @media(hover:hover){.kbl:not(.none):hover{border-color:var(--brick)}}
 .kbl:focus-visible{outline:2px solid var(--brick);outline-offset:2px}
@@ -400,6 +400,11 @@ html[data-look="dim"] .moon{display:none}
     f.dispatchEvent(new Event('change',{bubbles:true})); var e=f.querySelector('input[name="ears"][value="any"]'); if(e) e.focus({preventScroll:true}); });
   function val(n){ var c=f.querySelector('input[name="'+n+'"]:checked'); return c?c.value:'any'; }
   function res(k,q,v){ if(v==='any') return 'y'; return (D.fit[k][q]||{})[v]||'n'; }
+  /* (30 Dec 2026, Site Idea 323) the faces of the rabbits behind each answer, the ones the list lower on the page shows, at most four; when that list changes they change */
+  function faces(){ [].forEach.call(out.querySelectorAll('a.kbl[href^="#ready-"]'),function(a){ var old=a.querySelector('.kbl-f'), sec=document.getElementById(a.getAttribute('href').slice(1)), im=sec?[].slice.call(sec.querySelectorAll('ul.rbs li img')).filter(function(x){ return !x.closest('li').hidden; }).slice(0,4):[], s;
+    if(old) old.parentNode.removeChild(old); if(!im.length) return; s=document.createElement('span'); s.className='kbl-f'; s.setAttribute('aria-hidden','true');
+    im.forEach(function(x){ var c=document.createElement('img'); c.alt=''; c.width=c.height=30; c.sizes='30px'; if(x.getAttribute('srcset')) c.srcset=x.getAttribute('srcset'); c.src=x.getAttribute('src'); s.appendChild(c); }); a.querySelector('b').appendChild(s); }); }
+  if(window.MutationObserver) [].forEach.call(document.querySelectorAll('ul.rbs'),function(u){ new MutationObserver(faces).observe(u,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden']}); });
   function draw(){
     refreshPapers();
     var v={}; Q.forEach(function(q){ v[q]=val(q); });
@@ -422,7 +427,7 @@ html[data-look="dim"] .moon{display:none}
       if(v.papers==='ped'&&D.t.oneside&&best.concat(more).some(function(r){ return r.k==='hl'; })) h+='<p>'+D.t.oneside+'</p>';   /* (6 Dec 2026) asked for a purebred pedigree: say that some for sale have it on one side */
       h+=best.concat(more).map(function(r){ return D.b[r.k]; }).join('');
     }
-    out.innerHTML=h;
+    out.innerHTML=h; faces();
     var blank=document.querySelector('a.go[href^="sms:"]:not(#askChoices)');
     if(!blank||!Q.some(function(k){ return v[k]!=='any'; })) return;
     var es=document.documentElement.lang==='es', picks=[];
