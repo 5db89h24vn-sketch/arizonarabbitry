@@ -10235,7 +10235,7 @@ a.parent::before{left:4px;top:31px}
   replyRadios.forEach(function(r){ r.addEventListener('change',setReply); });
   setReply();
   var sendBtn=document.getElementById('askSend');
-  function syncSend(){ if(sendBtn && !sendBtn.disabled) sendBtn.textContent=picked.length?'Ask about '+joinNames(picked):'Send'; }
+  function syncSend(){ if(sendBtn && !sendBtn.disabled) sendBtn.textContent=picked.length?'Pregunte por '+joinNames(picked).replace(/ and ([^,]+)$/,' y $1'):'Enviar'; }
   window.arSyncAsk=function(){ try{ syncAsk(); }catch(e){} };   /* (Stage LR) the enquiry form at a launch moment, its fields as typed */
   function syncAsk(){
     var q=pairQuote(picked);
@@ -11149,6 +11149,7 @@ land-lit.land-low{border-top:0}
 @media(max-width:374px){html.thumb.co-mini .corner-pill{margin-right:-6px}}
 @media(max-width:599px) and (prefers-reduced-motion:reduce){.corner-label,.corner-ring,.corner-pill{transition:none}}
 </style>
+<style id="corner-narrow">@media(max-width:359px){.corner-up.say .words{max-width:0;margin-left:0;opacity:0}}</style>
 <style id="ped-rows">
 
 .ped-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:2px 0 0}
