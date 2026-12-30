@@ -19,6 +19,7 @@ function drawn(st){ for(var i=0;i<st.length;i++) if(SEEN.test(st[i])) return tru
 function decl(st,pseudo){ var hf=FL&&(big(st,'height')||big(st,'min-height')),
     tb=FL&&pseudo&&neg(st,'top')&&neg(st,'bottom'), lr=FL&&pseudo&&neg(st,'left')&&neg(st,'right');   /* a hit area: past the control on both sides, */
   if((tb||lr)&&drawn(st)) tb=lr=false;                                                                /* and nothing drawn in it (a band is not one) */
+  var fo=st.getPropertyValue('font'); if(fo&&fo.indexOf('var(')>=0&&fo.indexOf('px')>=0) st.setProperty('font',px(fo),st.getPropertyPriority('font'));   /* a type line with a variable in it has no sizes of its own to read */
   for(var i=0;i<st.length;i++){ var p=st[i], v=st.getPropertyValue(p); if(!v||v.indexOf('px')<0||v.indexOf('url(')>=0) continue;
     var w;
     if(((p==='top'||p==='bottom')&&tb)||((p==='left'||p==='right')&&lr)) w=r3(+ONE.exec(v)[1]*s-(1-s)*22);   /* its 44px kept */
