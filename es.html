@@ -1150,7 +1150,6 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 html.pick .grid-home-return{display:none}
 @media(max-width:599px){
 
-  html.thumb.at-rabbit-grid .corner{visibility:hidden;--cox:calc(100% + 28px);--cosx:1.1;--cosy:.92;--coo:var(--float-fade);--cope:none;--cod:var(--float-out);--coe:var(--float-out-ease);--cowd:var(--float-out);--cowe:ease-in;--cov:var(--float-out);--cood:.2s;--cooe:ease-in;--coodl:0s}
   .grid-home-return{display:flex;align-items:center;justify-content:center;gap:10px;min-height:44px;width:max-content;margin:18px auto 0;padding:10px 18px;border:1px solid var(--line);border-radius:24px;color:var(--ink);background:var(--paper-2);font-weight:600;text-decoration:none}
   .grid-home-return .up{width:12px;height:12px;border-left:1.5px solid currentColor;border-top:1.5px solid currentColor;transform:translateY(3px) rotate(45deg)}
   .grid-home-return:focus-visible{outline:3px solid var(--brick);outline-offset:3px}
@@ -3779,6 +3778,44 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     measure(); fromScroll();
   }
 
+  /* THE CORNER GROWS (30 Dec 2026, owner: "It still disappears ... just grow and conform to the new menu ... if somebody is swiping faster in a transition, will happen faster, so it's not a lagged transition"). One button, always on the
+     screen. Its shape is the page's own position: between two parts lies a short stretch of page, and the button is as far from the one look to the other as the page is along that stretch. No clock, no swap, nothing leaves and comes
+     back; a page that comes to rest halfway finishes the step. o: box, lab; parts() the parts in order {name, wide, top, line, d}; hold() the part a tapped row asked for, or -1; on(part) when the part changes; rest() at rest */
+  function azGrow(o){
+    var A=document.createElement('span'), B=document.createElement('span'), P=[], f=0, s=-1, gap=0, last=0, still=-9999, was=0, hand=false, loop=0, now=-1, wa=0, wb=0, w=0, g=0, tw=0, tg=0, rested=false;
+    o.lab.textContent=''; o.lab.setAttribute('aria-hidden','true'); o.lab.appendChild(A); o.lab.appendChild(B);
+    function pos(){ return o.pos?o.pos():(window.pageYOffset||0); }
+    function calm(){ return !!window.matchMedia && window.matchMedia('(prefers-reduced-motion:reduce)').matches; }
+    function lim(x){ return x<0?0:x>1?1:x; }
+    function read(){ P=o.parts(); var h=o.hold?o.hold():-1; f=0; if(h>=0) f=h; else for(var i=1;i<P.length;i++) f+=lim((P[i].line+P[i].d/2-P[i].top)/P[i].d); }
+    function look(){      /* the look at s: the words of the two parts it lies between, and the width and the growth they ask for */
+      var n=P.length-1, i=Math.min(n,Math.max(0,Math.floor(s+.0005))), t=lim(s-i), a=P[i], b=P[Math.min(n,i+1)], x=a.wide?a.name:'', y=b.wide?b.name:'', e=t*t*(3-2*t), k=Math.round(s);
+      if(A.textContent!==x || B.textContent!==y || (x && !wa) || (y && !wb)){ A.textContent=x; B.textContent=y; wa=x?A.offsetWidth:0; wb=y?B.offsetWidth:0; }
+      tw=wa+(wb-wa)*e; tg=(a.wide?1:0)+((b.wide?1:0)-(a.wide?1:0))*e;
+      A.style.opacity=x?(y?lim(1-2*t):lim(1-1.6*t)).toFixed(3):0; B.style.opacity=y?(x?lim(2*t-1):lim(1.6*t-.6)).toFixed(3):0;
+      if(k!==now && P[k]){ now=k; o.lab.setAttribute('data-now',P[k].wide?P[k].name:''); o.on(P[k],k); }
+    }
+    function put(dt){      /* drawn within two or three frames, so that a jump of the page is a quick stretch and not a cut */
+      var c=dt?1-Math.exp(-dt/20):1; w+=(tw-w)*c; g+=(tg-g)*c; if(Math.abs(tw-w)<.3) w=tw; if(Math.abs(tg-g)<.004) g=tg;
+      o.lab.style.width=w.toFixed(1)+'px'; o.box.style.setProperty('--g',g.toFixed(3)); o.box.classList.toggle('grown',g>.02);
+    }
+    function tick(ms){
+      loop=0; var dt=Math.max(1,Math.min(50,ms-was)), y, dy, r; was=ms; read(); y=pos(); dy=Math.abs(y-last); last=y;
+      if(dy>.5){ still=ms; rested=false; gap-=(gap>0?1:-1)*Math.min(Math.abs(gap),dy/120); }
+      r=!hand && ms-still>110;      /* at rest, with no finger on the page */
+      if(calm()){ s=Math.round(f); gap=s-f; look(); put(0); }
+      else { if(dy>.5 || !r) s=f+gap; else { var to=Math.round(Math.abs(s-f)<=.501?s:f); s+=(to-s)*(1-Math.exp(-dt/45)); if(Math.abs(to-s)<.004) s=to; gap=s-f; } look(); put(dt); }
+      if(ms-still<400 || w!==tw || g!==tg || (r && s!==Math.round(s))) kick(); else if(r && !rested){ rested=true; if(o.rest) o.rest(); }
+    }
+    function kick(){ if(!loop) loop=requestAnimationFrame(tick); }
+    [['touchstart',true],['touchend',false],['touchcancel',false]].forEach(function(e){ window.addEventListener(e[0],function(ev){ hand=e[1] || !!(ev.touches && ev.touches.length); kick(); },{passive:true,capture:true}); });
+    ['scroll','resize','load','hashchange'].forEach(function(e){ window.addEventListener(e,kick,{passive:true}); });
+    function anew(){ wa=wb=0; A.textContent=B.textContent=''; read(); look(); put(0); kick(); }
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(anew);
+    if(window.MutationObserver) new MutationObserver(anew).observe(document.documentElement,{attributes:true,attributeFilter:['data-sz']});
+    last=pos(); read(); s=Math.round(f); gap=s-f; look(); put(0); kick();
+    return {again:kick, anew:anew};
+  }
   (function(){
     var root=document.documentElement;
     if(!root.classList.contains('thumb')) return;
@@ -3813,9 +3850,8 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     var pill=document.createElement('button'); pill.type='button'; pill.className='corner-pill'; pill.id='cornerPill';
     pill.setAttribute('aria-expanded','false'); pill.setAttribute('aria-controls','cornerSheet');
     pill.innerHTML='<svg class="corner-ring" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle class="cr-track" cx="12" cy="12" r="9"/>'+
-      '<circle class="cr-fill" cx="12" cy="12" r="9" transform="rotate(-90 12 12)"/></svg><span class="sr-only"></span><span class="corner-label"></span>';
+      '<circle class="cr-fill" cx="12" cy="12" r="9" transform="rotate(-90 12 12)"/></svg><span class="corner-label"></span>';
     pill.setAttribute('data-opens','up');
-    pill.querySelector('.sr-only').textContent=name ? name+': ' : '';
     var lab=pill.querySelector('.corner-label'), fill=pill.querySelector('.cr-fill');
     box.appendChild(up); box.appendChild(pill); box.appendChild(sheet);
     document.body.appendChild(box);
@@ -3824,7 +3860,43 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       function go(){ root.classList.remove('co-still'); evs.forEach(function(t){ window.removeEventListener(t,go,true); }); }
       evs.forEach(function(t){ window.addEventListener(t,go,{capture:true,passive:true}); }); })();
 
-    var coWord='', coRest=null;   /* the part's name, and the step that waits for the page to rest */
+    var cur='', upOn=false, upFrom=null, upLast=scrollPos(), taught=false, sayT=0, sayAt=0, went=-1;
+    var C=56.549;
+    function ring(){
+      var span=scrollSpan(), p=span>0 ? Math.min(1,Math.max(0,scrollPos()/span)) : 0;
+      fill.setAttribute('stroke-dasharray',(p*C).toFixed(2)+' '+C);
+    }
+    try{ taught=sessionStorage.getItem('lumpWords')==='1'; }catch(e){}
+    function say(){ if(!upW.textContent) return; up.classList.add('say'); sayAt=Date.now(); clearTimeout(sayT);
+      sayT=setTimeout(function(){ up.classList.remove('say'); },3000); }
+    onScrollChange(function(){
+      var y=scrollPos();
+      ring();
+      if(window.__fastScroll || !upOn){ upFrom=null; upLast=y; return; }
+      if(y<upLast-1){ if(upFrom===null) upFrom=upLast; }
+      else if(y>upLast+1) upFrom=null;
+      upLast=y;
+    });
+    up.addEventListener('click',function(e){
+      e.preventDefault(); close(false);
+      clearTimeout(sayT); up.classList.remove('say');
+      scrollTopFast();
+    });
+    var openY=0;
+    function isOpen(){ return box.classList.contains('open'); }
+    function open(){ box.classList.add('open'); pill.setAttribute('aria-expanded','true'); openY=scrollPos(); stirred=false; }
+    function close(back){ if(!isOpen()) return; box.classList.remove('open'); pill.setAttribute('aria-expanded','false'); if(back) pill.focus(); }
+    pill.addEventListener('click',function(){ if(isOpen()) close(false); else open(); });
+    sheet.addEventListener('click',function(e){
+      var a=e.target.closest && e.target.closest('a'); if(!a) return;
+      close(false); went=stops.map(function(s){ return '#'+s.id; }).indexOf(a.getAttribute('href')); grow.again();
+      if(a.getAttribute('href')==='#top'){ e.preventDefault(); scrollTopFast(); }
+    });
+    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) close(true); });
+    document.addEventListener('pointerdown',function(e){ if(isOpen() && !box.contains(e.target)) close(false); },true);
+    /* the menu shuts when the reader moves the page; what is left of a glide that was under way when it was opened does not count (Codex, 30 Dec 2026) */
+    var stirred=false; ['wheel','touchmove','keydown'].forEach(function(e){ window.addEventListener(e,function(ev){ if(isOpen() && !sheet.contains(ev.target)) stirred=true; },{passive:true,capture:true}); });
+    onScrollChange(function(){ if(!isOpen()) return; if(!stirred) openY=scrollPos(); else if(Math.abs(scrollPos()-openY)>60) close(false); });
     var rabbitRail=document.getElementById('rail');
     if(rabbitRail){
       var gridHome=document.createElement('a');
@@ -3836,114 +3908,31 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       var railWrap=rabbitRail.closest('.rail')||rabbitRail;
       railWrap.parentNode.insertBefore(gridHome,railWrap.nextSibling);
       gridHome.addEventListener('click',function(e){e.preventDefault();close(false);scrollTopFast();});
-      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf'), wlForm=document.getElementById('waitlist')||document.getElementById('wlform');   /* (30 Dec 2026) the whole waitlist, its words too: in Spanish on a 320 phone the name stood over the open litters */
-      /* (30 Dec 2026, owner: "glitching out and fighting between the other UI ... it should be consistent throughout") ONE BUTTON THAT KEEPS STILL. The word beside the ring is all that comes and goes, once the page
-         has rested with no finger on it, and it names the part where the page came to rest; out of sight the button takes its next look unseen; while the page moves it stays as it is */
-      var coWant=true, coT=0, coHand=false, coPast=false, coOnce=false;
-      function coDue(){ return root.classList.contains('co-mini')!==coWant || lab.textContent!==coWord; }
-      function coTake(snap){ clearTimeout(coT); coT=0; if(!coDue()) return;
-        if(box.classList.contains('open') && !snap){ coT=setTimeout(coTake,400); return; }
-        if(snap) root.classList.add('co-snap');
-        if(snap || !lab.offsetWidth){ pill.style.width=''; lab.textContent=coWord; } else if(root.classList.contains('co-mini')===coWant) setLabel(coWord);   /* unseen the word only changes; seen, its width follows */
-        if(root.classList.contains('co-mini')!==coWant){ pill.style.width=''; root.classList.toggle('co-mini',coWant); }
-        if(snap){ void pill.offsetWidth; root.classList.remove('co-snap'); } coSoon(); }
-      function coSoon(){ clearTimeout(coT); coT=0; if(!coHand && coDue()) coT=setTimeout(coTake,250); }
-      coRest=coSoon;
-      [['touchstart',true],['touchend',false],['touchcancel',false]].forEach(function(e){ window.addEventListener(e[0],function(ev){ coHand=e[1] || !!(ev.touches && ev.touches.length); coSoon(); },{passive:true,capture:true}); });
+      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf'), wlForm=document.getElementById('waitlist')||document.getElementById('wlform');
+      /* where the cards stand: the way back in the other corner steps aside there (bpGrid) */
       function gridClear(){
-        var coGone=getComputedStyle(box).visibility==='hidden';
         var b=rabbitRail.getBoundingClientRect(), on=root.classList.contains('at-rabbit-grid'), h=window.innerHeight||0;
         var t=gridTiles?gridTiles.getBoundingClientRect():null, top=(t&&t.width>0&&t.height>0)?Math.min(t.top,b.top):b.top;
-        var shelf=litterShelf?litterShelf.getBoundingClientRect():null;
-        var shelfOn=shelf && shelf.width>0 && shelf.height>0 && shelf.top<h+(on?24:-8) && shelf.bottom>(on?-24:8);
-        var wl=wlForm?wlForm.getBoundingClientRect():null;   /* (26 Dec 2026) the corner sat over the waitlist's Send button on a phone and took its taps: it steps aside for the form as it does for the grid and the shelf */
-        var wlOn=wl && wl.width>0 && wl.height>0 && wl.top<h+(on?24:-8) && wl.bottom>(on?-24:8);
-        var railOn=b.width>0 && b.height>0 && top<h+(on?24:-8) && b.bottom>(on?-24:8);
-        root.classList.toggle('at-rabbit-grid',railOn || !!shelfOn || !!wlOn);
-        /* (29 Dec 2026, owner) out from the first scroll: the ring and the menu lines alone over the first screen, the rabbits and the coming litters; the whole button past them; gone for the form.
-           Under 360px the words of a Reserve button come too near the edge, so there it leaves for the rabbits as before (matchMedia is the page's own, so Larger text counts) */
-        var hero=document.getElementById('top'), hb=hero?hero.getBoundingClientRect().bottom:0, cards=railOn || !!shelfOn, faces=['goneView','weekView'].some(function(i){ var f=document.getElementById(i), r=f&&f.getBoundingClientRect(); return !!r && r.height>0 && r.top<h-8 && r.bottom>8; });
-        coPast=scrollPos()>(coPast?40:72);
-        var first=hb>h*.35, inn=!wlOn && coPast && (faces || (cards ? !window.matchMedia('(max-width:359px)').matches : first));
-        root.classList.toggle('co-in',inn);
-        if(inn || !(wlOn || cards || first)) coWant=inn;   /* where it is out of sight it keeps the look it left with */
-        if(!coOnce || (coGone && coDue() && getComputedStyle(box).visibility!=='hidden')){ coOnce=true; coTake(true); } else coSoon();
+        var there=function(r,from){ return !!r && r.width>0 && r.height>0 && (from===undefined?r.top:from)<h+(on?24:-8) && r.bottom>(on?-24:8); };
+        root.classList.toggle('at-rabbit-grid',there(b,top) || there(litterShelf&&litterShelf.getBoundingClientRect()) || there(wlForm&&wlForm.getBoundingClientRect()));
       }
       onScrollChange(gridClear); window.addEventListener('resize',gridClear);
       if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
       gridClear();
     }
-
-    pill.addEventListener('transitionend',function(e){ if(e.propertyName==='width') pill.style.width=''; });
-    function setLabel(t){
-      if(lab.textContent===t) return;
-      var from=pill.getBoundingClientRect().width;
-      if(!lab.textContent || !from || lab.scrollWidth>lab.clientWidth+1){ pill.style.width=''; lab.textContent=t; return; }   /* short, or still growing back: only the word changes, its width is the style sheet's */
-      pill.style.width=''; lab.textContent=t;
-      var to=pill.getBoundingClientRect().width;
-      pill.style.width=from+'px'; void pill.offsetWidth; pill.style.width=to+'px';
+    /* the parts of the page in their order: the round button alone at the top, over the rabbits and the litters and at Contact, where the cards and rows have words and buttons at their right edge; the part's name everywhere else */
+    var PLAIN={top:1,available:1,contact:1};
+    var stops=src.map(function(a){ var id=a.getAttribute('href').slice(1); return {id:id, el:document.getElementById(id), name:a.textContent.trim(), wide:!PLAIN[id]}; }).filter(function(s){ return !!s.el; });
+    function parts(){
+      var h=window.innerHeight||600, line=Math.min(h*.5,420);
+      return stops.filter(function(s,i){ return !i || s.el.getClientRects().length>0; }).map(function(s,i){ return {id:s.id, name:s.name, wide:s.wide, top:i?s.el.getBoundingClientRect().top:0, line:s.id==='contact'?h-60:line, d:s.id==='contact'?120:s.id==='about'?140:110}; });
     }
-    var cur='';
-    function current(){
-      var on=mnav.querySelector('.mnav-row a.on'), id=on ? on.getAttribute('href').slice(1) : 'top';
-      if(id===cur) return;
-      cur=id;
-      for(var k in rows){ if(k===id) rows[k].setAttribute('aria-current','location'); else rows[k].removeAttribute('aria-current'); }
-      coWord=(on||src[0]).textContent.trim(); if(!lab.textContent || !coRest) setLabel(coWord); else coRest();
-      syncUp();
-    }
-    var C=56.549;
-    function ring(){
-      var span=scrollSpan(), p=span>0 ? Math.min(1,Math.max(0,scrollPos()/span)) : 0;
-      fill.setAttribute('stroke-dasharray',(p*C).toFixed(2)+' '+C);
-    }
-    var upOn=false, taught=false, sayT=0, sayAt=0;
-    try{ taught=sessionStorage.getItem('lumpWords')==='1'; }catch(e){}
-    function say(){ if(!upW.textContent) return; up.classList.add('say'); sayAt=Date.now(); clearTimeout(sayT);
-      sayT=setTimeout(function(){ up.classList.remove('say'); },3000); }
-    function syncUp(){
-      var on=!!cur && cur!=='top';
-      if(on===upOn) return;
-      upOn=on; up.classList.toggle('on',on);
-      if(!on){ clearTimeout(sayT); up.classList.remove('say'); }
-      else if(!taught){ taught=true; try{ sessionStorage.setItem('lumpWords','1'); }catch(e){} say(); }
-    }
-    var upFrom=null, upLast=scrollPos();
-    onScrollChange(function(){
-      var y=scrollPos();
-      ring();
-      if(window.__fastScroll || !upOn){ upFrom=null; upLast=y; return; }
-      if(y<upLast-1){ if(upFrom===null) upFrom=upLast; }
-      else if(y>upLast+1) upFrom=null;
-      upLast=y;
-      if(upFrom!==null && upFrom-y>=(window.innerHeight||600) && !up.classList.contains('say') && Date.now()-sayAt>20000){ upFrom=null; say(); }
-    });
-    up.addEventListener('click',function(e){
-      e.preventDefault(); close(false);
-      clearTimeout(sayT); up.classList.remove('on','say'); upOn=false;
-      scrollTopFast();
-    });
-    var openY=0;
-    function isOpen(){ return box.classList.contains('open'); }
-    function open(){ box.classList.add('open'); pill.setAttribute('aria-expanded','true'); openY=scrollPos(); }
-    function close(back){ if(!isOpen()) return; box.classList.remove('open'); pill.setAttribute('aria-expanded','false'); if(back) pill.focus(); }
-    pill.addEventListener('click',function(){ if(isOpen()) close(false); else open(); });
-    sheet.addEventListener('click',function(e){
-      var a=e.target.closest && e.target.closest('a'); if(!a) return;
-      close(false);
-      if(a.getAttribute('href')==='#top'){ e.preventDefault(); scrollTopFast(); }
-    });
-    document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) close(true); });
-    document.addEventListener('pointerdown',function(e){ if(isOpen() && !box.contains(e.target)) close(false); },true);
-    onScrollChange(function(){ if(isOpen() && Math.abs(scrollPos()-openY)>60) close(false); });
-    var foot=document.querySelector('footer');
-    if(foot && 'IntersectionObserver' in window) new IntersectionObserver(function(es){
-      var on=es[es.length-1].isIntersecting; box.classList.toggle('away',on);   /* (Round 195) the LAST entry: two can come in one call, the first the older */ if(on) close(false);
-    },{threshold:0}).observe(foot);
-    var contactSec=document.getElementById('contact');
-    if(contactSec && 'IntersectionObserver' in window) new IntersectionObserver(function(es){
-      root.classList.toggle('at-contact',es[es.length-1].isIntersecting);
-    },{threshold:0}).observe(contactSec);
+    var grow=azGrow({box:box, lab:lab, up:up, parts:parts, pos:scrollPos,
+      hold:function(){ if(went<0) return -1; var P=parts(); for(var i=0;i<P.length;i++) if(P[i].id===stops[went].id) return i; return -1; },
+      on:function(p){ cur=p.id; for(var k in rows){ if(k===cur) rows[k].setAttribute('aria-current','location'); else rows[k].removeAttribute('aria-current'); } pill.setAttribute('aria-label',(name?name+': ':'')+p.name); upOn=p.wide; if(!upOn){ clearTimeout(sayT); up.classList.remove('say'); } },
+      rest:function(){ if(!upOn || isOpen()) return; if(!taught){ taught=true; try{ sessionStorage.setItem('lumpWords','1'); }catch(e){} say(); } else if(upFrom!==null && upFrom-scrollPos()>=(window.innerHeight||600) && Date.now()-sayAt>20000){ upFrom=null; say(); } }});
+    onScrollChange(grow.again);
+    ['wheel','touchmove','keydown','pointerdown'].forEach(function(e){ window.addEventListener(e,function(ev){ if(e!=='pointerdown' || !sheet.contains(ev.target)) went=-1; },{passive:true,capture:true}); });      /* a part picked from the menu is the one named until the reader moves the page */
     document.addEventListener('focusin',function(e){
       var t=e.target;
       if(!t || t===document.body || !t.getBoundingClientRect || box.contains(t)) return;
@@ -3960,8 +3949,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
         if(hit && r.height<innerHeight-180) t.scrollIntoView({block:'nearest',inline:'nearest'});
       }); });
     });
-    window.addEventListener('navpill',current);
-    current(); ring();
+    ring();
   })();
 
   var SOLD_DAYS=3;
@@ -11526,17 +11514,19 @@ land-lit.land-low{border-top:0}
 .corner-ring circle{stroke-width:2}
 .corner-pill::after{position:absolute;right:14px;top:50%;width:14px;height:10px;margin:-5px 0 0;border:0;transform:none;transition:none;background:linear-gradient(currentColor,currentColor) 0 0/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/14px 2px no-repeat}
 .corner-pill[aria-expanded="true"]::after{right:17px;width:8px;height:8px;margin:-6px 0 0;background:none;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
-.corner-label{box-sizing:border-box;padding:0 7px 0 12px}
 .corner>.corner-up{margin-right:-4px}
 .corner-sheet{bottom:54px}
-@media(max-width:599px){
-  .corner-label{max-width:240px;transition:max-width .3s cubic-bezier(.2,0,0,1),padding .3s cubic-bezier(.2,0,0,1),opacity .2s}
-  html.thumb.co-in:not(.at-contact):not(.pick) body:not(.locked) .corner:not(.away){visibility:visible;--cox:0px;--cosx:1;--cosy:1;--coo:1;--cope:auto;--cod:var(--float-in);--coe:var(--float-in-ease);--cowd:var(--float-wob);--cowe:var(--float-wob-ease);--cov:0s;--cood:.16s;--cooe:ease-out;--coodl:0s}
-  html.thumb.co-mini .corner-pill{width:auto!important}
-  html.thumb.co-mini .corner-label{max-width:0;padding:0;opacity:0}
-  html.thumb.co-mini .corner-up{opacity:0;visibility:hidden}
-  html.co-snap .corner-label,html.co-snap .corner-pill,html.co-snap .corner-up{transition:none!important}
-}
+/* (30 Dec 2026, owner) THE CORNER NEVER LEAVES: no rule hides it or slides it out; a window lies over it. Its width, its word and the way up follow the page (azGrow); the menu opens out of the button */
+.corner,html.thumb.at-contact .corner,html.thumb.at-rabbit-grid .corner,.corner.away,body.locked .corner,html.ls-hero .corner{visibility:visible;translate:none;scale:none;transition:none;--coo:1;--cope:auto;--cox:0px;--cosx:1;--cosy:1}
+.corner-pill,.corner-up{background:var(--glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none;transition:none;opacity:1}
+.corner-label{position:relative;flex:none;align-self:stretch;width:0;max-width:none;padding:0;overflow:hidden}
+.corner-label span{position:absolute;left:0;top:0;bottom:0;display:block;box-sizing:border-box;width:max-content;max-width:min(240px,62vw);padding:0 7px 0 12px;overflow:hidden;text-overflow:ellipsis;line-height:42px;opacity:0}
+.corner-up,.corner-up.on{opacity:var(--g,0);visibility:hidden;transform:translateY(calc((1 - var(--g,0))*54px)) scale(calc(.55 + .45*var(--g,0)));transform-origin:calc(100% - 22px) 50%;transition:none}
+.corner.grown .corner-up{visibility:visible}
+.corner.open .corner-up{opacity:0;visibility:hidden}
+.corner-sheet{transform:scale(.2);transform-origin:calc(100% - 18px) calc(100% + 32px);transition:transform .18s cubic-bezier(.3,0,.8,.15),opacity .1s linear .08s,visibility 0s linear .18s}
+.corner.open .corner-sheet{transform:none;transition:transform .26s cubic-bezier(.2,0,0,1),opacity .1s,visibility 0s}
+@media(prefers-reduced-motion:reduce){.corner-sheet,.corner.open .corner-sheet{transform:none;transition:none}}
 @media(max-width:374px){.corner-pill,.corner>.corner-up{margin-right:-6px}}
 @media(pointer:coarse){html[data-sz="smaller"] .corner-pill{padding:0 7px}html[data-sz="smaller"] .corner-pill::after{right:15px}html[data-sz="smaller"] .corner-pill[aria-expanded="true"]::after{right:18px}}
 @media(prefers-reduced-motion:reduce){.corner-label,.corner-pill{transition:none}}
