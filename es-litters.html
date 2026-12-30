@@ -492,6 +492,16 @@ picture.av{display:contents}
 @media(hover:hover){.allback:hover{text-decoration:underline}}
 .litter-links{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .litter-links .allback{margin:0;flex:none}
+.recordHead{display:flex;align-items:center;column-gap:3px;justify-content:space-between;flex-wrap:nowrap}
+.recordHead>.allback{flex:none}
+.recentShot{display:inline-flex;align-items:center;justify-content:center;min-height:44px;color:var(--brick-dk);font-size:14px;font-weight:600;margin:0 0 10px auto;padding:0;background:none;cursor:pointer;border:0;white-space:nowrap;flex:none;min-width:max-content}
+.recentShot[hidden]{display:none}
+.litter-links>.recentShot{margin:0}
+.recentShot span{background:var(--paper-2);color:inherit;border-radius:30px;padding:4px 6px;display:inline-flex;align-items:center;gap:1px;line-height:1.4}
+.recentShot svg{transform:rotate(-90deg)}
+@media(max-width:355px){.recentShot svg{display:none}.recentShot span{padding-inline:4px}}
+.recentShot:focus-visible{outline:2px solid var(--brick-dk);border-radius:40px}
+
 .same-pair{display:inline-flex;align-items:center;justify-content:flex-end;gap:6px;min-height:44px;min-width:0;text-align:right;text-wrap:balance;font-size:14px;font-weight:600;line-height:1.25;color:var(--brick-dk);text-decoration:none}
 .same-pair::after{content:"";width:7px;height:7px;flex:none;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin-right:2px}
 @media(max-width:375px){html[lang="es"] .same-pair::after{display:none}}
@@ -799,6 +809,7 @@ html.js .tile-age:empty::before{content:'\00a0'}
 :where(html:not(.ptr)) .parent:focus-visible{border-color:var(--brick)}@media(hover:hover){.parent:hover{border-color:var(--brick)}}
 
 .parent{position:relative}
+.litter .parents>a.parent[data-parent][href^="/es#p-"]::after{content:"";position:absolute;right:11px;top:11px;width:8px;height:8px;border-right:1.6px solid currentColor;border-top:1.6px solid currentColor;transform:rotate(45deg);color:var(--brick-dk);pointer-events:none;box-sizing:border-box}
 .parent img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--paper-2)}
 .pv{position:absolute;display:grid;place-items:center;border-radius:50%;background:rgba(24,20,18,.72);
   color:#fff;pointer-events:none;z-index:2}
@@ -4027,5 +4038,72 @@ if(a&&a.id){ var go=function(){ var el=document.getElementById(a.id); if(!el) re
 })();
 </script>
 <script>(function(){ var yr=document.getElementById('yr'); if(yr) yr.textContent=new Date().getFullYear(); })();</script>
+<script id="latest-litter-still">
+(function(){
+  'use strict';
+  var ES=document.documentElement.lang==='es';
+  var today=new Date(Date.now()-7*3600000).toISOString().slice(0,10); // Phoenix
+  function valid(s){
+    return /^\d{4}-\d\d-\d\d$/.test(s)&&s<=today&&isFinite(Date.parse(s))&&new Date(s).toISOString().slice(0,10)===s;
+  }
+  function latest(art){
+    var born=art.querySelector('.litter-body > time[datetime]'), dob=born&&born.dateTime;
+    if(!valid(dob)||art.id!=='L'+dob) return null;
+    var best=null, figs=art.querySelectorAll('.litter-set figure');
+    for(var i=0;i<figs.length;i++){
+      var f=figs[i], t=f.querySelector('time'), day=t&&t.dateTime;
+      if(f.hasAttribute('data-video')||f.querySelector('.clip,video,.pv')||!valid(day)||day<=dob) continue;
+      // Keep the first still on a shared day. Never reorder the gallery.
+      if(!best||day>best.day) best={el:f,day:day,time:t};
+    }
+    if(!best) return null;
+    var img=best.el.querySelector('img');
+    if(!img||!(img.getAttribute('src')||'').trim()||!best.el.matches('.opens[role="button"]')||best.el.closest('[hidden]')) return null;
+    var parts=best.day.split('-'), month=(ES?'ene feb mar abr may jun jul ago sep oct nov dic':'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec').split(' ')[+parts[1]-1];
+    best.label=(+parts[2])+' '+month+' '+parts[0];
+    if(best.time.textContent.trim().replace(/\s+/g,' ')!==best.label) return null;
+    return best;
+  }
+  function mount(art){
+    var top=latest(art), back=art.querySelector('a.allback[href="#all"]');
+    if(!top||!back) return;
+    var row=back.parentNode, pair=row.querySelector(':scope > .same-pair');
+    if(row===art){
+      row=document.createElement('div'); row.className='recordHead';
+      art.insertBefore(row,back); row.appendChild(back);
+    }else if(!row.classList.contains('litter-links')||!pair) return;
+    var b=document.createElement('button'), face=document.createElement('span');
+    b.type='button'; b.tabIndex=0; b.className='recentShot'; b.hidden=true;
+    b.setAttribute('aria-label',(ES?'Última foto, ':'Latest photo, ')+top.label);
+    face.textContent=(ES?'Última · ':'Latest · ')+top.label.slice(0,-5);
+    face.insertAdjacentHTML('beforeend','<svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6l4 4 4-4"/></svg>');
+    b.appendChild(face); row.insertBefore(b,pair);
+    function fit(){
+      if(!row.clientWidth) return;
+      // Measure without making either existing link wrap or taking focus.
+      b.style.position='absolute'; b.hidden=false;
+      var a=back.getBoundingClientRect(), c=b.getBoundingClientRect(), p=pair&&pair.getBoundingClientRect();
+      var gap=parseFloat(getComputedStyle(row).columnGap)||0;
+      var fits=a.width+c.width+gap+(pair?p.width+gap:0)<=row.clientWidth&&
+        c.height<=a.height+0.5&&(!pair||p.height<=a.height+0.5);
+      b.style.position='';
+      if(!fits&&document.activeElement===b) back.focus({preventScroll:true});
+      b.hidden=!fits;
+    }
+    b.addEventListener('click',function(){
+      var now=latest(art);
+      if(!art.matches(':target')||!now||now.el!==top.el||now.day!==top.day||b.hidden) return;
+      b.focus({preventScroll:true}); top.el.click();
+    });
+    fit();
+    if(window.ResizeObserver){
+      var ro=new ResizeObserver(function(){requestAnimationFrame(fit);}); ro.observe(row); ro.observe(back);
+    }
+    window.addEventListener('resize',fit); window.addEventListener('hashchange',fit);
+    if(document.fonts) document.fonts.ready.then(fit);
+  }
+  document.querySelectorAll('article.litter').forEach(mount);
+})();
+</script>
 </body>
 </html>
