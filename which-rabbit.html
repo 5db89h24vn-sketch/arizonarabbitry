@@ -371,6 +371,42 @@ html[data-look="dim"] .moon{display:none}
   f.addEventListener('change',draw);
   f.addEventListener('submit',function(e){ e.preventDefault(); });
   draw(); f.hidden=false;
+  var guideKey='ar-guide-v1', allowed=[['lop','up','any'],['tiny','small','any'],['ped','none','any']];
+  var guideEdits=null, guideTimer=0, guideDrawn=Q.map(val);
+  function validGuide(a){
+    return Array.isArray(a)&&a.length===3&&a.every(function(v,i){ return allowed[i].indexOf(v)!==-1; });
+  }
+  function forgetGuide(){ try{ sessionStorage.removeItem(guideKey); }catch(e){} }
+  function rememberGuide(e){
+    guideDrawn=Q.map(val);
+    if(e.target.type!=='radio'||Q.indexOf(e.target.name)<0) return;
+    guideEdits=guideDrawn;
+    if(!validGuide(guideEdits)||guideEdits.every(function(v){return v==='any';})){ forgetGuide();return; }
+    try{ sessionStorage.setItem(guideKey,JSON.stringify(guideEdits)); }catch(err){ forgetGuide(); }
+  }
+  function restoreGuide(){
+    var a=guideEdits, saved=null;
+    if(!a){
+      try{ saved=sessionStorage.getItem(guideKey); }catch(e){}
+      if(saved!==null&&saved.length<=64){ try{ a=JSON.parse(saved); }catch(e){} }
+      if(!validGuide(a)){
+        if(saved!==null) forgetGuide();
+        a=['any','any','any'];
+      }
+    }
+    if(Q.every(function(q,i){return f.elements[q].value===a[i]&&guideDrawn[i]===a[i];})) return;
+    Q.forEach(function(q,i){f.elements[q].value=a[i];});
+    f.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  f.addEventListener('change',rememberGuide);
+  if(R) R.addEventListener('click',function(){ guideEdits=['any','any','any'];forgetGuide(); });
+  document.addEventListener('DOMContentLoaded',restoreGuide);
+  window.addEventListener('pagehide',function(){ clearTimeout(guideTimer); guideEdits=null; });
+  window.addEventListener('pageshow',function(){
+    restoreGuide();
+    clearTimeout(guideTimer);
+    guideTimer=setTimeout(restoreGuide,0);
+  });
 })();
 </script>
 <script>
