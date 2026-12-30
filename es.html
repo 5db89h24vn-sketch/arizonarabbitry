@@ -10163,6 +10163,11 @@ html[data-sz="larger"]:not(.pick) #rail>.bunny .bget:not(.bget-locked)>.btn{padd
   function setReply(){
     var v=(form.querySelector('input[name="reply"]:checked')||{}).value||'Text';
     var needPhone=(v!=='Email');
+    if(phoneF&&emailF){
+      var firstField=(needPhone?phoneF:emailF).closest('.field'), lastField=(needPhone?emailF:phoneF).closest('.field');
+      if(firstField&&lastField&&firstField.parentNode===lastField.parentNode&&firstField.nextElementSibling!==lastField)
+        lastField.parentNode.insertBefore(firstField,lastField);
+    }
     if(replyNote) replyNote.textContent=REPLY_NOTE[v]||REPLY_NOTE.Text;
     if(phoneF) phoneF.required=needPhone;
     if(emailF) emailF.required=!needPhone;
