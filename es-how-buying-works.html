@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<script id="sz-boot">(function(){
+var H=document.documentElement, N={smaller:.9,larger:1.15}, k=null; try{ k=localStorage.getItem('sz'); }catch(e){}
+if(!N[k]){ window.SZ=1; window.SZNAME='standard'; return; }
+var s=N[k]; if(s>1){ var sw=Math.min(screen.width||1e4,screen.height||1e4); if(sw>0) s=Math.min(s,Math.max(1,Math.floor(sw/320*1000)/1000)); }
+window.SZ=s; window.SZNAME=k; H.setAttribute('data-sz',k); if(s===1) return;
+var mm=window.matchMedia, FL=false; try{ FL=s<1&&mm.call(window,'(pointer: coarse)').matches; }catch(e){}
+var PX=/(-?\d*\.?\d+)px\b/g, MQ=/((?:min-|max-)?(?:width|height)\s*:\s*)(\d*\.?\d+)px/g, ONE=/^\s*(-?\d*\.?\d+)px\s*$/, PS=/::?(before|after)\b/, seen=new WeakSet();
+function r3(x){ return (Math.round(x*1000)/1000)+'px'; }
+function px(v,f){ return v.replace(PX,function(m,n){ var x=+n; if(x===0||Math.abs(x)<=1) return m; var y=x*s; if(f&&x>=44&&y<44) y=44; return r3(y); }); }
+function mq(v){ return v.replace(MQ,function(_,a,n){ return a+(Math.round(+n*s*100)/100)+'px'; }); }
+function big(st,p){ var m=ONE.exec(st.getPropertyValue(p)); return !!m&&+m[1]>=44; }
+function neg(st,p){ var m=ONE.exec(st.getPropertyValue(p)); return !!m&&+m[1]<-1; }
+var SEEN=/^(background|border$|border-(?!.*radius)|box-shadow|outline|filter|opacity|mask|-webkit-mask|clip-path|backdrop-filter)/;
+function drawn(st){ for(var i=0;i<st.length;i++) if(SEEN.test(st[i])) return true; return false; }
+function decl(st,pseudo){ var hf=FL&&(big(st,'height')||big(st,'min-height')),
+    tb=FL&&pseudo&&neg(st,'top')&&neg(st,'bottom'), lr=FL&&pseudo&&neg(st,'left')&&neg(st,'right');   /* a hit area: past the control on both sides, */
+  if((tb||lr)&&drawn(st)) tb=lr=false;                                                                /* and nothing drawn in it (a band is not one) */
+  var fo=st.getPropertyValue('font'); if(fo&&fo.indexOf('var(')>=0&&fo.indexOf('px')>=0) st.setProperty('font',px(fo),st.getPropertyPriority('font'));   /* a type line with a variable in it has no sizes of its own to read */
+  for(var i=0;i<st.length;i++){ var p=st[i], v=st.getPropertyValue(p); if(!v||v.indexOf('px')<0||v.indexOf('url(')>=0) continue;
+    var w;
+    if(((p==='top'||p==='bottom')&&tb)||((p==='left'||p==='right')&&lr)) w=r3(+ONE.exec(v)[1]*s-(1-s)*22);   /* its 44px kept */
+    else w=px(v,FL&&(p==='height'||p==='min-height'||(hf&&(p==='width'||p==='min-width'))));
+    if(w!==v) st.setProperty(p,w,st.getPropertyPriority(p)); } }
+function walk(R,sh){ for(var i=0;i<R.length;i++){ var r=R[i]; if(seen.has(r)) continue; seen.add(r);
+  if(r.conditionText!==undefined&&r.containerName!==undefined&&R===sh.cssRules){   /* a container rule: its condition cannot be written, so it is put back scaled */
+    var c=mq(r.conditionText); if(c!==r.conditionText){ var body=''; for(var j=0;j<r.cssRules.length;j++) body+=r.cssRules[j].cssText;
+      try{ sh.insertRule('@container '+c+'{'+body+'}',i); sh.deleteRule(i+1); r=sh.cssRules[i]; seen.add(r); }catch(e){} } }
+  if(r.style&&!(r.selectorText&&r.selectorText.indexOf('data-sz')>=0)) decl(r.style,!!(r.selectorText&&PS.test(r.selectorText)));
+  if(r.media&&r.type===4){ var t=r.media.mediaText, u=mq(t); if(u!==t) r.media.mediaText=u; }
+  if(r.cssRules) walk(r.cssRules,sh); } }
+function all(){ for(var i=0;i<document.styleSheets.length;i++){ var sh=document.styleSheets[i]; try{ walk(sh.cssRules,sh); }catch(e){} } }
+window.matchMedia=function(q){ return mm.call(window,mq(String(q))); };
+new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].addedNodes; for(var j=0;j<a.length;j++){ var n=a[j]; if(n.nodeName==='STYLE'||n.nodeName==='LINK'||(n.querySelector&&n.querySelector('style'))){ all(); return; } } } }).observe(H,{childList:true,subtree:true});
+document.addEventListener('DOMContentLoaded',all); window.addEventListener('load',all);
+})();</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comprar un conejo en Tucson: precio, depósito, entrega | Arizona Rabbits</title>
+
+<meta name="description" content="Cómo se compra un conejo en Arizona Rabbits, en Tucson: visitas gratis, un depósito de $50, cómo pagar, entrega gratis en todo Arizona y el día que se puede ir a casa.">
+<link rel="canonical" href="https://arizonarabbits.com/es-how-buying-works">
+<link rel="alternate" hreflang="en" href="https://arizonarabbits.com/how-buying-works">
+<link rel="alternate" hreflang="es" href="https://arizonarabbits.com/es-how-buying-works">
+<link rel="alternate" hreflang="x-default" href="https://arizonarabbits.com/how-buying-works">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://arizonarabbits.com/es-how-buying-works">
+<meta property="og:site_name" content="Arizona Rabbits">
+<meta property="og:title" content="Cómo se compra un conejo aquí">
+<meta property="og:description" content="Cómo se compra un conejo en Arizona Rabbits, en Tucson: visitas gratis, un depósito de $50, cómo pagar, entrega gratis en todo Arizona y el día que se puede ir a casa.">
+<meta property="og:image" content="https://arizonarabbits.com/img/about.jpg">
+<meta property="og:locale" content="es_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script>/* (26 Nov 2026, "Same look everywhere") the same rule as every other page (Round 193d, his words of 4:56pm: "defaults to whatever system settings somebody has"): the reader's own choice when they made one; else the system's. This page used to stay light on a phone set to dark. */(function(){var r=document.documentElement,q=null;function set(d){if(d)r.setAttribute('data-look','dim');else r.removeAttribute('data-look');}var l=null;try{l=localStorage.getItem('look');}catch(e){}try{q=window.matchMedia('(prefers-color-scheme: dark)');}catch(e){}set(l==='dim'||(!l&&!!q&&q.matches));if(!l&&q&&q.addEventListener)q.addEventListener('change',function(e){var k=null;try{k=localStorage.getItem('look');}catch(x){}if(!k)set(e.matches);});})();</script>
+
+<style data-fact="fonts">
+@font-face{font-family: 'Fraunces';font-style: normal;font-weight: 500;font-display: swap;src: url(/fonts/fraunces-latin-ext.8c15c79f.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family: 'Fraunces';font-style: normal;font-weight: 500;font-display: swap;src: url(/fonts/fraunces-latin.fcb08518.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family: 'Inter';font-style: normal;font-weight: 400;font-display: swap;src: url(/fonts/inter-latin-ext.521e24d1.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family: 'Inter';font-style: normal;font-weight: 400;font-display: swap;src: url(/fonts/inter-latin.1dc044f4.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family: 'Inter';font-style: normal;font-weight: 500;font-display: swap;src: url(/fonts/inter-latin-ext.521e24d1.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family: 'Inter';font-style: normal;font-weight: 500;font-display: swap;src: url(/fonts/inter-latin.1dc044f4.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family: 'Inter';font-style: normal;font-weight: 600;font-display: swap;src: url(/fonts/inter-latin-ext.521e24d1.woff2) format('woff2');unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
+@font-face{font-family: 'Inter';font-style: normal;font-weight: 600;font-display: swap;src: url(/fonts/inter-latin.1dc044f4.woff2) format('woff2');unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+</style>
+<style data-fact="font-fallbacks">
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT'),local('Arimo'),local('Liberation Sans'),local('LiberationSans');font-weight:400;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%;size-adjust:107.12%}
+@font-face{font-family:'Inter Fallback';src:local('Arial'),local('ArialMT'),local('Arimo'),local('Liberation Sans'),local('LiberationSans');font-weight:500;ascent-override:89.52%;descent-override:22.29%;line-gap-override:0%;size-adjust:108.21%}
+@font-face{font-family:'Inter Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Arimo Bold'),local('Arimo-Bold'),local('Liberation Sans Bold'),local('LiberationSans-Bold');font-weight:600;ascent-override:95.42%;descent-override:23.76%;line-gap-override:0%;size-adjust:101.53%}
+@font-face{font-family:'Inter Fallback Roboto';src:local('Roboto'),local('Roboto-Regular');font-weight:400;ascent-override:90.24%;descent-override:22.47%;line-gap-override:0%;size-adjust:107.35%}
+@font-face{font-family:'Inter Fallback Roboto';src:local('Roboto'),local('Roboto-Regular');font-weight:500;ascent-override:89.33%;descent-override:22.24%;line-gap-override:0%;size-adjust:108.45%}
+@font-face{font-family:'Inter Fallback Roboto';src:local('Roboto Bold'),local('Roboto-Bold');font-weight:600;ascent-override:89.89%;descent-override:22.38%;line-gap-override:0%;size-adjust:107.78%}
+@font-face{font-family:'Fraunces Fallback';src:local('Georgia');font-weight:100 900;ascent-override:92.37%;descent-override:24.08%;line-gap-override:0%;size-adjust:105.88%}
+@font-face{font-family:'Fraunces Fallback Times';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Tinos'),local('Liberation Serif'),local('LiberationSerif');font-weight:100 900;ascent-override:84.18%;descent-override:21.95%;line-gap-override:0%;size-adjust:116.18%}
+@font-face{font-family:'Fraunces Fallback Noto';src:local('Noto Serif'),local('NotoSerif'),local('NotoSerif-Regular');font-weight:100 900;ascent-override:99.66%;descent-override:25.99%;line-gap-override:0%;size-adjust:98.13%}
+</style>
+<style>
+:root{color-scheme:light;--paper:#FBF8F3;--paper-2:#F3EDE3;--card:#fff;--ink:#241F1D;--ink-soft:#57504A;--ink-faint:#736A64;--line:#E3DACC;
+  --brick:#A0522D;--brick-dk:#7C3E21;--brick-tint:#F7EFE8;--open:#286737;--open-tint:#EEF4EF;--hold:#8A5A08;--hold-tint:#FBF4E6;--gone:#726461;--gone-tint:#F1ECE6;
+  --serif:'Fraunces','Fraunces Fallback','Fraunces Fallback Times','Fraunces Fallback Noto',ui-serif,Georgia,serif;
+  --sans:'Inter','Inter Fallback','Inter Fallback Roboto',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+[data-look="dim"]{color-scheme:dark;--paper:#2D251F;--paper-2:#3A3029;--card:#352C25;--ink:#EFE4D6;--ink-soft:#D3C5B4;--ink-faint:#B8A998;--line:#4C4037;
+  --brick:#E6A27C;--brick-dk:#E6A27C;--brick-tint:#3E3129;--open:#9CCB9E;--open-tint:#2F3A2E;--hold:#E3C07A;--hold-tint:#3D3424;--gone:#C9BCB0;--gone-tint:#3A322C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}:where(h1,h2,h3,section,article,p,div,li)[id]{scroll-margin-top:16px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--brick-dk)}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0 6px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.1;color:inherit;text-decoration:none}
+.brand svg{width:22px;height:22px;flex:none;color:var(--brick)}
+.brand small{display:block;font-family:var(--sans);font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-faint);margin-top:2px}
+.cta-sm{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--brick);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap}
+[data-look="dim"] .cta-sm{color:#2D251F}
+.back{display:inline-flex;align-items:center;gap:7px;min-height:44px;color:var(--brick-dk);text-decoration:none;font-weight:500;font-size:15px}
+.chev{display:inline-block;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);margin-left:2px}
+.back .chev{transform:rotate(135deg);margin:0 2px 0 0}
+.photo{margin:6px 0 0;border-radius:14px;overflow:hidden;background:var(--paper-2);aspect-ratio:4/3}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,8vw,44px);line-height:1.08;letter-spacing:-.02em;margin:18px 0 6px;text-wrap:balance}
+.facts{margin:0;color:var(--ink-soft);font-size:16px}
+.state{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:14px 0 0}
+.badge{display:inline-flex;align-items:center;min-height:28px;padding:0 11px;border-radius:999px;font-size:14px;font-weight:600}
+.badge.open{background:var(--open-tint);color:var(--open)}.badge.hold{background:var(--hold-tint);color:var(--hold)}.badge.gone{background:var(--gone-tint);color:var(--gone)}
+.price{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.was{color:var(--ink-faint);text-decoration:line-through;font-size:16px;font-weight:500;margin-left:2px}
+.deal{color:var(--ink-soft);font-size:15px;flex-basis:100%}
+.note{margin:16px 0 0;font-size:17px;line-height:1.6;max-width:62ch;text-wrap:pretty}
+.go{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:54px;margin:22px 0 0;border-radius:12px;background:var(--brick);color:#fff;font-weight:600;font-size:17px;text-decoration:none;box-shadow:0 1px 2px rgba(88,40,18,.22),0 6px 18px rgba(160,82,45,.26)}
+[data-look="dim"] .go{color:#2D251F;box-shadow:none}
+.go-sub{margin:8px 0 0;text-align:center;color:var(--ink-faint);font-size:14px}
+.rows{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.rows a,.rows .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:10px 2px;color:inherit;text-decoration:none}
+.rows b{font-weight:600}.rows small{display:block;color:var(--ink-soft);font-size:14px;font-weight:400}
+.rows .chev{color:var(--ink-faint);flex:none}
+
+
+@media (min-width:720px){.photo{aspect-ratio:3/2}}
+
+.lead{margin:6px 0 0;font-family:var(--serif);font-weight:500;font-size:clamp(20px,5vw,24px);line-height:1.3;color:var(--ink);max-width:40ch;text-wrap:balance}
+h2{font-family:var(--serif);font-weight:500;font-size:clamp(22px,5.4vw,26px);line-height:1.15;letter-spacing:-.01em;margin:28px 0 10px;text-wrap:balance}
+.by{display:flex;align-items:center;gap:12px;margin:18px 0 0}.by img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
+.by p{margin:0;font-size:16px;line-height:1.45}.by b{font-weight:600}.by span{color:var(--ink-soft)}
+.by-lede{margin:10px 0 0;font-size:17px;line-height:1.55;max-width:62ch;text-wrap:pretty}
+.photo{margin:18px 0 0;border-radius:14px;overflow:hidden;background:var(--paper-2);aspect-ratio:1/1;max-width:520px}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.story p{margin:0 0 12px;font-size:16px;line-height:1.6;max-width:62ch;text-wrap:pretty}.story b{font-weight:600}.story{margin-top:18px}
+.story .kw{font-weight:600}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.brand{min-height:44px}
+
+:root{--line-soft:#EDE6DA;--logo:#4B2912;--brick-fill:#A0522D;--brick-fill-dk:#7C3E21;--on-brick:#fff;--r:8px;
+  --lift-brick:0 1px 2px rgba(88,40,18,.22),0 6px 18px rgba(160,82,45,.26)}
+[data-look="dim"]{--paper-2:#362D26;--card:#3A3029;--ink:#E6D9C7;--ink-soft:#D0C1AE;--ink-faint:#B8A794;--line:#4B4037;--line-soft:#41372F;
+  --brick-dk:#EDB08E;--brick-tint:#3F2C21;--logo:#E3C29E;--brick-fill:#A0522D;--brick-fill-dk:#8C4626;--on-brick:#F6EEE3;--lift-brick:0 1px 2px rgba(0,0,0,.3);
+  --open:#93D5A5;--open-tint:#26362A;--hold:#E5BC6E;--hold-tint:#3C301D;--gone:#B3ABA9}
+.top{gap:16px;padding:16px 0 14px;border-bottom:1px solid var(--line-soft)}
+.brand{display:inline-block;min-height:0;font-size:19px;color:var(--logo);white-space:nowrap}
+@media(max-width:350px){.brand{font-size:17px}}
+.brand svg.brand-side{display:inline-block;width:auto;height:.732em;aspect-ratio:82.18/83.01;vertical-align:baseline;margin-right:.307em;color:inherit;overflow:visible}
+.cta-sm{justify-content:center;padding:10px 13px;border-radius:var(--r);background:var(--brick-fill);color:var(--on-brick);font-weight:500;font-size:14.5px;line-height:1.2;
+  white-space:nowrap;text-align:center;box-shadow:var(--lift-brick);transition:background .15s,transform .18s cubic-bezier(.2,.8,.2,1)}
+@media(max-width:350px){.cta-sm{white-space:normal;max-width:7.5em}}
+[data-look="dim"] .cta-sm{color:var(--on-brick)}
+.cta-sm:active{transform:scale(.96)}
+@media(hover:hover){.cta-sm:hover{background:var(--brick-fill-dk)}}
+.go{background:var(--brick-fill);color:var(--on-brick)}
+[data-look="dim"] .go{color:var(--on-brick);box-shadow:var(--lift-brick)}
+.back{margin-top:8px}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 10px}
+@media(min-width:481px){.subnav{gap:6px}}
+.subnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid var(--line);border-radius:100px;background:var(--card);
+  font-size:14px;font-weight:500;color:var(--ink-soft);text-decoration:none;white-space:nowrap}
+.subnav a:active{color:var(--brick-dk);border-color:var(--brick)}
+@media(hover:hover){.subnav a:hover{color:var(--brick-dk);border-color:var(--brick)}}
+.moon,.sun{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.sun{display:none}
+html[data-look="dim"] .sun{display:inline}
+html[data-look="dim"] .moon{display:none}
+.look-on{display:none}
+[data-look="dim"] .look-on{display:inline}
+[data-look="dim"] .look-off{display:none}
+.look-cap{position:relative;display:inline-flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:0 15px 0 13px;border:0;border-radius:999px;
+  background:var(--paper-2);color:var(--ink);font:inherit;font-size:14px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent}
+@media(hover:hover){.look-cap:hover{background:var(--line)}}
+.look-cap:focus-visible,.subnav a:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}
+@media(max-width:480px){
+
+  .subnav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:2px calc(-1 * max(20px,env(safe-area-inset-right))) 10px 0;padding:3px max(20px,env(safe-area-inset-right)) 3px 0;
+    -webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+  .subnav[data-edge="mid"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,transparent,#000 26px,#000 calc(100% - 26px),transparent)}
+  .subnav[data-edge="end"]{-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px)}
+  .subnav[data-edge="fit"]{-webkit-mask-image:none;mask-image:none}
+  .subnav::-webkit-scrollbar{display:none}
+  .subnav a,.subnav .look-cap{flex:0 0 auto}
+  .subnav a:focus-visible,.subnav .look-cap:focus-visible{outline-offset:-3px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Cómo se compra un conejo aquí","url":"https://arizonarabbits.com/es-how-buying-works","inLanguage":"es","description":"Cómo se compra un conejo en Arizona Rabbits, en Tucson: visitas gratis, un depósito de $50, cómo pagar, entrega gratis en todo Arizona y el día que se puede ir a casa.","publisher":{"@id":"https://arizonarabbits.com/#business"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arizona Rabbits","item":"https://arizonarabbits.com/es"},{"@type":"ListItem","position":2,"name":"Cómo se compra","item":"https://arizonarabbits.com/es-how-buying-works"}]}</script>
+<style id="n24-skip">.skipc{position:absolute;left:16px;top:-90px;z-index:300;display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:9px;background:var(--brick-fill,#A0522D);color:#fff;font-weight:600;font-size:16px;text-decoration:none}.skipc:focus{top:10px;outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}#content:focus{outline:none}</style>
+<style id="site-foot">.site-foot{--ft:rgba(239,232,222,.58);--ft-faint:rgba(239,232,222,.55);--ft-ink:#EFE8DE;clear:both;max-width:none;margin:0;padding:0 0 44px;border:0;background:#241F1D;color:var(--ft);font-family:var(--sans);font-size:14.5px;font-weight:400;font-style:normal;line-height:1.62;letter-spacing:normal;text-align:left}html[data-look="dim"] .site-foot{--ft-faint:rgba(239,232,222,.62);background:#241D18}.site-foot.inside{margin-top:44px}.site-foot *,.site-foot ::before,.site-foot ::after{box-sizing:border-box}.site-foot .foot-in{max-width:1140px;margin:0 auto;padding:0 max(26px,env(safe-area-inset-right)) 0 max(26px,env(safe-area-inset-left))}.site-foot .foot{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,1fr);gap:32px;margin:0;padding:44px 0;border:0;border-top:1px solid rgba(255,255,255,.12);color:inherit;font:inherit}.site-foot.inside .foot{border-top:0}.site-foot .foot-say{max-width:34ch}.site-foot .foot-brand{display:block;margin:0 0 12px;color:#fff;font-family:var(--serif);font-size:19px;font-weight:500;line-height:1.1}.site-foot .foot-brand small{display:block;margin:2px 0 0;color:var(--ft-faint);font-family:var(--sans);font-size:10px;font-weight:500;line-height:1.1;letter-spacing:.13em;text-transform:uppercase}.site-foot p{max-width:none;margin:0;color:inherit;font:inherit;line-height:1.65;text-wrap:pretty}.site-foot .keys-note{margin:16px 0 0;font-size:13px;line-height:1.5}.site-foot h3{margin:0 0 12px;padding:0;color:var(--ft-faint);font-family:var(--sans);font-size:11.5px;font-weight:600;line-height:1.15;letter-spacing:.14em;text-transform:uppercase}.site-foot a{color:var(--ft);font-weight:inherit;text-decoration:none}.site-foot a[aria-current]{color:var(--ft-ink)}.site-foot .foot-links{display:grid;grid-template-columns:minmax(0,1fr);gap:8px 20px;margin:0}.site-foot .foot-links.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.site-foot .foot-links a{min-width:0;white-space:nowrap}.site-foot .foot-links a.row{grid-column:1/-1}.site-foot .foot-addr{margin:0 0 12px;color:rgba(239,232,222,.8);font-style:normal;line-height:1.55}.site-foot .foot-appt{display:block;margin-top:5px;color:var(--ft);font-size:13px;line-height:1.45}.site-foot .foot-legal{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:0;padding:20px 0 0;border:0;border-top:1px solid rgba(255,255,255,.12);color:var(--ft-faint);font-size:13px}.site-foot .foot-top{display:inline-flex;align-items:center;gap:6px;min-height:44px;white-space:nowrap}.site-foot .foot-top svg{flex:none}.site-foot .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);border:0;white-space:nowrap}.site-foot a[data-leaves] .kw::after{content:"";display:inline;margin-left:.2em;padding-left:.6em;background:linear-gradient(currentColor,currentColor) 0 50%/.6em .6em no-repeat;opacity:.72;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 0 50%/.6em .6em no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 0 50%/.6em .6em no-repeat}.site-foot button{-webkit-appearance:none;appearance:none;margin:0;cursor:pointer;-webkit-tap-highlight-color:transparent}.site-foot .look-switch{display:inline-flex;align-items:center;gap:12px;width:auto;min-height:44px;margin:10px 0 0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;color:var(--ft-ink);font:inherit;line-height:1.3}.site-foot .ls-track{position:relative;flex:none;width:40px;height:24px;border-radius:12px;background:rgba(255,255,255,.24);transition:background .25s}.site-foot .ls-knob{position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--ft-ink);box-shadow:0 1px 2px rgba(0,0,0,.35);transition:transform .28s cubic-bezier(.3,.7,.2,1)}html[data-look="dim"] .site-foot .ls-track{background:#A0522D}html[data-look="dim"] .site-foot .ls-knob{transform:translateX(16px)}.site-foot .sz-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0;color:var(--ft-ink);line-height:1.3}.site-foot .sz-row-l{white-space:nowrap}.site-foot .sz-row-b{display:inline-flex;gap:6px}.site-foot .sz-row button{display:inline-flex;align-items:center;justify-content:center;width:auto;min-width:44px;min-height:44px;padding:0 10px;border:1px solid rgba(239,232,222,.35);border-radius:999px;box-shadow:none;background:none;color:var(--ft-ink);font:inherit}.site-foot .sz-aa::before{content:"Aa";font-weight:700;line-height:1}.site-foot [data-sz="smaller"] .sz-aa{font-size:13px}.site-foot [data-sz="standard"] .sz-aa{font-size:16px}.site-foot [data-sz="larger"] .sz-aa{font-size:20px}.site-foot .sz-row button[aria-pressed="true"]{border-color:var(--ft-ink);background:var(--ft-ink);color:#2D251F}.site-foot :focus-visible{outline:2px solid var(--ft-ink);outline-offset:3px;border-radius:4px}.site-foot .look-switch:focus-visible{outline-offset:4px;border-radius:14px}.site-foot .sz-row button:focus-visible{border-radius:999px}@media(hover:hover){.site-foot a:hover{color:#fff}}@media(max-width:980px),(pointer:coarse){.site-foot .foot-links{row-gap:0}.site-foot .foot-links a{display:flex;align-items:center;min-height:44px}.site-foot .foot-links a:active{margin:0 -10px;padding:0 10px;border-radius:6px;background:rgba(255,255,255,.07)}}@media(min-width:700px) and (max-width:1099px){.site-foot .foot{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);grid-template-rows:auto 1fr;gap:26px;padding:32px 0}.site-foot .foot>:nth-child(2){grid-area:1/2/span 2}.site-foot .foot>:nth-child(3){grid-area:2/1}}@media(max-width:699px){.site-foot .foot-in{padding:0 max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}.site-foot .foot{grid-template-columns:minmax(0,1fr);gap:26px}}@media(max-width:1099px){.site-foot .foot-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.site-foot .ls-track,.site-foot .ls-knob{transition:none}}</style>
+<style id="out-links">:root{--out-line:rgba(124,62,33,.5)}[data-look="dim"]{--out-line:rgba(230,162,124,.55)}main a.cite,main a.litterlink{text-decoration:none;border-bottom:1px dotted var(--out-line);padding-bottom:1px}@media(hover:hover){main a.cite:hover,main a.litterlink:hover{border-bottom-style:solid}}main a[data-leaves] .kw{font-weight:inherit;white-space:nowrap}main a[data-leaves] .kw::after{content:"";display:inline;margin-left:.2em;padding-left:.6em;background:linear-gradient(currentColor,currentColor) 0 50%/.6em .6em no-repeat;opacity:.72;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 0 50%/.6em .6em no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 0 50%/.6em .6em no-repeat}</style>
+<style id="ans-css">.ans-b{font-size:16px;line-height:1.62;max-width:62ch}.ans-b p{margin:0;text-wrap:pretty}.ans-b *+p{margin-top:13px}.ans-b b{font-weight:600}.ans-b ul{list-style:none;display:grid;gap:9px;margin:11px 0 0;padding:0}.ans-b li{position:relative;padding-left:19px;text-wrap:pretty}.ans-b li::before{content:"";position:absolute;left:2px;top:.66em;width:5px;height:5px;border-radius:50%;background:var(--ink-faint)}.ans-b a{color:var(--brick-dk);text-decoration:none;border-bottom:1px dotted var(--ans-line);padding-bottom:1px}@media(hover:hover){.ans-b a:hover{border-bottom-style:solid}}.ans-b a[data-leaves] .kw{font-weight:inherit;white-space:nowrap}.ans-b a[data-leaves] .kw::after{content:"";display:inline;margin-left:.2em;padding-left:.6em;background:linear-gradient(currentColor,currentColor) 0 50%/.6em .6em no-repeat;opacity:.72;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 0 50%/.6em .6em no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10M7 17 17 7'/%3E%3C/svg%3E") 0 50%/.6em .6em no-repeat}:root{--ans-line:rgba(124,62,33,.5);--ans-alert:#A3281C}[data-look="dim"]{--ans-line:rgba(230,162,124,.55);--ans-alert:#F4978B}.ans-jump{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 0 0;padding:0}.ans-jump a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:22px;background:var(--card);color:var(--ink);font-size:15px;font-weight:500;line-height:1.25;text-decoration:none;text-wrap:balance}.ans-jump a:active{color:var(--brick-dk);border-color:var(--brick)}@media(hover:hover){.ans-jump a:hover{color:var(--brick-dk);border-color:var(--brick)}}.rows.ans-top{margin-top:20px}.ans{margin-top:34px}.ans>h2,.ans>h3{font-family:var(--serif);font-weight:500;font-size:clamp(22px,5.4vw,26px);line-height:1.15;letter-spacing:-.01em;margin:0 0 11px;text-wrap:balance}.ans-first{margin-top:20px}.ans-grp{margin:42px 0 0;padding-top:24px;border-top:1px solid var(--line);font-size:clamp(26px,6.6vw,32px)}.ans-grp+.ans{margin-top:20px}.ans-b p.alert{border-left:3px solid var(--ans-alert);padding-left:14px}.ans-b p.alert>b:first-child{color:var(--ans-alert)}.ans-b .tel{white-space:nowrap}.ans-b .faq-sources{font-size:14px;color:var(--ink-soft)}.ans-b details{margin-top:16px}.ans-b summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 16px 6px 14px;border-radius:999px;background:var(--paper-2);font-size:15px;font-weight:500;line-height:1.3;list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.ans-b summary::-webkit-details-marker{display:none}.ans-b summary::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 0 auto;border-right:1.5px solid var(--ink-soft);border-bottom:1.5px solid var(--ink-soft);transform:translateY(-2px) rotate(45deg);transition:transform .2s}.ans-b details[open]>summary::after{transform:translateY(2px) rotate(225deg)}.ans-b .fold-body{padding-top:12px}.ans-b .lease-note{margin-top:8px;padding:10px 14px;border-left:3px solid var(--line);border-radius:0 8px 8px 0;background:var(--paper-2)}.ans-b .mini{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin:0;padding:4px 16px;border:0;border-radius:999px;background:var(--paper-2);color:var(--ink);font-family:inherit;font-size:15px;font-weight:500;line-height:1.2;cursor:pointer}.ans-b .lease-said{font-size:14px;color:var(--ink-soft)}.ans-b summary:focus-visible,.ans-b .mini:focus-visible,.ans-jump a:focus-visible{outline:2px solid var(--brick-dk);outline-offset:2px}@media(prefers-reduced-motion:reduce){.ans-b summary::after{transition:none}}@media print{.ans-jump,.ans-top{display:none}}</style>
+</head>
+<body><a class="skipc" href="#content">Saltar al contenido</a>
+<div class="wrap">
+<header class="top"><a class="brand" href="/es"><svg class="brand-side" viewBox="9.82 7.24 82.18 83.01" aria-hidden="true" focusable="false"><path d="M22 88 C12 87 9 81 10 71 C10 56 22 43 37 43 C44 43 49 45 54 49 L59 41 C53 30 45 13 49 8 C55 3 64 24 67 34 C69 24 73 13 78 14 C84 16 77 34 73 41 C84 42 92 48 92 55 C92 62 85 66 78 66 C79 71 77 76 74 79 C83 79 88 84 86 88 L55 88 C44 91 31 91 22 88 Z" fill="currentColor"/></svg>Arizona Rabbits<small>Tucson</small></a><a class="cta-sm" href="sms:+15202702827">Mensaje a William</a></header>
+<a class="back" href="/es#available"><i class="chev" aria-hidden="true"></i>Todos los conejos</a>
+<nav class="subnav" aria-label="En la página principal"><a href="/es#available">Disponibles ahora</a><a href="/es#raised">Cómo se crían</a><a href="/es#boarding">Hospedaje</a><a href="/es#faq">Preguntas</a><button type="button" class="look-cap" data-look-switch><svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z"/></svg><svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg><span class="look-off">Modo oscuro</span><span class="look-on">Modo claro</span></button><a class="lang-link" href="/how-buying-works" hreflang="en" lang="en" data-lang-switch>English</a></nav>
+<main>
+<h1 id="content" tabindex="-1">Cómo se compra un conejo&nbsp;aquí</h1>
+<p class="lead">Precio, depósito, entrega y cuándo se va a casa, en una&nbsp;página.</p>
+<ul class="rows ans-top"><li><a href="/es#available"><span><b>Vea los conejos y precios de&nbsp;hoy</b><small>Siempre al&nbsp;día</small></span><i class="chev" aria-hidden="true"></i></a></li></ul>
+<nav aria-label="En esta página"><ul class="ans-jump"><li><a href="#how">¿Cómo funciona?</a></li><li><a href="#price">¿Por qué cuestan lo que cuestan?</a></li><li><a href="#deposit">¿Hay depósito? ¿Y qué pasa con él?</a></li><li><a href="#pay">¿Cómo pago?</a></li><li><a href="#delivery">¿Hace entregas a domicilio?</a></li><li><a href="#home">¿Cuándo me puedo llevar uno a casa?</a></li></ul></nav>
+<section class="ans" id="how"><h2>¿Cómo funciona?</h2>
+<div class="ans-b">
+<p><b>Mándeme un mensaje o una nota.</b> Cuénteme de su casa y para quién es el conejo. Le diré cuál le queda, o si le conviene más la próxima&nbsp;camada.</p>
+          <p><b>Luego venga a conocerlos.</b> Me gusta la transparencia, así que mi puerta está abierta: dígame un día y una hora que le convengan, y le respondo para confirmarla o proponerle otra. Vea cómo se cuida todo aquí, y acaricie y cargue a los conejos que están a la venta. Arizona Rabbits está en The Place at Creekside, en el este de Tucson. Cuando su visita esté agendada, le mando el número de apartamento. O conózcalos por videollamada de FaceTime, si lo prefiere. De cualquier forma es gratis, sin depósito, y no tiene que decidir nada ese día. No hay ninguna presión para comprar: está eligiendo un conejo que lo acompañará <a class="litterlink" href="/es-rabbit-care#life">de 8&nbsp;a&nbsp;12&nbsp;años</a>.</p>
+          <p><b>Un depósito de $50 reserva el que usted elija.</b> Se descuenta del precio, y le doy un recibo. Un conejo se puede reservar desde el día en que se publica.</p>
+          <p><b>Se lo lleva cuando el conejo esté listo.</b> Un conejo a la venta está listo ya, salvo que su anuncio muestre un día posterior. Repasamos juntos la hoja de cuidados y usted se va con <a class="litterlink" href="/es#included">todo lo que incluye</a>.</p>
+          <p><b>O se lo llevo yo.</b> <a class="litterlink" href="#delivery">Entrega gratis en cualquier parte de Arizona, cualquier día</a> (los viajes largos van en fin de&nbsp;semana), y llevo a otros conmigo, para que todavía pueda elegir en persona.</p>
+</div></section>
+<section class="ans" id="price"><h2>¿Por qué cuestan lo que cuestan?</h2>
+<div class="ans-b">
+<p><b>El precio de la foto es el precio que paga.</b> Sin cobro por visitar, sin cobro por reservar, nada extra el día que se lo lleva, y <a class="litterlink" href="#delivery">la entrega en cualquier parte de Arizona</a> es gratis, cualquier día; los viajes largos van en fin de&nbsp;semana.</p>
+          <p><b>Cada conejo tiene su propio precio.</b> <a class="litterlink" href="/es#available">Todos están en la página principal</a>, con sus fotos y su ficha.</p>
+          <p><b>Un precio baja por una razón, y el anuncio dice cuál.</b> Los conejos más jóvenes tienen un precio más alto, así que el precio de un conejo baja conforme crece; aquí todos reciben el mismo manejo diario, así que uno mayor lo ha tenido igual. Si un conejo está en tratamiento por algo, su precio baja y se queda abajo hasta que sane, y vuelve a subir solo cuando está sano y sigue sano. Una oferta, o un precio nuevo para una línea, también se nombra en el&nbsp;anuncio.</p>
+          <p><b>Lo que cubre el precio.</b> Esto es lo que viene con cada conejo de aquí:</p>
+          <ul>
+            <li><b>Cargado todos los días desde su primera semana.</b> Si se le carga desde chiquito, un conejo <a
+            class="cite" href="https://pubmed.ncbi.nlm.nih.gov/10531536/" target="_blank"
+            rel="noopener noreferrer" data-leaves="word">se acerca a la gente en vez de huir de <span class="kw">ella</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>. Cada uno conoce gente nueva antes de irse a&nbsp;casa.</li>
+            <li><b>Un historial que puede revisar.</b> Su fecha de nacimiento, su camada desde el día que nació, sus padres y fotos con fecha, todo en este sitio.</li>
+            <li><b>El pedigrí y el tatuaje en la oreja de un conejo de raza pura, sin costo.</b> Nunca cobro por ninguno de los dos.</li>
+            <li><b>Una revisión de salud que usted ve.</b> Orejas, dientes, ojos, peso y pelaje, revisados juntos, y se va a casa cuando pasa <a class="litterlink"
+            href="#home">la prueba</a>. Si no la pasa, le devuelvo su depósito de $50.</li>
+            <li><b>Dos semanas de su comida, bambú para roer y una hoja de cuidados.</b> <a class="litterlink"
+            href="/es-rabbit-care#vet">Los veterinarios de Tucson</a> que atienden conejos, y mi número mientras usted lo tenga.</li>
+            <li><b>Si no funciona, lo recibo de vuelta, a cualquier edad.</b> Puede que devuelva parte del dinero, según pueda revenderlo con confianza.</li>
+            <li><b>Cada venta se invierte en los siguientes conejos reproductores.</b> <a class="litterlink"
+            href="/es#money">A dónde va el dinero</a>.</li>
+          </ul>
+          <p><b>El precio es la parte pequeña; el comienzo es la parte grande.</b> Un conejo que llega a casa comiendo bien, acostumbrado a las manos y revisado, con alguien a quien llamar, es el que sigue siendo fácil de cuidar, y con buen cuidado viven <a class="litterlink" href="/es-rabbit-care#life">de 8&nbsp;a&nbsp;12&nbsp;años</a>.</p>
+          <details class="fold startcost" data-nosnippet>
+            <summary class="opener">Lo que cuesta empezar</summary>
+            <div class="fold-body">
+              <p><b>¿Ya tiene corral, caja de arena y platos?</b> Entonces lo primero que se compra es heno y arena: <a class="cite" href="https://www.chewy.com/oxbow-western-timothy-orchard-hay/dp/145136" target="_blank" rel="noopener noreferrer" data-leaves="word">heno de <span class="kw">pasto</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a> $22.99 y <a class="cite" href="https://www.chewy.com/carefresh-rabbit-ferret-litter/dp/364804" target="_blank" rel="noopener noreferrer" data-leaves="word">arena de <span class="kw">papel</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a> $18.99.</p>
+              <p><b>¿Empieza desde cero?</b> Sume <a class="cite" href="https://www.chewy.com/frisco-high-sided-cat-litter-box/dp/168282" target="_blank" rel="noopener noreferrer" data-leaves="word">una caja de <span class="kw">arena</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a> $13.99, dos <a class="cite" href="https://www.chewy.com/kaytee-stoneware-pet-bowl/dp/202605" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">platos</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a> pesados a $7.99 cada uno y <a class="cite" href="https://www.chewy.com/yml-plastic-small-animal-carrier/dp/395359" target="_blank" rel="noopener noreferrer" data-leaves="word">una <span class="kw">transportadora</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a> $24.50.</p>
+              <p><b>¿Dos conejos?</b> El heno y la arena se acaban el doble de rápido. Que vivan juntos tiene sus propios pasos: <a class="litterlink" href="/es-is-a-rabbit-right-for-you#pair">cómo se juntan</a>.</p>
+              <p>No se cuentan aquí: el corral y proteger la casa, los pellets cuando se acaben sus dos semanas de comida, una visita al veterinario, impuestos y envío. Precios de ejemplo de Chewy, revisados el 9 dic 2026.</p>
+            </div>
+          </details>
+          <p><b>5% de descuento para militares y personal de emergencias.</b> Incluye policías y bomberos. Muestre su identificación al recogerlo. Sirve para todo, también para el hospedaje, y se suma a cualquier otra oferta, pero no a un plan de pagos.</p>
+          <p><b>Puede comprar a plazos.</b> Si pagar todo de una vez se le hace difícil, para eso existe: paga poco a poco y aun así se lleva su conejo a casa. Escríbame o llámeme, y armamos un plan que le acomode. Tiene dos meses para terminar de pagar un conejo, o cuatro meses para dos; un plan cubre dos conejos como máximo. Un plan es sobre el precio del anuncio, con las ofertas incluidas; el 20% de descuento en un segundo conejo y el 5% para militares no aplican. <a class="litterlink" href="#pay">Cómo se paga</a>.</p>
+          <p><b>Hágale las mismas preguntas a cualquier vendedor.</b> Aquí están <a class="litterlink" href="/es-what-to-ask-a-breeder#ask">las ocho que yo haría</a>.</p>
+</div></section>
+<section class="ans" id="deposit"><h2>¿Hay depósito? ¿Y qué pasa con él?</h2>
+<div class="ans-b">
+<p><b>Un depósito de $50 reserva un conejo y se descuenta del precio.</b> Le doy un recibo, y ese conejo es suyo hasta que se lo lleve. Reservar un segundo con precio de pareja funciona <a class="litterlink" href="/es-is-a-rabbit-right-for-you#pair">un poco distinto</a>.</p>
+          <p><b>Las reservas abren el día en que se publica el conejo.</b> Publico un conejo cuando ya está fotografiado y he comprobado que está sano.</p>
+          <p><b>¿Cambia de opinión antes de llevárselo? Los $50 pasan a otro conejo.</b> O a la próxima camada. No se reembolsan, porque reservar un conejo significa decirles que no a otras personas.</p>
+          <p><b>¿Cambia de opinión el día que se lo lleva? Los $50 no se devuelven.</b> Solo se devuelven por una razón que sea culpa mía, según los hechos.</p>
+          <p><b>Su primer cambio a otro conejo es gratis, uno por persona, aunque se lleve dos.</b> Después, cada cambio cuesta $25, la mitad del depósito. Cada cambio después del primero devuelve un conejo a la lista semanas después.</p>
+          <p><b>Tres cosas le devuelven los $50, sin discusión:</b></p>
+          <ul>
+            <li>El conejo se enferma o no sobrevive mientras sigue a mi cuidado.</li>
+            <li>Yo soy quien cancela, por cualquier razón.</li>
+            <li><b>El conejo no es lo que le dije.</b> Sexo equivocado, un color claramente distinto al del anuncio, no es el conejo que reservó, o no pasa la revisión de salud el día que se lo lleva.</li>
+          </ul>
+          <p><b>Los cambios normales al crecer no le devuelven los $50.</b> El color y las marcas todavía pueden cambiar mientras un bebé crece. Le diré qué ya es seguro cuando reserve, y recibirá fotos todo el tiempo.</p>
+</div></section>
+<section class="ans" id="pay"><h2>¿Cómo pago?</h2>
+<div class="ans-b">
+<p><b>Primero conózcalos, luego pague.</b> Las visitas son gratis, sin depósito y sin ninguna presión para comprar. Si se decide por uno mientras está aquí, el depósito puede pagarse en ese momento, para que no arriesgue nada hasta que decida.</p>
+          <p><b>¿Vive más lejos?</b> Antes de pagar nada, podemos hacer una videollamada rápida por FaceTime con el conejo. Solo el depósito de $50 tiene que pagarse antes de conocerlo, con recibo. El resto puede esperar hasta que tenga el conejo en sus manos, <a class="litterlink" href="#delivery">en la puerta de su casa</a>.</p>
+          <p><b>Zelle, o efectivo al recogerlo.</b> El depósito de $50 reserva el conejo, por Zelle. Pague el resto cuando se lo lleve, o a plazos. El día que se lo lleva, lo más fácil es efectivo.</p>
+          <p><b>Por orden de llegada.</b> Envíe su solicitud desde la ficha del conejo. Lo llamo y le pido el pago por Zelle, y hay que pagarlo dentro de una hora después de mi llamada, o paso a la siguiente persona de la lista.</p>
+          <p><b>Puede comprar a plazos.</b> Si pagar todo de una vez se le hace difícil, para eso existe: paga poco a poco y aun así se lleva su conejo a casa. Escríbame o llámeme, y armamos un plan que le acomode. Tiene dos meses para terminar de pagar un conejo, o cuatro meses para dos; un plan cubre dos conejos como máximo. Un plan es sobre el precio del anuncio, con las ofertas incluidas; el 20% de descuento en un segundo conejo y el 5% para militares no aplican.</p>
+          <p><b>Cada pago tiene su recibo.</b> Depósito o resto, pague como pague, le mando una confirmación por escrito en cuanto llega, para que quede registrado.</p>
+          <p><b>Cómo saber que soy yo.</b> arizonarabbits.com es mi único sitio web, y Zelle o efectivo al recoger son las únicas formas en que acepto pagos. Si alguien le pide pagar de otra forma, no soy yo.</p>
+          <p class="fakead"><b>¿Vio un anuncio o un mensaje con mi nombre o mis fotos?</b> Mándeme una captura de pantalla al <span class="tel">(520)&nbsp;270-2827</span> y le digo si soy&nbsp;yo.</p>
+          <p><b>Cuando un conejo se va a casa, la venta es final.</b> La única excepción: un problema que empezó conmigo, que un veterinario encuentre dentro de las 72 horas. <a class="litterlink"
+          href="/es-terms">La página de condiciones</a> tiene todo esto en una sola hoja.</p>
+</div></section>
+<section class="ans" id="delivery"><h2>¿Hace entregas a domicilio?</h2>
+<div class="ans-b">
+<p><b>Sí. Entrega gratis en cualquier parte de Arizona, cualquier día.</b> Los viajes largos van en fin de semana. Dígame más o menos dónde vive cuando me contacte.</p>
+          <p><b>Un depósito de $50 aparta el viaje.</b> Se descuenta del precio como cualquier depósito, y le doy un recibo. El resto puede esperar hasta que tenga el conejo en sus manos.</p>
+          <p><b>Usted sigue eligiendo en persona.</b> Llevo a otros conmigo, así que si otro le gusta más al conocerlos, puede cambiar. Su primer cambio es gratis.</p>
+          <p><b>¿Un viaje largo en un día que usted elija?</b> Cuando esté listo, se lo llevo ese día, por un precio justo para los dos, acordado antes.</p>
+          <p><b>Una entrega a domicilio es igual que recogerlo aquí.</b> Hacemos juntos la revisión de salud con el conejo en sus manos, y usted recibe la comida y la hoja de cuidados.</p>
+          <p><b>Con el calor no hay excepciones.</b> Lo que importa es la temperatura en la que iría el conejo durante el viaje, y tiene que <a class="cite"
+          href="https://rabbit.org/care/how-to-keep-your-rabbit-cool-in-summer/"
+          target="_blank" rel="noopener noreferrer" data-leaves="word">quedarse por debajo de los <span class="kw">85 °F</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>. Si el viaje no es seguro ese día, lo cambiamos de fecha, y se lo diré.</p>
+          <p><b>¿Fuera de Arizona?</b> Tiene que ir con un transportista terrestre. Escríbame primero, y organizamos juntos el transporte y buscamos la cotización.</p>
+          <p class="faq-more"><a class="litterlink" href="/es-delivery">Hasta dónde llego: Phoenix, Flagstaff, Yuma y cada pueblo entre ellos</a></p>
+          <p class="faq-more"><a class="litterlink" href="/es-phoenix">Conejitos en venta cerca de Phoenix: conejos y entrega al Valle</a></p>
+</div></section>
+<section class="ans" id="home"><h2>¿Cuándo me puedo llevar uno a casa?</h2>
+<div class="ans-b">
+<p><b>El día que yo diga que está listo.</b> Un conejo a la venta está listo ya, salvo que su anuncio muestre un día posterior. Puede reservar o comprar uno desde el día en que se publica.</p>
+          <p><b>La prueba es la misma cada vez.</b> Destetado y comiendo heno y pellets por su cuenta. Comiendo y bebiendo bien, con la misma comida, por lo menos siete días. Manteniendo o subiendo de peso cuando lo peso, sin nada malo que yo le encuentre. El que todavía no está listo, espera, tenga la edad que tenga.</p>
+          <p><b>Se van a casa comiendo lo mismo que comen aquí.</b> Dos semanas de esa comida van en la bolsa. Nada cambia el primer día.</p>
+          <p><b>La fecha de "Listo" en un anuncio es el día que dije que está listo.</b> Recibirá fotos y videos hasta entonces, para que la espera sea más fácil.</p>
+</div></section>
+<a class="go" href="/es#available">Ver los conejos disponibles<i class="chev" aria-hidden="true"></i></a>
+<p class="go-sub">Fotos, precios y&nbsp;padres.</p>
+<ul class="rows"><li><a href="/es-rabbit-care"><span><b>Cuidado del conejo</b><small>Qué tener listo, comida, caja de arena, el&nbsp;veterinario</small></span><i class="chev" aria-hidden="true"></i></a></li><li><a href="/es-is-a-rabbit-right-for-you"><span><b>¿Es un conejo para usted?</b><small>Un primer conejo, gatos y perros, uno o&nbsp;dos</small></span><i class="chev" aria-hidden="true"></i></a></li><li><a href="/es-what-to-ask-a-breeder"><span><b>Qué preguntarle a un criador</b><small>Ocho preguntas para cualquier&nbsp;vendedor</small></span><i class="chev" aria-hidden="true"></i></a></li></ul>
+</main>
+</div>
+<footer class="site-foot inside" id="foot">
+  <div class="foot-in">
+    <div class="foot">
+      <div class="foot-say">
+        <span class="foot-brand">Arizona Rabbits<small>Tucson</small></span>
+        <p>Un pequeño criadero casero en Tucson. A cada camada se le carga todos los días desde su primera semana, y cada dueño conserva mi número.</p>
+        <button type="button" class="look-switch" data-look-switch role="switch" aria-checked="false"><span class="ls-label">Modo oscuro</span><span class="ls-track" aria-hidden="true"><span class="ls-knob"></span></span></button> <div class="sz-row" role="group" aria-labelledby="szRowL"><span class="sz-row-l" id="szRowL">Tamaño del texto</span><span class="sz-row-b"><button type="button" data-sz="smaller" aria-pressed="false"><span class="sz-aa" aria-hidden="true"></span><span class="sr-only">Pequeño</span></button><button type="button" data-sz="standard" aria-pressed="true"><span class="sz-aa" aria-hidden="true"></span><span class="sr-only">Normal</span></button><button type="button" data-sz="larger" aria-pressed="false"><span class="sz-aa" aria-hidden="true"></span><span class="sr-only">Grande</span></button></span></div>
+      </div>
+      <div>
+        <h3>Páginas</h3>
+        <div class="foot-links two" role="navigation" aria-label="Páginas">
+          <a href="/es#available">Disponibles</a>
+          <a href="/es-litters">Camadas</a>
+          <a href="/es-holland-lops">Holland Lop</a>
+          <a href="/es-netherland-dwarfs">Netherland Dwarf</a>
+          <a href="/es-which-rabbit">¿Qué conejo?</a>
+          <a href="/es#producers">Reproductores</a>
+          <a href="/es-about">Sobre mí</a>
+          <a href="/es#raised">Cómo se crían</a>
+          <a href="/es#included">Qué incluye</a>
+          <a href="/es#boarding">Hospedaje</a>
+          <a href="/es-delivery">Entrega gratis</a>
+          <a href="/es-phoenix">Cerca de Phoenix</a>
+          <a href="/es#faq">Preguntas</a>
+          <a href="/es#topic-after">Ya en casa</a>
+          <a href="/es-updates">Noticias</a>
+          <a href="/es-changes">Cambios en el sitio</a>
+          <a href="/es-terms" class="row">Condiciones y privacidad</a>
+          <a href="/how-buying-works" hreflang="en" lang="en" data-lang-switch>English</a>
+        </div>
+      </div>
+      <div>
+        <h3>Contacto</h3>
+        <address class="foot-addr">The Place at Creekside<br>9971 E Speedway Blvd<br>Tucson, AZ 85748<span class="foot-appt">Las visitas y las recogidas son con cita.</span></address>
+        <div class="foot-links">
+          <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Place+at+Creekside%2C+9971+E+Speedway+Blvd%2C+Tucson%2C+AZ+85748" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">Verlo en el mapa</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="tel:+15202702827">(520) 270-2827</a>
+          <!--email_off--><a class="row" href="mailto:hello@arizonarabbits.com">hello@arizonarabbits.com</a><!--/email_off-->
+          <a href="https://www.instagram.com/arizonarabbits" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">Instagram</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="https://www.tiktok.com/@arizonarabbits" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">TikTok</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="https://www.facebook.com/people/Arizona-rabbits/61594441016236/" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">Facebook</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="https://maps.apple.com/place?place-id=I5F84C03490427C19" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">Apple Maps</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-legal">
+      <span>© <span id="yr">2026</span> Arizona Rabbits</span>
+      <span>Un conejo vive de ocho a doce años. Aquí estoy para todos&nbsp;ellos.</span>
+      <a class="foot-top" href="#top">Volver arriba <svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true" focusable="false"><path d="M6 10.5V1.8M2.2 5.4 6 1.6l3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</footer>
+<script id="site-foot-js">(function(){
+  var H=document.documentElement, f=document.getElementById('foot'), y=document.getElementById('yr'); if(!f) return; if(y) y.textContent=new Date().getFullYear();
+  function dim(){ return H.getAttribute('data-look')==='dim'; }
+  function paint(){ [].forEach.call(document.querySelectorAll('[data-look-switch][role=switch]'),function(b){ b.setAttribute('aria-checked',dim()?'true':'false'); }); }
+  paint(); if(window.MutationObserver) new MutationObserver(paint).observe(H,{attributes:true,attributeFilter:['data-look']});
+  var now=window.SZNAME||'standard', sizes=[].slice.call(f.querySelectorAll('button[data-sz]'));
+  sizes.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-sz')===now?'true':'false'); });
+  f.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('button'); if(!b) return;
+    if(b.hasAttribute('data-look-switch')){ var was=dim(); setTimeout(function(){ if(dim()!==was) return; if(was) H.removeAttribute('data-look'); else H.setAttribute('data-look','dim'); try{ localStorage.setItem('look',was?'light':'dim'); }catch(x){} try{ document.dispatchEvent(new CustomEvent('lookchange',{detail:{dim:!was}})); }catch(x){} },0); return; }
+    var n=b.getAttribute('data-sz'); if(!n||n===now) return;
+    try{ sessionStorage.setItem('footAt',n+' '+Math.round(b.getBoundingClientRect().top)); }catch(x){}
+    setTimeout(function(){ try{ if((localStorage.getItem('sz')||'standard')!==n){ if(n==='standard') localStorage.removeItem('sz'); else localStorage.setItem('sz',n); history.scrollRestoration='manual'; location.reload(); } }catch(x){} },0); });
+  var at=null; try{ at=sessionStorage.getItem('footAt'); sessionStorage.removeItem('footAt'); }catch(x){} if(!at) return;
+  try{ sessionStorage.removeItem('szAt'); history.scrollRestoration='manual'; }catch(x){}
+  at=at.split(' '); var b=f.querySelector('button[data-sz="'+at[0]+'"]'), end=0, stop=false; if(!b) return;
+  ['touchstart','wheel','keydown','pointerdown'].forEach(function(t){ window.addEventListener(t,function(){ stop=true; },{once:true,passive:true}); });
+  function put(){ if(stop) return; var d=b.getBoundingClientRect().top-(+at[1]); if(Math.abs(d)>1){ var s=H.style.scrollBehavior; H.style.scrollBehavior='auto'; window.scrollTo(0,window.pageYOffset+d); H.style.scrollBehavior=s; } if(Date.now()<end) setTimeout(put,60); else try{ history.scrollRestoration='auto'; }catch(x){} }
+  function go(){ end=Date.now()+900; put(); } if(document.readyState==='complete') go(); else { put(); window.addEventListener('load',go); }
+})();</script>
+<script>
+(function(){
+  var root=document.documentElement;
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('[data-look-switch]'); if(!b) return;
+    var d=root.getAttribute('data-look')!=='dim';
+    if(d) root.setAttribute('data-look','dim'); else root.removeAttribute('data-look');
+    try{ localStorage.setItem('look', d?'dim':'light'); }catch(x){}
+    try{ document.dispatchEvent(new CustomEvent('lookchange',{detail:{dim:d}})); }catch(x){}
+  });
+  var el=document.querySelector('.subnav'); if(!el) return;
+  function f(){ var m=el.scrollWidth-el.clientWidth; el.setAttribute('data-edge', m<=2?'fit':(el.scrollLeft<=2?'start':(el.scrollLeft>=m-2?'end':'mid'))); }
+  el.addEventListener('scroll',f,{passive:true}); window.addEventListener('resize',f); f();
+})();
+</script>
+<script src="trail.js?v=cf6163b3" defer></script>
+</body>
+</html>
