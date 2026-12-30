@@ -1504,7 +1504,9 @@ const LITTER_READY = {
      words, 9 Nov 2026, 4:07pm Tucson: "Also have it so that the Holland lop litter that is upcoming says Wednesday or
      Thursday of this week") */
   /* (10 Nov 2026, 6:14pm Tucson, his words: "that Hollandlop litter will be coming out on Thursday near guaranteed") */
-  "2026-10-19": { day: "2026-11-12", checked: "2026-11-10" }
+  "2026-10-19": { day: "2026-11-12", checked: "2026-11-10" },
+  /* (29 Dec 2026, about 6:35pm Tucson, his words: "Also for our upcoming Holland lops litter, they are going to go live Thursday at 6 PM") Tango and Hot Pants' two. at: the hour, Arizona time, when he gives one */
+  "2026-12-07": { day: "2026-12-31", checked: "2026-12-29", at: "18:00" }
 };
 
 /* TWO NAMED RABBITS AT ONE PRICE, BOUGHT AT THE SAME TIME (5 Nov 2026, your words 9:50pm: "if they're bought
