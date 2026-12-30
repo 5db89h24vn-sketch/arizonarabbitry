@@ -205,6 +205,7 @@ html[data-look="dim"] .moon{display:none}
           <p><b>Agua, heno y una caja para esconderse.</b> Agua fresca todos los días y heno de pasto siempre a la mano. Una caja de cartón con una puerta recortada <a class="cite" href="https://rabbit.org/care/how-to-care-for-a-pet-rabbit-a-primer/" target="_blank" rel="noopener noreferrer" data-leaves="word">ayuda a que un conejo se sienta <span class="kw">seguro</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
           <p><b>Los cables fuera de su alcance.</b> Los conejos los muerden. El consejo de Rabbit.org: <a class="cite" href="https://rabbit.org/care/habitat/bunny-proofing-your-space/" target="_blank" rel="noopener noreferrer" data-leaves="word">los cables dentro de un tubo o fuera de su <span class="kw">alcance</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>.</p>
           <p><b>La comida viene con él.</b> Dos semanas de lo que come ahora, bambú para roer y la hoja de cuidados. <a class="litterlink" href="/es#included">Todo lo que incluye</a>.</p>
+          <p><b>¿Quiere que le eche un ojo?</b> Mándeme una foto de cómo lo tiene todo antes de que llegue a casa: <a class="litterlink" href="sms:+15202702827?&amp;body=Hola%2C%20William.%20Esta%20es%20una%20foto%20de%20c%C3%B3mo%20tengo%20todo%20listo%20para%20mi%20conejo.">(520)&nbsp;270-2827</a>.</p>
 </div></section>
 <section class="ans" id="indoors"><h3>¿Adentro o afuera?</h3>
 <div class="ans-b">
@@ -335,6 +336,7 @@ html[data-look="dim"] .moon{display:none}
           <a href="https://www.tiktok.com/@arizonarabbits" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">TikTok</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
           <a href="https://www.facebook.com/people/Arizona-rabbits/61594441016236/" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">Facebook</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
           <a href="https://maps.apple.com/place?place-id=I5F84C03490427C19" target="_blank" rel="noopener noreferrer" data-leaves="word"><span class="kw">Apple Maps</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+          <a href="sms:+15202702827" data-broken>¿Algo no funciona?</a>
         </div>
       </div>
     </div>
@@ -349,6 +351,11 @@ html[data-look="dim"] .moon{display:none}
   var H=document.documentElement, f=document.getElementById('foot'), y=document.getElementById('yr'); if(!f) return; if(y) y.textContent=new Date().getFullYear();
   function dim(){ return H.getAttribute('data-look')==='dim'; }
   function paint(){ [].forEach.call(document.querySelectorAll('[data-look-switch][role=switch]'),function(b){ b.setAttribute('aria-checked',dim()?'true':'false'); }); }
+  /* (30 Dec 2026, Site Idea 92) a page that fails: a text that names it already (an email on a computer); written as the finger comes down, nothing is sent from here */
+  var br=f.querySelector('[data-broken]'); function broken(){ var es=H.lang==='es', at=location.pathname+(/^#(r|p)-/.test(location.hash)?location.hash:''), big=window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine) and (min-width:601px)').matches,
+    say=es?'Hola, William. Algo no funciona en su página: arizonarabbits.com'+at+'. Lo que pasó: ':'Hi William, something isn’t working on your site: arizonarabbits.com'+at+'. What happened: ';
+    br.href=big?'mail'+'to:hello'+'@'+'arizonarabbits.com?subject='+encodeURIComponent(es?'Algo no funciona en la página':'Something isn’t working on the site')+'&body='+encodeURIComponent(say):'sms:+15202702827?&body='+encodeURIComponent(say); }
+  if(br) ['pointerdown','focus','mouseenter'].forEach(function(k){ br.addEventListener(k,broken); });
   paint(); if(window.MutationObserver) new MutationObserver(paint).observe(H,{attributes:true,attributeFilter:['data-look']});
   var now=window.SZNAME||'standard', sizes=[].slice.call(f.querySelectorAll('button[data-sz]'));
   sizes.forEach(function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-sz')===now?'true':'false'); });
