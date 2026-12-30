@@ -7286,8 +7286,7 @@ a.parent::before{left:4px;top:31px}
         if(litterJump!==jump||!parentOpen||!links[0].isConnected) return;
         if(vAboutPanel.hidden){ vAboutPanel.hidden=false; vAbout.setAttribute('aria-expanded','true'); }
         links[0].focus({preventScroll:true});
-        vLit.scrollIntoView({block:'center',behavior:'instant'});
-        links[0].scrollIntoView({block:'center',behavior:'instant'});
+        vLandOn(vLit);
       });
       head.appendChild(jump);fit();
       if(window.ResizeObserver){
@@ -7566,7 +7565,7 @@ a.parent::before{left:4px;top:31px}
         openSettle(row);
         var t=(vParents&&!vParents.hidden)?vParents:vAboutPanel; if(!t) return;
         try{ row.focus({preventScroll:true}); }catch(x){}
-        vLandOn(t,t===vParents?row:null);
+        vLandOn(t);
       },320);
     });
     vw.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('[data-fam-ped]'); if(!b||!vw.contains(b)) return;   /* (Site Idea 402) the pedigree of the rabbit named on the button: on the pair sheet the About panel turns to that rabbit first */
@@ -7579,19 +7578,39 @@ a.parent::before{left:4px;top:31px}
     });
     function landStill(sc,cb){ var el=(sc&&sc!==window&&typeof sc.scrollTop==='number')?sc:null, last=null, same=0, n=0;
       (function tick(){ var y=el?el.scrollTop:(window.scrollY||0); if(y===last){ if(++same>=6){ cb(); return; } } else { same=0; last=y; } if(++n>120){ cb(); return; } requestAnimationFrame(tick); })(); }
-    function landGlow(t){ if(!t||!t.classList) return; var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-      t.classList.remove('land-glow','hist-flash','pay-flash'); void t.offsetWidth;
-      t.classList.toggle('land-r',(parseFloat(getComputedStyle(t).borderTopLeftRadius)||0)<2);
-      t.classList.add('land-glow'); clearTimeout(t.__lg); t.__lg=setTimeout(function(){ t.classList.remove('land-glow','land-r'); },calm?1800:2600); }
-    function vLandOn(t,head){ if(!t) return;
-      var sc=vScroller(), foot=vw.querySelector('.viewer-foot'), fl=foot?foot.getBoundingClientRect().top:innerHeight;
-      var ccs=vCtl?getComputedStyle(vCtl):null, topLine=(ccs&&ccs.display==='block')?(vCtl.getBoundingClientRect().top+(parseFloat(getComputedStyle(vCtl,'::before').height)||58)):0;
-      var st=(sc&&sc.getBoundingClientRect)?sc.getBoundingClientRect().top:0, top=Math.max(topLine,st)+14;
-      var rt=t.getBoundingClientRect(), ra=(head&&head.getClientRects().length)?head.getBoundingClientRect():rt;
-      if(ra.top>rt.top||rt.bottom-ra.top>fl-top-12) ra=rt;   /* the title and the thing do not fit together: the thing itself leads */
-      var dy=ra.top-top, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(Math.abs(dy)>2){ if(sc&&sc.scrollBy) sc.scrollBy({top:dy,behavior:calm?'auto':'smooth'}); else window.scrollBy({top:dy,behavior:calm?'auto':'smooth'}); }
-      landStill(sc,function(){ landGlow(t); }); }
+    function landGlow(t,end){ if(!t||!t.classList) return; var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+      /* (29 Dec 2026) the light lies inside the thing's own edge, so no card round it can cut it: a tint under the words and a line over the edge. Plain text gets a field
+         round its own words, never wider than its room. end: the open panel under a row, lit with it as the one card they are */
+      var parts=t.classList.contains('viewer-parents')?[].slice.call(t.querySelectorAll('.parent')):(end&&end.getClientRects().length?[t,end]:[t]);
+      parts.forEach(function(e,i){
+        var c=getComputedStyle(e), r=e.getBoundingClientRect(), box=e===end||e.classList.contains('parent')||(parseFloat(c.borderTopLeftRadius)||0)>=2, g=document.createElement('land-lit'), k=document.createElement('land-lit'), out=8, p, q, w;
+        if(e.__lit) e.__lit();
+        if(box){ k.className='land-edge'+(end&&parts.length===2&&!t.classList.contains('viewer-parents')?(i?' land-low':' land-up'):''); if(r.height>200) g.className='land-big'; }
+        else { for(p=e.parentElement;p&&p!==document.body;p=p.parentElement){ if(getComputedStyle(p).overflowX==='visible') continue; q=p.getBoundingClientRect(); out=Math.min(out,r.left-q.left,q.right-r.right); }
+          out=Math.max(0,Math.floor(Math.min(out,r.left-4,document.documentElement.clientWidth-r.right-4)));
+          w=document.createRange(); w.selectNodeContents(e); q=w.getBoundingClientRect(); if(!q.width) q=r;
+          g.className='land-t'; g.style.inset=[q.top-r.top-5,r.right-q.right-out,r.bottom-q.bottom-5,q.left-r.left-out].map(function(x){ return Math.round(x)+'px'; }).join(' '); }
+        [g,k].forEach(function(x){ x.setAttribute('aria-hidden','true'); });
+        e.classList.add('land-on'); if(c.position==='static') e.classList.add('land-rel'); e.appendChild(g); if(box) e.appendChild(k);
+        var t0=setTimeout(function(){ e.__lit(); },calm?1800:2600);
+        e.__lit=function(){ clearTimeout(t0); g.remove(); k.remove(); e.classList.remove('land-on','land-rel'); e.__lit=null; };
+      }); }
+    /* ONE WAY TO LAND (29 Dec 2026): what a tap in the listing leads to rests in the middle of the free room, between the name's bar and the Reserve bar;
+       taller than that room, its top rests 14px under the bar. t is what is lit; end, when there is one, is where it ends (a row and its open panel). */
+    function vLandOn(t,end){ if(!t) return;
+      var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, moved=false, touch=function(){ moved=true; }, EV=['touchstart','wheel','keydown'];
+      function off(){
+        var sc=vScroller(), q=(sc&&sc.getBoundingClientRect)?sc.getBoundingClientRect():{top:0,bottom:innerHeight}, foot=vw.querySelector('.viewer-foot'), ccs=vCtl?getComputedStyle(vCtl):null;
+        var top=Math.max(0,q.top,(ccs&&ccs.display==='block')?(vCtl.getBoundingClientRect().top+(parseFloat(getComputedStyle(vCtl,'::before').height)||58)):0);
+        var low=Math.min(innerHeight,q.bottom,(foot&&foot.getClientRects().length)?foot.getBoundingClientRect().top:innerHeight);
+        var a=t.getBoundingClientRect(), h=(end&&end.getClientRects().length?end.getBoundingClientRect().bottom:a.bottom)-a.top;
+        return Math.round(a.top-(h<=low-top-28?top+(low-top-h)/2:top+14)); }
+      function go(dy){ if(Math.abs(dy)<3) return; var sc=vScroller(), o={top:dy,behavior:calm?'auto':'smooth'}; if(sc&&sc.scrollBy) sc.scrollBy(o); else window.scrollBy(o); }
+      function done(){ EV.forEach(function(e){ vw.removeEventListener(e,touch,true); }); if(t.isConnected&&t.getClientRects().length) landGlow(t,end); }
+      EV.forEach(function(e){ vw.addEventListener(e,touch,{passive:true,capture:true}); });
+      go(off());
+      landStill(vScroller(),function(){ var dy=off(); if(moved||Math.abs(dy)<9){ done(); return; } go(dy); landStill(vScroller(),done); }); }   /* something above it was still opening: once more, unless a finger is on the page */
+    window.__vLand=vLandOn;
     function paintMeta(r){
       vMeta.textContent='';
       if(vFrom){ vFrom.hidden=true; vFrom.innerHTML=''; }
@@ -9084,7 +9103,7 @@ a.parent::before{left:4px;top:31px}
         if(vWhy) openSettle(vWhy);
         var t=(vHist&&!vHist.hidden&&vHist.textContent.trim())?vHist:vDeal; if(!t) return;
         t.setAttribute('tabindex','-1'); try{ t.focus({preventScroll:true}); }catch(e){}
-        vLandOn(t, vWhy);   /* (26 Nov 2026) the one way to land: the row's title leads, a very tall row leads itself */
+        vLandOn(t);
       }, 320);
     });
     if(vWhy&&vWhyPanel) vWhy.addEventListener('click',function(ev){
@@ -9118,14 +9137,7 @@ a.parent::before{left:4px;top:31px}
         setTimeout(function(){
           var pp=document.getElementById('viewerPayPanel');
           if(!vPay||vPay.hidden||!pp||pp.hidden||!vw.classList.contains('open')) return;
-          var sc=vScroller(), foot=vw.querySelector('.viewer-foot'), fl=foot?foot.getBoundingClientRect().top:innerHeight;
-          var ccs=vCtl?getComputedStyle(vCtl):null, topLine=(ccs&&ccs.display==='block')?(vCtl.getBoundingClientRect().top+(parseFloat(getComputedStyle(vCtl,'::before').height)||58)):0;
-          var st=(sc&&sc.getBoundingClientRect)?sc.getBoundingClientRect().top:0, top=Math.max(topLine,st)+10;
-          var rt=vPay.getBoundingClientRect().top, pb=pp.getBoundingClientRect().bottom;
-          if(rt>=top-2&&pb<=fl-12){ landGlow(vPay); return; }   /* already in view: nothing moves, the row is lit where it is (26 Nov 2026) */
-          var dy=rt-top, calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-          if(sc&&sc.scrollBy) sc.scrollBy({top:dy,behavior:calm?'auto':'smooth'}); else window.scrollBy({top:dy,behavior:calm?'auto':'smooth'});
-          landStill(sc,function(){ landGlow(vPay); });
+          vLandOn(vPay,pp);   /* the row and its open panel, the same way as the rest */
         },320);
       })();
     }
@@ -11033,11 +11045,23 @@ if(a&&a.id){ var go=function(){ var el=document.getElementById(a.id); if(!el) re
 })();
 </script>
 <style id="clock-still">.lkclock .lkc b{box-sizing:content-box;min-width:1.345em}#rail:not(.grid-compact) .bget-locked .lkclock .lkc b{min-width:1.345em}@media(max-width:599px){.soonbar .soonbar-left .lkclock{gap:6px}.soonbar .soonbar-left .lkc b{padding-left:3px;padding-right:3px}}</style>
+<style id="land-lit">
+.land-on{isolation:isolate}
+.land-rel{position:relative}
+land-lit{position:absolute;inset:0;z-index:-1;display:block;box-sizing:border-box;border-radius:inherit;background:color-mix(in srgb,var(--brick) 12%,transparent);opacity:0;pointer-events:none;animation:landlit 2.5s ease-in-out}
+land-lit.land-big{background:color-mix(in srgb,var(--brick) 6%,transparent)}
+land-lit.land-t{border-radius:9px;background:color-mix(in srgb,var(--brick) 15%,transparent)}
+land-lit.land-edge{z-index:1;background:none;border:2px solid color-mix(in srgb,var(--brick) 62%,transparent)}
+land-lit.land-up{border-bottom:0}
+land-lit.land-low{border-top:0}
+@keyframes landlit{18%,56%{opacity:1}}
+@media (prefers-reduced-motion:reduce){land-lit{animation:none;opacity:1}}
+.vped-card .ped-fold>summary:focus-visible{outline-offset:-4px;border-radius:17px}
+</style>
 <style id="ped-rows">
 
 .ped-pair{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin:2px 0 0}
-.ped-par{min-width:0;padding:0;border:1px solid var(--line);border-top:4px solid var(--ped-sire-edge);border-radius:14px;background:var(--card);overflow:hidden}
-.ped-par.side-dam{border-top-color:var(--ped-dam)}
+.ped-par{min-width:0;padding:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
 .ped-prow{display:flex;align-items:center;gap:12px;min-height:64px;padding:9px 14px;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 .ped-prow .ped-face{width:44px;height:44px}
 .ped-prow .ped-fam-t{flex:1 1 auto;min-width:0;line-height:1.35;display:flex;flex-wrap:wrap;margin-left:-14px;clip-path:inset(-3px -3px -3px 14px)}
@@ -11698,12 +11722,12 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   function reach(current){ var p=D.getElementById('viewerPed'); if(!p||p.hidden) return; openAbout();
     var f=p.querySelector('details.ped-fold'), sm=f&&f.querySelector('summary'); if(f&&!f.open){ if(sm) sm.click(); else f.open=true; }
     if(sm) try{ sm.focus({preventScroll:true}); }catch(e){}   /* a keyboard goes on from the pedigree, not from the button above */
-    setTimeout(function(){ if(!current()||!f||!f.isConnected||!f.open) return; ((p.closest&&p.closest('.vped-card'))||p).scrollIntoView({behavior:(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)?'auto':'smooth',block:'start'}); },420); }   /* after the About panel's own opening scroll settles */
+    setTimeout(function(){ if(!current()||!f||!f.isConnected||!f.open) return; var card=(p.closest&&p.closest('.vped-card'))||p; if(window.__vLand) window.__vLand(card); else card.scrollIntoView({block:'center'}); },420); }   /* after the About panel's own opening scroll settles */
   window.__pedReach=reach;
   function listing(){
     var ped=D.getElementById('viewerPed'); if(!ped) return;   /* (Site Idea 402) the buttons stand in the family row under the breed chart; what they open is reach(), below */
     var f=ped.querySelector('details.ped-fold[open]');   /* opened by a pedigree link (#ped-...): bring it into view once */
-    if(f&&!ped._seen){ ped._seen=1; setTimeout(function(){ try{ if(!f.isConnected||!f.open) return; openAbout(); setTimeout(function(){ if(!f.isConnected||!f.open||!f.getClientRects().length) return; var sm=f.querySelector('summary'); if(sm) sm.focus({preventScroll:true}); ((ped.closest&&ped.closest('.vped-card'))||ped).scrollIntoView({block:'start'}); },60); }catch(e){} },60); }
+    if(f&&!ped._seen){ ped._seen=1; setTimeout(function(){ try{ if(!f.isConnected||!f.open) return; openAbout(); setTimeout(function(){ if(!f.isConnected||!f.open||!f.getClientRects().length) return; var sm=f.querySelector('summary'); if(sm) sm.focus({preventScroll:true}); var card=(ped.closest&&ped.closest('.vped-card'))||ped; if(window.__vLand) window.__vLand(card); else card.scrollIntoView({block:'center'}); },60); }catch(e){} },60); }
     if(!f) ped._seen=0; }
   function start(){
     try{ var sh=D.getElementById('litSheet'), sub=D.getElementById('lsSub');
