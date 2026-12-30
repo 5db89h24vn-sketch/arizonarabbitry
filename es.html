@@ -3718,6 +3718,7 @@ a.parent::before{left:4px;top:31px}
       function go(){ root.classList.remove('co-still'); evs.forEach(function(t){ window.removeEventListener(t,go,true); }); }
       evs.forEach(function(t){ window.addEventListener(t,go,{capture:true,passive:true}); }); })();
 
+    var coWord='', coRest=null;   /* the part's name, and the step that waits for the page to rest */
     var rabbitRail=document.getElementById('rail');
     if(rabbitRail){
       var gridHome=document.createElement('a');
@@ -3729,8 +3730,22 @@ a.parent::before{left:4px;top:31px}
       var railWrap=rabbitRail.closest('.rail')||rabbitRail;
       railWrap.parentNode.insertBefore(gridHome,railWrap.nextSibling);
       gridHome.addEventListener('click',function(e){e.preventDefault();close(false);scrollTopFast();});
-      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf'), wlForm=document.getElementById('wlform');
+      var gridTiles=document.getElementById('rabbitBreedFilters'), litterShelf=document.getElementById('litterShelf'), wlForm=document.getElementById('waitlist')||document.getElementById('wlform');   /* (30 Dec 2026) the whole waitlist, its words too: in Spanish on a 320 phone the name stood over the open litters */
+      /* (30 Dec 2026, owner: "glitching out and fighting between the other UI ... it should be consistent throughout") ONE BUTTON THAT KEEPS STILL. The word beside the ring is all that comes and goes, once the page
+         has rested with no finger on it, and it names the part where the page came to rest; out of sight the button takes its next look unseen; while the page moves it stays as it is */
+      var coWant=true, coT=0, coHand=false, coPast=false, coOnce=false;
+      function coDue(){ return root.classList.contains('co-mini')!==coWant || lab.textContent!==coWord; }
+      function coTake(snap){ clearTimeout(coT); coT=0; if(!coDue()) return;
+        if(box.classList.contains('open') && !snap){ coT=setTimeout(coTake,400); return; }
+        if(snap) root.classList.add('co-snap');
+        if(snap || !lab.offsetWidth){ pill.style.width=''; lab.textContent=coWord; } else if(root.classList.contains('co-mini')===coWant) setLabel(coWord);   /* unseen the word only changes; seen, its width follows */
+        if(root.classList.contains('co-mini')!==coWant){ pill.style.width=''; root.classList.toggle('co-mini',coWant); }
+        if(snap){ void pill.offsetWidth; root.classList.remove('co-snap'); } coSoon(); }
+      function coSoon(){ clearTimeout(coT); coT=0; if(!coHand && coDue()) coT=setTimeout(coTake,250); }
+      coRest=coSoon;
+      [['touchstart',true],['touchend',false],['touchcancel',false]].forEach(function(e){ window.addEventListener(e[0],function(ev){ coHand=e[1] || !!(ev.touches && ev.touches.length); coSoon(); },{passive:true,capture:true}); });
       function gridClear(){
+        var coGone=getComputedStyle(box).visibility==='hidden';
         var b=rabbitRail.getBoundingClientRect(), on=root.classList.contains('at-rabbit-grid'), h=window.innerHeight||0;
         var t=gridTiles?gridTiles.getBoundingClientRect():null, top=(t&&t.width>0&&t.height>0)?Math.min(t.top,b.top):b.top;
         var shelf=litterShelf?litterShelf.getBoundingClientRect():null;
@@ -3742,7 +3757,11 @@ a.parent::before{left:4px;top:31px}
         /* (29 Dec 2026, owner) out from the first scroll: the ring and the menu lines alone over the first screen, the rabbits and the coming litters; the whole button past them; gone for the form.
            Under 360px the words of a Reserve button come too near the edge, so there it leaves for the rabbits as before (matchMedia is the page's own, so Larger text counts) */
         var hero=document.getElementById('top'), hb=hero?hero.getBoundingClientRect().bottom:0, cards=railOn || !!shelfOn, faces=['goneView','weekView'].some(function(i){ var f=document.getElementById(i), r=f&&f.getBoundingClientRect(); return !!r && r.height>0 && r.top<h-8 && r.bottom>8; });
-        root.classList.toggle('co-mini',!wlOn && scrollPos()>(root.classList.contains('co-mini')?40:72) && (faces || (cards ? !window.matchMedia('(max-width:359px)').matches : hb>h*.35)));
+        coPast=scrollPos()>(coPast?40:72);
+        var first=hb>h*.35, inn=!wlOn && coPast && (faces || (cards ? !window.matchMedia('(max-width:359px)').matches : first));
+        root.classList.toggle('co-in',inn);
+        if(inn || !(wlOn || cards || first)) coWant=inn;   /* where it is out of sight it keeps the look it left with */
+        if(!coOnce || (coGone && coDue() && getComputedStyle(box).visibility!=='hidden')){ coOnce=true; coTake(true); } else coSoon();
       }
       onScrollChange(gridClear); window.addEventListener('resize',gridClear);
       if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
@@ -3764,7 +3783,7 @@ a.parent::before{left:4px;top:31px}
       if(id===cur) return;
       cur=id;
       for(var k in rows){ if(k===id) rows[k].setAttribute('aria-current','location'); else rows[k].removeAttribute('aria-current'); }
-      setLabel((on||src[0]).textContent.trim());
+      coWord=(on||src[0]).textContent.trim(); if(!lab.textContent || !coRest) setLabel(coWord); else coRest();
       syncUp();
     }
     var C=56.549;
@@ -11366,22 +11385,24 @@ land-lit.land-low{border-top:0}
 .vped-card .ped-fold>summary:focus-visible{outline-offset:-4px;border-radius:17px}
 </style>
 <style id="corner-sooner">
+.corner-pill{flex-direction:row-reverse;gap:0;height:44px;padding:0 5px;margin-right:-4px;border-radius:22px}
+.corner-ring{width:32px;height:32px}
+.corner-ring circle{stroke-width:2}
+.corner-pill::after{position:absolute;right:14px;top:50%;width:14px;height:10px;margin:-5px 0 0;border:0;transform:none;transition:none;background:linear-gradient(currentColor,currentColor) 0 0/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/14px 2px no-repeat}
+.corner-pill[aria-expanded="true"]::after{right:17px;width:8px;height:8px;margin:-6px 0 0;background:none;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+.corner-label{box-sizing:border-box;padding:0 7px 0 12px}
+.corner>.corner-up{margin-right:-4px}
+.corner-sheet{bottom:54px}
 @media(max-width:599px){
-  .corner-label{max-width:230px;transition:max-width .28s cubic-bezier(0,0,.2,1),opacity .18s}
-  .corner-ring{transition:width .28s cubic-bezier(0,0,.2,1),height .28s cubic-bezier(0,0,.2,1)}
-  .corner-pill{transition:width .22s cubic-bezier(0,0,.2,1),height .28s cubic-bezier(0,0,.2,1),padding .28s cubic-bezier(0,0,.2,1),margin .28s cubic-bezier(0,0,.2,1),opacity var(--cood,.16s) var(--cooe,ease-out) var(--coodl,0s)}
-  html.thumb.co-mini:not(.at-contact):not(.pick) body:not(.locked) .corner:not(.away){visibility:visible;--cox:0px;--cosx:1;--cosy:1;--coo:1;--cope:auto;--cod:var(--float-in);--coe:var(--float-in-ease);--cowd:var(--float-wob);--cowe:var(--float-wob-ease);--cov:0s;--cood:.16s;--cooe:ease-out;--coodl:0s}
-  html.thumb.co-mini .corner-pill{width:auto!important;height:44px;gap:0;padding:0 5px;margin-right:-4px}
-  html.thumb.co-mini .corner-ring{width:32px;height:32px}
-  html.thumb.co-mini .corner-ring circle{stroke-width:2}
-  html.thumb.co-mini .corner-pill::after{position:absolute;left:50%;top:50%;width:14px;height:10px;margin:-5px 0 0 -7px;border:0;transform:none;transition:none;background:linear-gradient(currentColor,currentColor) 0 0/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 50%/14px 2px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/14px 2px no-repeat}
-  html.thumb.co-mini .corner-pill[aria-expanded="true"]::after{width:8px;height:8px;margin:-6px 0 0 -4px;background:none;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
-  html.thumb.co-mini .corner-label{max-width:0;opacity:0}
+  .corner-label{max-width:240px;transition:max-width .3s cubic-bezier(.2,0,0,1),padding .3s cubic-bezier(.2,0,0,1),opacity .2s}
+  html.thumb.co-in:not(.at-contact):not(.pick) body:not(.locked) .corner:not(.away){visibility:visible;--cox:0px;--cosx:1;--cosy:1;--coo:1;--cope:auto;--cod:var(--float-in);--coe:var(--float-in-ease);--cowd:var(--float-wob);--cowe:var(--float-wob-ease);--cov:0s;--cood:.16s;--cooe:ease-out;--coodl:0s}
+  html.thumb.co-mini .corner-pill{width:auto!important}
+  html.thumb.co-mini .corner-label{max-width:0;padding:0;opacity:0}
   html.thumb.co-mini .corner-up{opacity:0;visibility:hidden}
-  html.thumb.co-mini .corner-sheet{bottom:54px}
+  html.co-snap .corner-label,html.co-snap .corner-pill,html.co-snap .corner-up{transition:none!important}
 }
-@media(max-width:374px){html.thumb.co-mini .corner-pill{margin-right:-6px}}
-@media(max-width:599px) and (prefers-reduced-motion:reduce){.corner-label,.corner-ring,.corner-pill{transition:none}}
+@media(max-width:374px){.corner-pill,.corner>.corner-up{margin-right:-6px}}
+@media(prefers-reduced-motion:reduce){.corner-label,.corner-pill{transition:none}}
 </style>
 <style id="corner-narrow">@media(max-width:359px){.corner-up.say .words{max-width:0;margin-left:0;opacity:0}}</style>
 <style id="ped-rows">
