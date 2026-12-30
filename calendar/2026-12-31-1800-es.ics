@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Arizona Rabbits//Opening//ES
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2026-12-31-1800@arizonarabbits.com
+DTSTAMP:20261230T114500Z
+DTSTART:20270101T010000Z
+DTEND:20270101T013000Z
+SUMMARY:Arizona Rabbits: 2 Holland Lops nuevos salen a la venta
+DESCRIPTION:Reservar y Comprar se abren a las 6:00 p. m.\, hora de Arizona.
+  Por orden de llegada.\nhttps://arizonarabbits.com/es-litters#L2026-12-07
+URL:https://arizonarabbits.com/es-litters#L2026-12-07
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Arizona Rabbits: 2 Holland Lops nuevos salen a la venta
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR
