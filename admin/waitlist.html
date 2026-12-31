@@ -179,13 +179,27 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;back
     lists.appendChild(card('Every litter', all.length, 'These people asked to hear about every litter. They count on every litter above.', all, 'Copy the addresses', allEmails, allUpdates));
     lists.hidden=false; importBox.hidden=false; setup.hidden=true; mailBox.hidden=false;
   }
+  /* (30 Dec 2026, Site Idea 209) the family vote's links and picks, month by month; when the service has no answer the card is simply not there */
+  function votes(key){
+    fetch('/api/vote?stats=1',{headers:{'Authorization':'Bearer '+key},cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){
+      if(!d||!d.ok||!Array.isArray(d.months)) return;
+      var now=new Date(Date.now()-7*36e5).toISOString().slice(0,7), ms=d.months.filter(function(x){ return x&&/^\d{4}-\d\d$/.test(x.month||''); }), cur=ms.filter(function(x){ return x.month===now; })[0]||{};
+      var nm=function(k){ return MONTHS[+k.slice(5)-1]+' '+k.slice(0,4); }, say2=function(n,w){ n=+n||0; return n+' '+w+(n===1?'':'s'); }, old=document.getElementById('votecard'); if(old) old.remove();
+      var c=document.createElement('div'); c.className='card'; c.id='votecard';
+      c.innerHTML='<h3>The family vote</h3><div class="n">'+say2(cur.links,'link')+'</div><p class="note">'+say2(cur.picks,'pick')+' came back. '+nm(now)+' so far. The page comes off the site if a whole month has fewer than five links.</p>';
+      var past=ms.filter(function(x){ return x.month<now; }), far=past.map(function(x){ return x.month; }).sort()[0]||now, first=ms.length>=12?far:[far,'2027-01'].sort()[0], all=[];      /* a month in which nobody made one has no row in the store: it stands here as 0, or a quiet month would be missed. January 2027 is the first whole month the page is up, and stands here also when nobody ever made a link. The store gives twelve months at most: with twelve in hand nothing is said of a month before the oldest of them */
+      for(var k=now,i=0;k>first&&i<24;i++){ var y=+k.slice(0,4), mo=+k.slice(5)-1; if(!mo){ y--; mo=12; } k=y+'-'+('0'+mo).slice(-2); all.push(past.filter(function(x){ return x.month===k; })[0]||{month:k,links:0,picks:0}); }
+      past=all; if(past.length){ var ul=document.createElement('ul'); past.forEach(function(x){ var li=document.createElement('li'); li.innerHTML='<span>'+nm(x.month)+'</span><span>'+say2(x.links,'link')+', '+say2(x.picks,'pick')+'</span>'; ul.appendChild(li); }); c.appendChild(ul); }
+      lists.appendChild(c);
+    }).catch(function(){});
+  }
   function load(){
     var key=keyEl.value.trim(); if(!key){ say('Type your key first.', true); return; }
     say('Asking...');
     fetch(API+'?list=1',{headers:{'Authorization':'Bearer '+key},cache:'no-store'}).then(function(r){
       return r.json().then(function(d){ return {status:r.status, d:d}; });
     }).then(function(x){
-      if(x.status===200&&x.d.ok){ say(''); render(x.d); return; }
+      if(x.status===200&&x.d.ok){ say(''); render(x.d); votes(key); return; }
       if(x.status===401){ say('That key is not the one set in Cloudflare.', true); return; }
       if(x.status===503){ say(''); lists.hidden=true; importBox.hidden=true; setup.hidden=false; return; }
       say('The site answered '+x.status+': '+(x.d&&x.d.why||'unknown'), true);
