@@ -78,7 +78,7 @@ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].add
 document.addEventListener('DOMContentLoaded',all); window.addEventListener('load',all);
 })();</script>
 
-<script data-lang-redirect>(function(){try{var said=null;try{said=localStorage.getItem('lang');}catch(x){}if(!said&&/^es\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))document.documentElement.setAttribute('data-habla','es');}catch(e){}try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('/es'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2})/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
+<script data-lang-redirect>(function(){try{var said=null;try{said=localStorage.getItem('lang');}catch(x){}if(!said&&/^es\b/i.test((navigator.languages&&navigator.languages[0])||navigator.language||''))document.documentElement.setAttribute('data-habla','es');}catch(e){}try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('/es'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2}[b-z]?)/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
 
 <script>window.arErr=[];addEventListener('error',function(e){try{if(e&&e.filename&&arErr.length<3)arErr.push([String(e.filename),e.lineno|0,e.colno|0])}catch(x){}})</script>
 <script id="keep-place">(function(){
@@ -4113,13 +4113,13 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     return STAGES.length?STAGES[0]:null;
   }
   function daysOld(dob){
-    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(dob||''); if(!m) return null;
+    var m=/^(\d{4})-(\d{2})-(\d{2})[b-z]?$/.exec(dob||''); if(!m) return null;
     var t=todayISO().split('-');   /* (Round 171) counted from Tucson's day, as todayISO */
     return Math.max(0, Math.round((Date.UTC(+t[0],+t[1]-1,+t[2])-Date.UTC(+m[1],+m[2]-1,+m[3]))/86400000));
   }
   function ageAt(dob,when){
     if(!dob||!when) return '';
-    var a=Date.parse(dob+'T00:00:00Z'), b=Date.parse(when+'T00:00:00Z');   /* (6 Dec 2026) whole days in UTC: a local midnight is an hour short across a clock change */
+    var a=Date.parse(String(dob).slice(0,10)+'T00:00:00Z'), b=Date.parse(when+'T00:00:00Z');   /* (6 Dec 2026) whole days in UTC: a local midnight is an hour short across a clock change */
     if(isNaN(a)||isNaN(b)||b<a) return '';
     var d=Math.round((b-a)/86400000);
     if(d===0) return 'the day it was born';
@@ -4351,7 +4351,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
   function pairMates(r){
     var me=addrOf(r);
     var avail=RABBITS.filter(function(x){ return x.status==='available' && addrOf(x)!==me; });
-    var mates=avail.filter(function(x){ return x.dob && x.dob===r.dob; });
+    var mates=avail.filter(function(x){ return x.dob && (x.litter||x.dob)===(r.litter||r.dob); });
     return mates.length?{kind:'litter',list:dearestFirst(mates)}:{kind:'others',list:dearestFirst(avail)};
   }
   function dearestFirst(list){ return list.slice().sort(function(a,b){ return priceOf(b)-priceOf(a); }); }
@@ -4664,7 +4664,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
           var n=daysOld(l.born);
           if(n===null||n>LAST_WEEK*7+6) return;
           if(l.lost) return;
-          if(typeof RABBITS!=='undefined'&&Array.isArray(RABBITS)){ var kn=(l.kits||[]).map(function(k){ return k&&k.name; }), ks=RABBITS.filter(function(r){ return r&&r.dob===l.born&&kn.indexOf(r.name)>=0; });
+          if(typeof RABBITS!=='undefined'&&Array.isArray(RABBITS)){ var kn=(l.kits||[]).map(function(k){ return k&&k.name; }), ks=RABBITS.filter(function(r){ return r&&(r.litter||r.dob)===l.born&&kn.indexOf(r.name)>=0; });
             if(ks.length&&!ks.some(function(r){ return r.status==='available'||r.status==='reserved'||r.status==='kept'; })) return; }   /* (6 Dec 2026) a litter whose listed rabbits have all gone home is not growing up here; one with none listed yet still is */
           var wk=weekOf(l.born), st=wk?stageOf(wk):null;
           if(st) out.push({born:l.born, id:'stage-w'+st.from, stage:st, no:l.no||'', line:l.line||'',
@@ -4689,7 +4689,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       return (es?'A'+N+'la'+N+'venta'+(on?'':N+'el'):'On'+N+'sale')+' '+(on?(es?'hoy':'today'):day)+','+N+hr; }
     function litState(l){
       if(l.never||typeof RABBITS==='undefined'||!Array.isArray(RABBITS)) return null;
-      var kits=RABBITS.filter(function(r){ return r&&r.dob===l.born; });
+      var kits=RABBITS.filter(function(r){ return r&&(r.litter||r.dob)===l.born; });
       if(kits.length){
         var av=kits.filter(function(r){ return r.status==='available'; }), n=av.filter(function(r){ return !(Date.parse(r.opensAt||'')>Date.now()); }).length;
         if(n) return {cls:'open', text:n+' available'};
@@ -4709,7 +4709,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     function stagePhoto(born){
       var pre='photos/litter-'+born+'-', best='', bd='', bv=true;
       for(var k in PHOTO_SIZES){ if(!Object.prototype.hasOwnProperty.call(PHOTO_SIZES,k)||k.indexOf(pre)!==0) continue;
-        var m=/^photos\/litter-\d{4}-\d{2}-\d{2}-(\d{4}-\d{2}-\d{2})/.exec(k); if(!m) continue; var v=/-video\.jpg$/.test(k);
+        var m=/^photos\/litter-\d{4}-\d{2}-\d{2}[b-z]?-(\d{4}-\d{2}-\d{2})/.exec(k); if(!m) continue; var v=/-video\.jpg$/.test(k);
         if(m[1]>bd||(m[1]===bd&&bv&&!v)){ bd=m[1]; best=k; bv=v; } }
       if(!best&&PHOTO_SIZES['photos/litter-'+born+'.jpg']) best='photos/litter-'+born+'.jpg';
       return best;
@@ -4811,16 +4811,16 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
 
   function niceDate(s){
     if(!s) return '';
-    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    var m=/^(\d{4})-(\d{2})-(\d{2})[b-z]?$/.exec(s);
     if(!m) return s;
     return parseInt(m[3],10)+' '+MON[parseInt(m[2],10)-1]+' '+m[1];
   }
   function dayMon(s){
-    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+    var m=/^(\d{4})-(\d{2})-(\d{2})[b-z]?$/.exec(s||'');
     return m?parseInt(m[3],10)+' '+MON[parseInt(m[2],10)-1]:'';
   }
   function niceDateEs(s){
-    var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||'');
+    var m=/^(\d{4})-(\d{2})-(\d{2})[b-z]?$/.exec(s||'');
     return m?parseInt(m[3],10)+' '+['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][parseInt(m[2],10)-1]+' '+m[1]:String(s||'');
   }
   function agoSay(iso,es){
@@ -5508,7 +5508,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       try{
         var idx=JSON.parse(document.getElementById('litterIndex').textContent||'[]')||[], rm=JSON.parse(document.getElementById('readyModel').textContent).litters||{};
         idx.forEach(function(l){ if(!l||l.never||l.lost||(l.kits||[]).length) return;
-          if(RABBITS.some(function(r){ return r&&r.dob===l.born; })) return;          /* listed already: its rabbits are counted above */
+          if(RABBITS.some(function(r){ return r&&(r.litter||r.dob)===l.born; })) return;          /* listed already: its rabbits are counted above */
           var w=rm[l.born]; if(!w||!w.day||w.day>eve) return;
           if(w.day<=t) soon++; else (w.kind==='checked'?sure:est).push(w.day); });
       }catch(e){}
@@ -7113,7 +7113,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
         html+='<div class="litrow'+(soon?' soon':'')+'">'+
           '<a class="litrow-main" href="/litters#L'+esc(l.born)+'"'+
           ' title="See this litter, with the photo from the day it was born">'+
-          '<b><time datetime="'+esc(l.born)+'">Born '+esc(niceDate(l.born))+'</time>'+
+          '<b><time datetime="'+esc(l.born.slice(0,10))+'">Born '+esc(niceDate(l.born))+'</time>'+
             (age&&age!=='the day it was born'?('<span>'+esc(age)+'</span>'):'')+'</b>'+
           (l.count?('<span>'+esc(l.count)+'</span>'):'')+
           (m?('<span>'+esc('with '+m.name)+'</span>'):'')+
@@ -7553,7 +7553,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       var links=vLit.querySelectorAll('a.litrow-main[href]'), ids=[];
       for(var i=0;i<links.length;i++){
         var id=links[i].hash;
-        if(/^#L\d{4}-\d{2}-\d{2}$/.test(id)&&ids.indexOf(id)<0) ids.push(id);
+        if(/^#L\d{4}-\d{2}-\d{2}[b-z]?$/.test(id)&&ids.indexOf(id)<0) ids.push(id);
       }
       if(!ids.length) return;
       var head=vName.parentNode, jump=document.createElement('button');
@@ -7934,7 +7934,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
         if(bornTo.textContent) bornTo.appendChild(document.createTextNode(' '));
         bornTo.appendChild(born);
         var lit=document.createElement('span'); lit.className='u';
-        var lk=document.createElement('a'); lk.className='litterlink chip'; lk.href='/litters#L'+r.dob;
+        var lk=document.createElement('a'); lk.className='litterlink chip'; lk.href='/litters#L'+(r.litter||r.dob);
         var esL=document.documentElement.lang==='es';
         lk.title=esL?'Fotos de la camada en sus primeras semanas':'Photos of the litter in its first weeks';
         lk.setAttribute('aria-label',esL?('Nacido el '+niceDate(r.dob)+': fotos de la camada en sus primeras semanas'):('Born '+niceDate(r.dob)+': photos of the litter in its first weeks'));
@@ -9907,13 +9907,13 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     var DAYE=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'], DAYS=['dom','lun','mar','mié','jue','vie','sáb'];
     var NB=' ';
     function tie(t){ return String(t||'').replace(/ (\S+)$/,NB+'$1'); }
-    function ymd(s){ var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s||''); return m?[+m[1],+m[2],+m[3]]:null; }
+    function ymd(s){ var m=/^(\d{4})-(\d{2})-(\d{2})[b-z]?$/.exec(s||''); return m?[+m[1],+m[2],+m[3]]:null; }
     function dShort(s){ var d=ymd(s); return d?(d[2]+NB+(ES?MONS:MONE)[d[1]-1]):''; }
     function dLong(s){ var d=ymd(s); return d?(ES?(d[2]+' de '+MONLS[d[1]-1]):(d[2]+' '+MONLE[d[1]-1])):''; }
     function dWeek(s){ var d=ymd(s); if(!d) return ''; var w=new Date(d[0],d[1]-1,d[2],12).getDay(); return (ES?DAYS:DAYE)[w]+' '+dShort(s); }
     function dWeek2(a,b){ var x=ymd(a), y=ymd(b); if(!x||!y) return dWeek(a); var same=(x[0]===y[0]&&x[1]===y[1]);
       return (same?((ES?DAYS:DAYE)[new Date(x[0],x[1]-1,x[2],12).getDay()]+' '+x[2]):dWeek(a))+(ES?' o el ':' or ')+dWeek(b); }
-    function between(a,b){ var x=Date.parse(a+'T00:00:00'), y=Date.parse(b+'T00:00:00'); return (isNaN(x)||isNaN(y))?NaN:Math.round((y-x)/86400000); }
+    function between(a,b){ var x=Date.parse(String(a).slice(0,10)+'T00:00:00'), y=Date.parse(b+'T00:00:00'); return (isNaN(x)||isNaN(y))?NaN:Math.round((y-x)/86400000); }
     function days(s){ return between(s,todayISO()); }
     function ageWords(born){
       var d=days(born); if(isNaN(d)||d<0) return '';
@@ -9987,7 +9987,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       return y?((ES?y.es:y.en)+(ES?', con las mismas promesas que mis razas puras.':', with the same promises as my purebreds.')):(ES?'Las mismas promesas que mis razas puras.':'The same promises as my purebreds.'); }
     function photosOf(born){
       var pre='photos/litter-'+born+'-', out=[], tile='photos/litter-'+born+'.jpg';
-      for(var k in PHOTO_SIZES){ if(Object.prototype.hasOwnProperty.call(PHOTO_SIZES,k)&&k.indexOf(pre)===0){ var m=/^photos\/litter-\d{4}-\d{2}-\d{2}-(\d{4}-\d{2}-\d{2})/.exec(k); if(m) out.push({src:k,day:m[1],video:/-video\.jpg$/.test(k)}); } }
+      for(var k in PHOTO_SIZES){ if(Object.prototype.hasOwnProperty.call(PHOTO_SIZES,k)&&k.indexOf(pre)===0){ var m=/^photos\/litter-\d{4}-\d{2}-\d{2}[b-z]?-(\d{4}-\d{2}-\d{2})/.exec(k); if(m) out.push({src:k,day:m[1],video:/-video\.jpg$/.test(k)}); } }
       out.sort(function(a,b){ return a.day<b.day?1:(a.day>b.day?-1:(a.video===b.video?0:(a.video?1:-1))); });
       if(PHOTO_SIZES[tile]) out.push({src:tile,day:born,tile:true});
       return out;
@@ -10189,7 +10189,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     function refind(k){ if(!k) return null; if(k.every) return empty.querySelector('[data-every]');
       var hit=null; [].forEach.call(row.querySelectorAll('li[data-id]'),function(li){ if(li.getAttribute('data-id')===k.id) hit=li; });
       return hit?hit.querySelector(k.bell?'.lsh-bell':'.lsh-open'):null; }
-    var LIT_RE=/^#(L\d{4}-\d{2}-\d{2})$/, AL_RE=/^#alerts(?:-(L\d{4}-\d{2}-\d{2}|all))?$/;
+    var LIT_RE=/^#(L\d{4}-\d{2}-\d{2}[b-z]?)$/, AL_RE=/^#alerts(?:-(L\d{4}-\d{2}-\d{2}[b-z]?|all))?$/;
     function shAddr(h){ return LIT_RE.test(h||'')||AL_RE.test(h||''); }
     var shPend=0;   /* a close still waiting for its step back; any move of the address since makes its fallback stand down */
     function shWrite(addr){
@@ -10309,7 +10309,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     }
     function litHere(a){   /* the litter this link opens here, or null: the link goes to the litters page */
       if(!a||a.id==='lsPage'||!a.matches||!a.matches('.litterlink.chip, .litrow-main, .kit-soon, .stage-lit, .wl-piclink')) return null;
-      var m=/(?:^|\/)(?:es-)?litters(?:\.html)?#(L\d{4}-\d{2}-\d{2})$/.exec(a.getAttribute('href')||''); if(!m) return null;
+      var m=/(?:^|\/)(?:es-)?litters(?:\.html)?#(L\d{4}-\d{2}-\d{2}[b-z]?)$/.exec(a.getAttribute('href')||''); if(!m) return null;
       var w=litById(m[1]); if(w) return w.plan?null:w;
       return peekOf(m[1]);
     }
@@ -12054,11 +12054,11 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
     if(!sh||sh.hidden) return;
     var rd=D.getElementById('lsReady'), pg=D.getElementById('lsPage'), al=D.getElementById('lsAlert'); if(!rd||!pg) return;
     if(al&&al.hidden) return;
-    var m=/#L(\d{4}-\d{2}-\d{2})/.exec(pg.getAttribute('href')||''); if(!m) return; var born=m[1], all=R();
-    if(all.some(function(r){ return r&&r.dob===born; })) return;
+    var m=/#L(\d{4}-\d{2}-\d{2}[b-z]?)/.exec(pg.getAttribute('href')||''); if(!m) return; var born=m[1], all=R();
+    if(all.some(function(r){ return r&&(r.litter||r.dob)===born; })) return;
     var keys=[].map.call(D.querySelectorAll('#lsSub a[href^="#p-"]'),function(a){ return a.getAttribute('href').slice(3); });
     var mo=keys[0], fa=keys[1]; if(!mo||!fa) return;
-    var prev=all.filter(function(r){ return r&&r.mother===mo&&r.father===fa&&r.dob&&r.dob<born&&r.status!=='kept'; })
+    var prev=all.filter(function(r){ return r&&r.mother===mo&&r.father===fa&&r.dob&&(r.litter||r.dob)<born&&r.status!=='kept'; })
                 .sort(function(a,b){ return a.dob<b.dob?1:a.dob>b.dob?-1:0; }).slice(0,6);
     var n=prev.length; if(!n) return;
     var home=prev.filter(function(r){ return r.status==='adopted'; }).length,
@@ -12149,7 +12149,7 @@ html.week-on #rail,html.week-on #rabbitBreedEmpty{display:none!important}
   if(!canShare&&!canCopy) return;
   b.setAttribute('aria-label',es?'Compartir esta camada':'Share this litter'); b.hidden=false;
   b.addEventListener('click',function(){
-    var m=/#(L\d{4}-\d{2}-\d{2})$/.exec(pg.getAttribute('href')||''); if(!m) return;
+    var m=/#(L\d{4}-\d{2}-\d{2}[b-z]?)$/.exec(pg.getAttribute('href')||''); if(!m) return;
     var url='https://arizonarabbits.com/'+(es?'es-litters':'litters')+'#'+m[1], who=(nm.textContent||'').trim(), title=(who?(es?('Camada de '+who):(who+' litter')):(es?'Una camada':'A litter'))+' · Arizona Rabbits';
     function copied(t){ b.classList.add('done'); said.textContent=t; setTimeout(function(){ b.classList.remove('done'); said.textContent=''; },1800); }
     function copy(){ if(!canCopy) return; navigator.clipboard.writeText(url).then(function(){ copied(es?'Enlace copiado':'Link copied'); },function(){ said.textContent=es?'No se pudo copiar el enlace':'Could not copy the link'; }); }

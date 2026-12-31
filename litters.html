@@ -38,7 +38,7 @@ new MutationObserver(function(ms){ for(var i=0;i<ms.length;i++){ var a=ms[i].add
 document.addEventListener('DOMContentLoaded',all); window.addEventListener('load',all);
 })();</script>
 
-<script data-lang-redirect>(function(){try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('es-litters.html'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2})/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
+<script data-lang-redirect>(function(){try{if(localStorage.getItem('lang')==='es'&&!/[?&]lang=en\b/.test(location.search)){location.replace('es-litters.html'+location.search+location.hash);}}catch(e){}document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-lang-switch]');if(a){try{localStorage.setItem('lang',a.getAttribute('hreflang'));}catch(x){}try{var w=location.hash||'',h=(/^#([rp]-[a-z0-9-]+|L\d{4}-\d{2}-\d{2}[b-z]?)/.exec(w)||[''])[0];if(!h){var ss=document.querySelectorAll('section[id]'),y=innerHeight/3,t=1e9,d='';for(var i=0;i<ss.length;i++){var r=ss[i].getBoundingClientRect();if(!r.height)continue;if(r.top>=-1&&r.top<=y&&r.top<t){t=r.top;h='#'+ss[i].id;}if(r.top<=y&&r.bottom>y)d='#'+ss[i].id;}h=h||d||(w==='#families'?w:'');if(h==='#top')h='';}if(h)a.setAttribute('href',a.getAttribute('href').split('#')[0]+h);}catch(x){}}});})();</script>
 
 <script>window.arErr=[];addEventListener('error',function(e){try{if(e&&e.filename&&arErr.length<3)arErr.push([String(e.filename),e.lineno|0,e.colno|0])}catch(x){}})</script>
 <script id="keep-place">(function(){
@@ -2330,7 +2330,7 @@ a.parent::before{left:4px;top:31px}
   function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
   function p2(n){ return (n<10?'0':'')+n; }
   function today(){ var t=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Phoenix'})); return t.getFullYear()+'-'+p2(t.getMonth()+1)+'-'+p2(t.getDate()); }
-  function between(a,b){ var x=Date.parse(a+'T00:00:00Z'), y=Date.parse(b+'T00:00:00Z'); return (isNaN(x)||isNaN(y))?NaN:Math.round((y-x)/864e5); }
+  function between(a,b){ var x=Date.parse(String(a).slice(0,10)+'T00:00:00Z'), y=Date.parse(b+'T00:00:00Z'); return (isNaN(x)||isNaN(y))?NaN:Math.round((y-x)/864e5); }
   function kindOf(line){ line=String(line||''); return /\bcross|\bcruza/i.test(line)?'x':(/Netherland Dwarf/i.test(line)?'nd':(/Holland Lop/i.test(line)?'hl':'o')); }
   function breedShort(t){ t=String(t||''); return /Netherland Dwarf/i.test(t)?(ES?'Enano':'Dwarf'):/Holland Lop/i.test(t)?'Lop':/Angora/i.test(t)?'Angora':''; }
   function alive(h){ h=String(h||'').replace(/\s+/g,' ').trim();
@@ -2338,7 +2338,7 @@ a.parent::before{left:4px;top:31px}
     var w=m?m[1].toLowerCase():''; return /^\d+$/.test(w)?+w:(LCW[w]||0); }
   var TODAY=today();
   var lits=[].slice.call(D.querySelectorAll('article.litter[id]')).map(function(a){
-    var m=/^L(\d{4}-\d{2}-\d{2})$/.exec(a.id); if(!m) return null;
+    var m=/^L(\d{4}-\d{2}-\d{2}[b-z]?)$/.exec(a.id); if(!m) return null;
     var h2=a.querySelector('h2'), ln=a.querySelector('.litter-line');
     var ps=[].slice.call(a.querySelectorAll('.parents a.parent')).map(function(p){ var b=p.querySelector('b'), s=p.querySelector('small'), em=p.querySelector('em');
       return {key:p.getAttribute('data-parent')||'', name:b?b.textContent.trim():'', label:s?s.textContent.trim():'', img:p.querySelector('img'), breed:em?em.textContent:'',
@@ -2410,7 +2410,7 @@ a.parent::before{left:4px;top:31px}
   var NAME={all:ES?'Todas':'All', hl:'Holland Lop', nd:'Netherland Dwarf', x:ES?'Cruzas':'Crosses'};
   /* (30 Dec 2026, Site Idea 329) the litters that still have a rabbit for sale, asked of the records each time: born that day, of that mother; not one whose hour has not come */
   var forSale=false, soon=0;
-  function onSale(l){ var R=(typeof RABBITS!=='undefined'&&RABBITS)||[]; return R.some(function(r){ if(!r||r.status!=='available'||r.dob!==l.born) return false; var t=r.opensAt?Date.parse(r.opensAt):0; if(t>Date.now()){ soon=soon?Math.min(soon,t):t; return false; } return true; }); }
+  function onSale(l){ var R=(typeof RABBITS!=='undefined'&&RABBITS)||[]; return R.some(function(r){ if(!r||r.status!=='available'||(r.litter||r.dob)!==l.born) return false; var t=r.opensAt?Date.parse(r.opensAt):0; if(t>Date.now()){ soon=soon?Math.min(soon,t):t; return false; } return true; }); }
   function countOf(k){ return lits.filter(function(l){ return (k==='all'||l.kind===k)&&(!forSale||onSale(l)); }).length; }
   function saleOf(k){ return lits.filter(function(l){ return (k==='all'||l.kind===k)&&onSale(l); }).length; }
   var order=['hl','nd','x'].map(function(k,i){ return [k,countOf(k),i]; }).filter(function(x){ return x[1]>0; })
@@ -2813,8 +2813,8 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
 (function(){ if(typeof RABBITS==='undefined'||!Array.isArray(RABBITS)) return;
   function slug(t){ return String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); }
   function esc(t){ return String(t||'').replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  [].forEach.call(document.querySelectorAll('article.litter[id^="L"]'),function(art){ var d=art.id.slice(1); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return;
-    var kids=RABBITS.filter(function(r){ return r&&r.dob===d&&(r.status==='available'||r.status==='reserved'); }); if(!kids.length) return;
+  [].forEach.call(document.querySelectorAll('article.litter[id^="L"]'),function(art){ var d=art.id.slice(1); if(!/^\d{4}-\d{2}-\d{2}[b-z]?$/.test(d)) return;
+    var kids=RABBITS.filter(function(r){ return r&&(r.litter||r.dob)===d&&(r.status==='available'||r.status==='reserved'); }); if(!kids.length) return;
     var body=art.querySelector('.litter-body'), at=body&&body.querySelector('.parents'); if(!body) return;
     var box=document.createElement('div'); box.className='lit-now';
     box.innerHTML='<p class="lit-now-h">From this litter, on the site now</p><div class="lit-now-row">'+kids.map(function(r){ var img=r.photo||((r.photos||[]).filter(function(x){ return x.src; })[0]||{}).src||'';
@@ -2958,10 +2958,10 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
       return (es?'A'+N+'la'+N+'venta'+(on?'':N+'el'):'On'+N+'sale')+' '+(on?(es?'hoy':'today'):day)+','+N+hr; }
     function litStates(){
     [].slice.call(document.querySelectorAll('article.litter[id]')).forEach(function(a){
-      var born=a.id.slice(1); if(!/^\d{4}-\d{2}-\d{2}$/.test(born)) return;
+      var born=a.id.slice(1); if(!/^\d{4}-\d{2}-\d{2}[b-z]?$/.test(born)) return;
       if(a.querySelector('[data-kits="never-listed"],[data-kits="none-raised"]')) return;
       var body=a.querySelector('.litter-body'); if(!body) return;
-      var kits=RABBITS.filter(function(r){ return r&&r.dob===born; }), cls, text;
+      var kits=RABBITS.filter(function(r){ return r&&(r.litter||r.dob)===born; }), cls, text;
       if(kits.length){ var av=kits.filter(function(r){ return r.status==='available'; }), n=av.filter(function(r){ return !(Date.parse(r.opensAt||'')>Date.now()); }).length, soon=!n&&av.length, kp=kits.some(function(r){ return r.status==='kept'; });
         cls=n?'open':(soon?'soon':'hold'); text=n?n+' available':soon?saleAt(av):(kp?'None for sale':(kits.some(function(r){ return r.status==='reserved'; })?'All reserved':'All went home')); }   /* (6 Dec 2026) reserved only while one is waiting to be picked up */
       else{ var h=((a.querySelector('h2')||{}).textContent||'').replace(/\s+/g,' ').trim(),
@@ -2988,7 +2988,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
              'September','October','November','December'];
     var NUMW=['no','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve'];
     var LITS=[].slice.call(document.querySelectorAll('article.litter[id]')).map(function(a){
-      var m=/^L(\d{4})-(\d{2})-(\d{2})$/.exec(a.id); if(!m) return null;
+      var m=/^L(\d{4})-(\d{2})-(\d{2})[b-z]?$/.exec(a.id); if(!m) return null;
       var no=a.querySelector('.litter-no');
       var pr=[].slice.call(a.querySelectorAll('.parents a.parent'));
       var pair=pr.map(function(p){return p.getAttribute('data-parent')||'';}).join('+');
@@ -3712,7 +3712,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
 <script>
 (function(){
   function promote(){
-    var m=/^#(L\d{4}-\d{2}-\d{2})$/.exec(location.hash||''); if(!m) return;
+    var m=/^#(L\d{4}-\d{2}-\d{2}[b-z]?)$/.exec(location.hash||''); if(!m) return;
     var a=document.getElementById(m[1]); if(!a) return;
     var im=a.querySelector('.litter-media img'); if(!im) return;
     im.setAttribute('loading','eager'); im.setAttribute('fetchpriority','high');
@@ -3762,7 +3762,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
   if(!browse||!views||!fams||!every) return;
   function kindOf(line){ line=String(line||''); return /\bcross|\bcruza/i.test(line)?'x':(/Netherland Dwarf/i.test(line)?'nd':(/Holland Lop/i.test(line)?'hl':'o')); }
   var lits=[].slice.call(D.querySelectorAll('article.litter[id]')).map(function(a){
-    var m=/^L(\d{4}-\d{2}-\d{2})$/.exec(a.id); if(!m) return null;
+    var m=/^L(\d{4}-\d{2}-\d{2}[b-z]?)$/.exec(a.id); if(!m) return null;
     var pr=[].slice.call(a.querySelectorAll('.parents a.parent')); if(!pr.length) return null;
     var ln=a.querySelector('.litter-line');
     return {id:a.id, born:m[1], line:ln?ln.textContent.trim():'', parents:pr, row:every.querySelector('a.tile[href="#'+a.id+'"]'),
@@ -3991,7 +3991,7 @@ if(a&&a.id){ var go=function(){ var el=document.getElementById(a.id); if(!el) re
   if(typeof RABBITS!=='undefined'&&Array.isArray(RABBITS)){
     document.querySelectorAll('article.litter[id^="L"] .lit-now-row').forEach(function(row){
       var dob=row.closest('article').id.slice(1), kids=RABBITS.filter(function(r){
-        return r&&r.dob===dob&&(r.status==='available'||r.status==='reserved');
+        return r&&(r.litter||r.dob)===dob&&(r.status==='available'||r.status==='reserved');
       });
       var links=row.querySelectorAll('a');
       if(kids.length!==links.length) return;

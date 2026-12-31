@@ -115,8 +115,8 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;back
   var importBox=document.getElementById('importbox'), setup=document.getElementById('setup'), imported=document.getElementById('imported');
   function say(t, bad){ said.textContent=t; said.hidden=!t; said.classList.toggle('bad',!!bad); }
   function litterName(id){
-    var m=/^L(\d{4})-(\d{2})-(\d{2})$/.exec(id);
-    if(m) return 'The '+MONTHS[+m[2]-1]+' '+m[1]+' litter, born '+(+m[3])+' '+MONTHS[+m[2]-1];
+    var m=/^L(\d{4})-(\d{2})-(\d{2})([b-z]?)$/.exec(id);
+    if(m) return 'The '+MONTHS[+m[2]-1]+' '+m[1]+' litter, born '+(+m[3])+' '+MONTHS[+m[2]-1]+(m[4]?', the '+({b:'second',c:'third',d:'fourth'}[m[4]]||'next')+' one born that day':'');
     var q=/^P([a-z0-9-]+)$/.exec(id);
     if(q){
       var ps=(typeof PLANNED!=='undefined'&&PLANNED)||[], hit=null;

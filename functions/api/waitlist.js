@@ -82,7 +82,7 @@
 const COUNT_TTL = 15 * 60 * 1000;
 /* a list's name: a born litter by its article id (L2026-08-27), or a litter
    William is planning by its key in PLANNED, rabbits.js (Pholland-lop) */
-const LITTER_ID = /^(L\d{4}-\d{2}-\d{2}|P[a-z0-9-]{1,40})$/;
+const LITTER_ID = /^(L\d{4}-\d{2}-\d{2}[b-z]?|P[a-z0-9-]{1,40})$/;
 const MAX_EMAIL = 254;
 const MAX_IMPORT = 500;
 const MAX_WANTS = 12;   /* lists one signup may name: every litter waiting and planned, with room */

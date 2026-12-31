@@ -1618,7 +1618,7 @@ if(a&&a.id){ var go=function(){ var el=document.getElementById(a.id); if(!el) re
   if(typeof RABBITS!=='undefined'&&Array.isArray(RABBITS)){
     document.querySelectorAll('article.litter[id^="L"] .lit-now-row').forEach(function(row){
       var dob=row.closest('article').id.slice(1), kids=RABBITS.filter(function(r){
-        return r&&r.dob===dob&&(r.status==='available'||r.status==='reserved');
+        return r&&(r.litter||r.dob)===dob&&(r.status==='available'||r.status==='reserved');
       });
       var links=row.querySelectorAll('a');
       if(kids.length!==links.length) return;
