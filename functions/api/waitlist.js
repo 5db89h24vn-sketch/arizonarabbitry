@@ -67,6 +67,14 @@
    per COUNT_TTL; a signup bumps the cached number at once, so the person who
    just joined sees themselves counted. A page view costs one read.
 
+   EVERY LITTER OF ONE BREED (30 Dec 2026, Site Idea 145, his yes of 15 Nov):
+   three lists more, named the way a planned litter is: Pevery-holland-lop,
+   Pevery-netherland-dwarf, Pevery-cross. Which litter is of which breed stands
+   in KIND_OF below, written there by the site's own build from the records, in
+   the same release as the page that shows the litter: it cannot be missing, or
+   late, while this function runs. A litter's number holds its breed's people
+   too, each person once.
+
    WHY THE NUMBER IS SHOWN THE WAY IT IS (the page's side, index.html and
    litters.html): shown from one person up, never as a zero. A visible count
    of others changes what people choose (Salganik, Dodds and Watts 2006, the
@@ -79,10 +87,16 @@
    sites rewrite their "X people are looking at this" lines in 2019 because
    they were not, and this site's rule is a fact or nothing. */
 
-const COUNT_TTL = 15 * 60 * 1000;
+const COUNT_TTL = 60 * 60 * 1000;   /* an hour (30 Dec 2026): three more lists are listed now, and a sign-up moves the numbers at once anyway */
 /* a list's name: a born litter by its article id (L2026-08-27), or a litter
    William is planning by its key in PLANNED, rabbits.js (Pholland-lop) */
 const LITTER_ID = /^(L\d{4}-\d{2}-\d{2}[b-z]?|P[a-z0-9-]{1,40})$/;
+/* every litter of one breed (Site Idea 145): the three lists (Pevery-holland-lop, Pevery-netherland-dwarf, Pevery-cross), and which litter is of which */
+const BREED = 'Pevery-';
+/* written by the last pass (page_rules.py) from the front page's list of litters; nothing here is typed by hand */
+const KIND_OF = {"L2026-06-28":"cross","L2026-07-28":"cross","L2026-08-27":"cross","L2026-09-18":"holland-lop","L2026-09-27":"cross","L2026-10-19":"holland-lop","L2026-10-21":"cross","L2026-10-28":"holland-lop","L2026-11-05":"holland-lop","L2026-11-19":"netherland-dwarf","L2026-11-20":"holland-lop","L2026-11-26":"cross","L2026-12-07":"holland-lop","L2026-12-22":"netherland-dwarf","L2026-12-26":"holland-lop"};
+/* the list of the litter's breed, or nothing */
+function breedList(kinds, litter) { return kinds && kinds[litter] ? BREED + kinds[litter] : ''; }
 const MAX_EMAIL = 254;
 const MAX_IMPORT = 500;
 const MAX_WANTS = 12;   /* lists one signup may name: every litter waiting and planned, with room */
@@ -132,15 +146,18 @@ async function listAll(kv, prefix) {
   return out;
 }
 
-/* the true number: for a litter, its own people and the every-litter people,
-   each once (two list requests); for the every-litter list, its keys */
-async function countFromKeys(kv, litter) {
+/* the true number: for a litter, its own people, its breed's and the
+   every-litter people, each once (two or three list requests); for the
+   every-litter list, its keys */
+async function countFromKeys(kv, litter, kinds) {
   const all = await listAll(kv, 'all:');
   if (litter === 'all') return all.length;
   const own = await listAll(kv, 'l:' + litter + ':');
   const seen = new Set();
   for (const k of own) seen.add(hashPart(k.name));
   for (const k of all) seen.add(hashPart(k.name));
+  const breed = breedList(kinds, litter);
+  if (breed) for (const k of await listAll(kv, 'l:' + breed + ':')) seen.add(hashPart(k.name));
   return seen.size;
 }
 
@@ -155,10 +172,10 @@ async function writeCount(kv, litter, n, now) {
 }
 
 /* the number to show: the cached one while it is fresh, otherwise a recount */
-async function currentCount(kv, litter, now) {
+async function currentCount(kv, litter, now, kinds) {
   const rec = await readCount(kv, litter);
   if (rec && now - rec.at < COUNT_TTL && now >= rec.at) return rec.n;
-  const n = await countFromKeys(kv, litter);
+  const n = await countFromKeys(kv, litter, kinds);
   await writeCount(kv, litter, n, now);
   return n;
 }
@@ -179,7 +196,7 @@ async function countedLitters(kv) {
    had expired and the read fell through to a recount, and adding one to
    that counted the person twice (the first run of waitlistfntest.mjs
    caught exactly that). */
-async function record(kv, want, email, source, now, bump, level) {
+async function record(kv, want, email, source, now, bump, level, kinds) {
   const hash = await hashOf(email);
   const key = keyFor(want, hash);
   const when = new Date(now).toISOString().slice(0, 10);
@@ -191,23 +208,21 @@ async function record(kv, want, email, source, now, bump, level) {
     if (level && (had.f || 'sale') !== f) {
       await kv.put(key, JSON.stringify(Object.assign({}, had, { f })), { metadata: { e: had.email || email, w: had.when || when, f } });
     }
-    return { fresh: false, count: bump === false ? null : await currentCount(kv, want, now) };
+    return { fresh: false, count: bump === false ? null : await currentCount(kv, want, now, kinds) };
   }
   if (bump === false) {
     await kv.put(key, JSON.stringify({ email, when, source, f }), { metadata: { e: email, w: when, f } });
     return { fresh: true, count: null };
   }
-  const bumps = [];   /* [litter, number before] for every number this person joins */
-  if (want === 'all') {
-    bumps.push(['all', await currentCount(kv, 'all', now)]);
-    for (const id of await countedLitters(kv)) {
-      if (await kv.get(keyFor(id, hash))) continue;   /* already waiting on it by name */
-      bumps.push([id, await currentCount(kv, id, now)]);
-    }
-  } else {
-    const n = await currentCount(kv, want, now);
-    if (!(await kv.get(keyFor('all', hash)))) bumps.push([want, n]);   /* else counted already through every-litter */
-    else bumps.push([want, n - 1]);   /* no change: written back as n */
+  const bumps = [];   /* [list, number before] for every number this person joins */
+  /* counted there already? by name, through the every-litter list, or through the litter's breed */
+  const on = async id => !!(await kv.get(keyFor(id, hash))) || !!(await kv.get(keyFor('all', hash))) || (breedList(kinds, id) ? !!(await kv.get(keyFor(breedList(kinds, id), hash))) : false);
+  const wider = want === 'all' ? () => true : want.startsWith(BREED) ? id => breedList(kinds, id) === want : () => false;
+  const was = await on(want), n0 = await currentCount(kv, want, now, kinds);
+  bumps.push([want, was ? n0 - 1 : n0]);   /* counted already: written back as it is */
+  for (const id of await countedLitters(kv)) {
+    if (id === want || !wider(id) || await on(id)) continue;
+    bumps.push([id, await currentCount(kv, id, now, kinds)]);
   }
   await kv.put(key, JSON.stringify({ email, when, source, f }), { metadata: { e: email, w: when, f } });
   let shown = null;
@@ -220,7 +235,7 @@ async function record(kv, want, email, source, now, bump, level) {
 
 /* every number recounted from the keys: the every-litter list and each
    litter that has people of its own or a number on show */
-async function recountAll(kv, now) {
+async function recountAll(kv, now, kinds) {
   /* a record from before 7 Oct 2026 carries no f: it asked for the sale day */
   const entry = k => ({ email: k.metadata && k.metadata.e || '', when: k.metadata && k.metadata.w || '', f: k.metadata && k.metadata.f === 'all' ? 'all' : 'sale' });
   const all = (await listAll(kv, 'all:')).map(entry);
@@ -232,7 +247,7 @@ async function recountAll(kv, now) {
   const counts = { all: all.length };
   for (const id of Object.keys(litters).concat(await countedLitters(kv))) {
     if (counts[id] !== undefined) continue;
-    counts[id] = await countFromKeys(kv, id);
+    counts[id] = await countFromKeys(kv, id, kinds);
     await writeCount(kv, id, counts[id], now);
   }
   await writeCount(kv, 'all', all.length, now);
@@ -307,13 +322,13 @@ export async function onRequestGet(context) {
   if (url.searchParams.get('list') !== null) {
     if (!isAdmin(request, env)) return json({ ok: false, why: env.ADMIN_KEY ? 'wrong key' : 'no admin key set' }, env.ADMIN_KEY ? 401 : 503);
     if (!kv) return json({ ok: false, why: 'not switched on: no WAITLIST binding' }, 503);
-    const r = await recountAll(kv, now);
-    return json({ ok: true, all: r.all, litters: r.litters, counts: r.counts, at: new Date(now).toISOString() });
+    const kinds = KIND_OF, r = await recountAll(kv, now, kinds);
+    return json({ ok: true, all: r.all, litters: r.litters, counts: r.counts, kinds, at: new Date(now).toISOString() });
   }
   const litter = wantOf(url.searchParams.get('litter'));
   if (!litter) return json({ ok: false, why: 'litter must be all, L<YYYY-MM-DD> or P<key>' }, 400);
   if (!kv) return json({ ok: true, litter, count: null, why: 'not switched on' });
-  return json({ ok: true, litter, count: await currentCount(kv, litter, now) });
+  return json({ ok: true, litter, count: await currentCount(kv, litter, now, KIND_OF) });
 }
 
 /* ── a signup, or an import ────────────────────────────────────────────── */
@@ -336,7 +351,7 @@ export async function onRequestPost(context) {
       const r = await record(kv, want, e, 'import', now, false);
       if (r.fresh) added++; else already++;
     }
-    const r = await recountAll(kv, now);
+    const r = await recountAll(kv, now, KIND_OF);
     return json({ ok: true, want, added, already, skipped, counts: r.counts });
   }
   const email = cleanEmail(body.email);
@@ -351,8 +366,9 @@ export async function onRequestPost(context) {
   /* one record per list; the number answered is the first list's, the one
      the page's count line follows */
   let fresh = false, count = null;
+  const kinds = KIND_OF;
   for (let i = 0; i < wants.length; i++) {
-    const r = await record(kv, wants[i], email, 'site', now, true, level);
+    const r = await record(kv, wants[i], email, 'site', now, true, level, kinds);
     if (r.fresh) fresh = true;
     if (i === 0) count = r.count;
   }

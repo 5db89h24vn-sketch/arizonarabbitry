@@ -117,6 +117,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;back
   function litterName(id){
     var m=/^L(\d{4})-(\d{2})-(\d{2})([b-z]?)$/.exec(id);
     if(m) return 'The '+MONTHS[+m[2]-1]+' '+m[1]+' litter, born '+(+m[3])+' '+MONTHS[+m[2]-1]+(m[4]?', the '+({b:'second',c:'third',d:'fourth'}[m[4]]||'next')+' one born that day':'');
+    var ev={'Pevery-holland-lop':'Every Holland Lop litter','Pevery-netherland-dwarf':'Every Netherland Dwarf litter','Pevery-cross':'Every cross litter'}[id]; if(ev) return ev;
     var q=/^P([a-z0-9-]+)$/.exec(id);
     if(q){
       var ps=(typeof PLANNED!=='undefined'&&PLANNED)||[], hit=null;
@@ -156,20 +157,22 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;back
   }
   function render(d){
     lists.innerHTML='';
-    var all=d.all||[], litters=d.litters||{}, counts=d.counts||{};
+    if(!d.kinds||!Object.keys(d.kinds).length){ lists.hidden=true; say('The site did not say which litter is of which breed, so a copy could leave people out. Nothing is shown. Press Show the list again in a minute.', true); return; }
+    var all=d.all||[], litters=d.litters||{}, counts=d.counts||{}, kinds=d.kinds||{};      /* (30 Dec 2026, Site Idea 145) which litter is of which breed: its breed's list hears of it too */
     var allEmails=all.map(function(x){return x.email;});
     var ids=Object.keys(counts).filter(function(k){return k!=='all';});
     Object.keys(litters).forEach(function(k){ if(ids.indexOf(k)<0) ids.push(k); });
-    ids.sort().reverse();
+    Object.keys(kinds).forEach(function(k){ var m=/^L(\d{4})-(\d\d)-(\d\d)[b-z]?$/.exec(k), old=m?(Date.now()-new Date(+m[1],m[2]-1,+m[3]))/864e5:99; if(old<36&&ids.indexOf(k)<0&&(all.length||(litters['Pevery-'+kinds[k]]||[]).length)) ids.push(k); });      /* a litter of the last five weeks (they go on sale before that) that nobody asked for by name is still one its breed's people want to hear about */
+    ids.sort().reverse(); ids=ids.filter(function(k){ return !/^Pevery-/.test(k); }).concat(ids.filter(function(k){ return /^Pevery-/.test(k); }));
     if(!ids.length&&!all.length){ var p=document.createElement('p'); p.textContent='Nobody yet. The first signup shows here.'; lists.appendChild(p); }
     ids.forEach(function(id){
-      var own=litters[id]||[], ownEmails=own.map(function(x){return x.email;});
+      var own=litters[id]||[], ownEmails=own.map(function(x){return x.email;}), wide=/^Pevery-/.test(id), breed=kinds[id]?(litters['Pevery-'+kinds[id]]||[]):[];
       var seen={}, union=[];
-      ownEmails.concat(allEmails).forEach(function(e){ if(!seen[e]){ seen[e]=1; union.push(e); } });
+      ownEmails.concat(breed.map(function(x){ return x.email; }),allEmails).forEach(function(e){ if(!seen[e]){ seen[e]=1; union.push(e); } });
       var both=ownEmails.filter(function(e){ return allEmails.indexOf(e)>=0; }).length;
-      var sub=people(own.length)+' asked for this litter by name'+(both?(', '+both+' of them also on the every-litter list'):'')+'; '+people(all.length)+' want every litter. The site shows '+union.length+'.';
+      var sub=people(own.length)+(wide?' asked for every litter of this breed':' asked for this litter by name')+(both?(', '+both+' of them also on the every-litter list'):'')+(breed.length?'; '+people(breed.length)+(breed.length===1?' wants':' want')+' every litter of its breed':'')+'; '+people(all.length)+(all.length===1?' wants':' want')+' every litter. The site shows '+union.length+'.';
       var seenU={}, updates=[];
-      own.concat(all).forEach(function(x){ if(x.f==='all'&&!seenU[x.email]){ seenU[x.email]=1; updates.push(x.email); } });
+      own.concat(breed,all).forEach(function(x){ if(x.f==='all'&&!seenU[x.email]){ seenU[x.email]=1; updates.push(x.email); } });
       lists.appendChild(card(litterName(id), union.length, sub, own, 'Copy all '+union.length+' addresses (the day it goes on sale)', union, updates));
     });
     var allUpdates=all.filter(function(x){ return x.f==='all'; }).map(function(x){ return x.email; });
