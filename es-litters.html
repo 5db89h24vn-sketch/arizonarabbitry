@@ -3770,7 +3770,7 @@ function setSizes(im,src,sizes){ var s=String(src||'').replace(/\?v=[0-9a-f]+/,'
     var own=(typeof allN==='number'&&allN>0&&allN<=n)?n-allN:-1;
     if(mine) el.innerHTML=document.documentElement.lang==='es'?('Usted es una de las <b>'+n+'</b> personas que esperan '+esLabel(label)+'.'):('You’re one of <b>'+n+'</b> waiting on '+tieLastWords(label)+'.');
     else if(own===0) el.innerHTML=document.documentElement.lang==='es'?('<b>'+n+' personas</b> que siguen todas las camadas esperan '+esLabel(label)+'.'):('<b>'+n+' people</b> who follow every litter are waiting on '+tieLastWords(label)+'.');
-    else if(own>=3) el.innerHTML=document.documentElement.lang==='es'?('<b>'+n+' personas</b> esperan '+esLabel(label)+': <b>'+allN+'</b> siguen todas las camadas, y <b>'+own+'</b> '+(own===1?'pidió':'pidieron')+' esta.'):('<b>'+n+' people</b> are waiting on '+label+': <b>'+allN+'</b> follow every litter, and <b>'+own+'</b> asked for this one.');
+    else if(own>=3) el.innerHTML=document.documentElement.lang==='es'?('<b>'+n+' personas</b> esperan '+esLabel(label)+': <b>'+allN+'</b> siguen todas las camadas, y <b>'+own+'</b> '+(own===1?'pidió':'pidieron')+' esta o su raza.'):('<b>'+n+' people</b> are waiting on '+label+': <b>'+allN+'</b> follow every litter, and <b>'+own+'</b> asked for this one or its breed.');
     else el.innerHTML=waitingText(n, label);
     el.hidden=false;
   }
