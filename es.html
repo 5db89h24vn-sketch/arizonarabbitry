@@ -3937,7 +3937,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     var stops=src.map(function(a){ var id=a.getAttribute('href').slice(1); return {id:id, el:document.getElementById(id), name:a.textContent.trim(), up:!LOW[id]}; }).filter(function(s){ return !!s.el; });
     INSIDE.forEach(function(x){ var i=stops.map(function(s){ return s.id; }).indexOf('about'); stops.splice(i<0?stops.length:i,0,{id:x[0], el:document.getElementById(x[0]), name:x[1], up:false}); });
     function parts(){
-      var h=window.innerHeight||600, line=Math.min(h*.5,420), y=scrollPos(), a=stops[0], T=[];
+      var h=window.innerHeight||600, line=Math.min(h*.5,360), y=scrollPos(), a=stops[0], T=[];
       stops.forEach(function(s,i){ if(i && s.el.getClientRects().length) T.push({id:s.id, name:s.name, wide:true, up:s.up, at:y+s.el.getBoundingClientRect().top-line, d:s.id==='about'?140:110}); });
       azShare(T,scrollSpan()).forEach(function(q){ q.top=q.at-y; q.line=0; });
       return [{id:a.id, name:a.name, wide:false, up:false, top:0, line:0, d:1}, {id:a.id, name:a.name, wide:true, up:false, top:-y, line:-30, d:60}].concat(T);      /* the first 60 px of the page open it */
