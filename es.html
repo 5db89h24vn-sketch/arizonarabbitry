@@ -3788,7 +3788,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
 
   /* THE CORNER GROWS (30 Dec 2026, owner: "It still disappears ... just grow and conform to the new menu ... if somebody is swiping faster in a transition, will happen faster, so it's not a lagged transition"). One button, always on the
      screen. Its shape is the page's own position: between two parts lies a short stretch of page, and the button is as far from the one look to the other as the page is along that stretch. No clock, no swap, nothing leaves and comes
-     back; a page that comes to rest halfway finishes the step. o: box, lab; parts() the parts in order {name, wide, top, line, d}; hold() the part a tapped row asked for, or -1; on(part) when the part changes; rest() at rest */
+     back; a page that comes to rest halfway finishes the step. o: box, lab; parts() the parts in order {name, wide, top, line, d}; hold() the part a tapped row asked for, or -1; on(part) when the part changes; rest() at rest. (30 Dec 2026, evening) up: the way up belongs to this part */
   function azGrow(o){
     var A=document.createElement('span'), B=document.createElement('span'), P=[], f=0, s=-1, gap=0, last=0, still=-9999, was=0, hand=false, loop=0, now=-1, wa=0, wb=0, w=0, g=0, tw=0, tg=0, rested=false;
     o.lab.textContent=''; o.lab.setAttribute('aria-hidden','true'); o.lab.appendChild(A); o.lab.appendChild(B);
@@ -3799,7 +3799,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     function look(){      /* the look at s: the words of the two parts it lies between, and the width and the growth they ask for */
       var n=P.length-1, i=Math.min(n,Math.max(0,Math.floor(s+.0005))), t=lim(s-i), a=P[i], b=P[Math.min(n,i+1)], x=a.wide?a.name:'', y=b.wide?b.name:'', e=t*t*(3-2*t), k=Math.round(s);
       if(A.textContent!==x || B.textContent!==y || (x && !wa) || (y && !wb)){ A.textContent=x; B.textContent=y; wa=x?A.offsetWidth:0; wb=y?B.offsetWidth:0; }
-      tw=wa+(wb-wa)*e; tg=(a.wide?1:0)+((b.wide?1:0)-(a.wide?1:0))*e;
+      tw=wa+(wb-wa)*e; tg=(a.up?1:0)+((b.up?1:0)-(a.up?1:0))*e;
       A.style.opacity=x?(y?lim(1-2*t):lim(1-1.6*t)).toFixed(3):0; B.style.opacity=y?(x?lim(2*t-1):lim(1.6*t-.6)).toFixed(3):0;
       if(k!==now && P[k]){ now=k; o.lab.setAttribute('data-now',P[k].wide?P[k].name:''); o.on(P[k],k); }
     }
@@ -3840,6 +3840,9 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       var r=document.createElement('a'); r.href=a.getAttribute('href'); r.textContent=a.textContent.trim();
       list.appendChild(r); rows[r.getAttribute('href').slice(1)]=r;
     });
+    /* (30 Dec 2026, evening) the litters and the sign-up stand inside Available: each has its own name in the button and its own row here, so that what the button says is the row that is marked and the place it leads to */
+    var ownEs=(root.lang||'').slice(0,2)==='es', INSIDE=[['litterShelf',ownEs?'Lo que viene':'Coming soon'],['waitlist',ownEs?'Lista de espera':'Waitlist']].filter(function(x){ return !!document.getElementById(x[0]) && !!rows.available; });
+    INSIDE.slice().reverse().forEach(function(x){ var r=document.createElement('a'); r.href='#'+x[0]; r.className='sub'; r.textContent=x[1]; list.insertBefore(r,rows.available.nextSibling); rows[x[0]]=r; });
     var xmw=root.classList.contains('xmas') && document.getElementById('xmScene') && mnav.querySelector('.xm-menu-word');
     if(xmw && xmw.textContent.trim()){ var xr=document.createElement('a'); xr.href='#xmScene'; xr.textContent=xmw.textContent.trim(); list.appendChild(xr); }
     [].slice.call(document.querySelectorAll('#nav .nav-links a[href]')).forEach(function(a){
@@ -3868,7 +3871,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       function go(){ root.classList.remove('co-still'); evs.forEach(function(t){ window.removeEventListener(t,go,true); }); }
       evs.forEach(function(t){ window.addEventListener(t,go,{capture:true,passive:true}); }); })();
 
-    var cur='', upOn=false, upFrom=null, upLast=scrollPos(), taught=false, sayT=0, sayAt=0, went=-1;
+    var cur='', upOn=false, upFrom=null, upLast=scrollPos(), taught=false, sayT=0, sayAt=0, went=-1, came=false;
     var C=56.549;
     function ring(){
       var span=scrollSpan(), p=span>0 ? Math.min(1,Math.max(0,scrollPos()/span)) : 0;
@@ -3892,12 +3895,12 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     });
     var openY=0;
     function isOpen(){ return box.classList.contains('open'); }
-    function open(){ box.classList.add('open'); pill.setAttribute('aria-expanded','true'); openY=scrollPos(); stirred=false; }
+    function open(){ INSIDE.forEach(function(x){ rows[x[0]].hidden=!document.getElementById(x[0]).getClientRects().length; }); box.classList.add('open'); pill.setAttribute('aria-expanded','true'); openY=scrollPos(); stirred=false; }
     function close(back){ if(!isOpen()) return; box.classList.remove('open'); pill.setAttribute('aria-expanded','false'); if(back) pill.focus(); }
     pill.addEventListener('click',function(){ if(isOpen()) close(false); else open(); });
     sheet.addEventListener('click',function(e){
       var a=e.target.closest && e.target.closest('a'); if(!a) return;
-      close(false); went=stops.map(function(s){ return '#'+s.id; }).indexOf(a.getAttribute('href')); grow.again();
+      close(false); went=stops.map(function(s){ return '#'+s.id; }).indexOf(a.getAttribute('href')); came=false; grow.again();
       if(a.getAttribute('href')==='#top'){ e.preventDefault(); scrollTopFast(); }
     });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape' && isOpen()) close(true); });
@@ -3928,16 +3931,21 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       if(window.ResizeObserver){ var gridObserver=new ResizeObserver(gridClear); gridObserver.observe(rabbitRail); if(litterShelf) gridObserver.observe(litterShelf); if(wlForm) gridObserver.observe(wlForm); }
       gridClear();
     }
-    /* the parts of the page in their order: the round button alone at the top, over the rabbits and the litters and at Contact, where the cards and rows have words and buttons at their right edge; the part's name everywhere else */
-    var PLAIN={top:1,available:1,contact:1};
-    var stops=src.map(function(a){ var id=a.getAttribute('href').slice(1); return {id:id, el:document.getElementById(id), name:a.textContent.trim(), wide:!PLAIN[id]}; }).filter(function(s){ return !!s.el; });
+    /* (30 Dec 2026, owner: "bring it back to the big menu overall ... the moment you start scrolling pops up", "let the people know where they currently are for every section") the parts of the page in their order. The round button only at the very top; from the first scroll on, always a name. The way up from About to FAQ: over the rabbits it would lie on the Reserve buttons, and the foot of the page has a way up of its own */
+    var LOW={top:1,available:1,contact:1};
+    function azShare(S,end){ var was=S.map(function(q){ return q.at; }); for(var k=S.length-1;k>=0;k--) S[k].at=Math.min(was[k], k===S.length-1?end-S[k].d/2-1:S[k+1].at-Math.min(160,Math.max(0,was[k+1]-was[k]))); return S; }
+    var stops=src.map(function(a){ var id=a.getAttribute('href').slice(1); return {id:id, el:document.getElementById(id), name:a.textContent.trim(), up:!LOW[id]}; }).filter(function(s){ return !!s.el; });
+    INSIDE.forEach(function(x){ var i=stops.map(function(s){ return s.id; }).indexOf('about'); stops.splice(i<0?stops.length:i,0,{id:x[0], el:document.getElementById(x[0]), name:x[1], up:false}); });
     function parts(){
-      var h=window.innerHeight||600, line=Math.min(h*.5,420);
-      return stops.filter(function(s,i){ return !i || s.el.getClientRects().length>0; }).map(function(s,i){ return {id:s.id, name:s.name, wide:s.wide, top:i?s.el.getBoundingClientRect().top:0, line:s.id==='contact'?h-60:line, d:s.id==='contact'?120:s.id==='about'?140:110}; });
+      var h=window.innerHeight||600, line=Math.min(h*.5,420), y=scrollPos(), a=stops[0], T=[];
+      stops.forEach(function(s,i){ if(i && s.el.getClientRects().length) T.push({id:s.id, name:s.name, wide:true, up:s.up, at:y+s.el.getBoundingClientRect().top-line, d:s.id==='about'?140:110}); });
+      azShare(T,scrollSpan()).forEach(function(q){ q.top=q.at-y; q.line=0; });
+      return [{id:a.id, name:a.name, wide:false, up:false, top:0, line:0, d:1}, {id:a.id, name:a.name, wide:true, up:false, top:-y, line:-30, d:60}].concat(T);      /* the first 60 px of the page open it */
     }
     var grow=azGrow({box:box, lab:lab, up:up, parts:parts, pos:scrollPos,
-      hold:function(){ if(went<0) return -1; var P=parts(); for(var i=0;i<P.length;i++) if(P[i].id===stops[went].id) return i; return -1; },
-      on:function(p){ cur=p.id; for(var k in rows){ if(k===cur) rows[k].setAttribute('aria-current','location'); else rows[k].removeAttribute('aria-current'); } pill.setAttribute('aria-label',(name?name+': ':'')+p.name); upOn=p.wide; if(!upOn){ clearTimeout(sayT); up.classList.remove('say'); } },
+      hold:function(){ if(went>=0){ var q=stops[went].el.getBoundingClientRect().top; if(q>-60 && q<(window.innerHeight||600)) came=true; else if(came) went=-1; } if(went<0) return -1;      /* a picked part is named from the tap until its beginning has left the screen again, by whatever means the page moves (VoiceOver scrolls without a touch) */
+        var P=parts(); for(var i=0;i<P.length;i++) if(P[i].id===stops[went].id) return i; return -1; },
+      on:function(p){ cur=p.id; for(var k in rows){ if(k===cur) rows[k].setAttribute('aria-current','location'); else rows[k].removeAttribute('aria-current'); } pill.setAttribute('aria-label',(name?name+': ':'')+p.name); upOn=p.up; if(!upOn){ clearTimeout(sayT); up.classList.remove('say'); } },
       rest:function(){ if(!upOn || isOpen()) return; if(!taught){ taught=true; try{ sessionStorage.setItem('lumpWords','1'); }catch(e){} say(); } else if(upFrom!==null && upFrom-scrollPos()>=(window.innerHeight||600) && Date.now()-sayAt>20000){ upFrom=null; say(); } }});
     onScrollChange(grow.again);
     ['wheel','touchmove','keydown','pointerdown'].forEach(function(e){ window.addEventListener(e,function(ev){ if(e!=='pointerdown' || !sheet.contains(ev.target)) went=-1; },{passive:true,capture:true}); });      /* a part picked from the menu is the one named until the reader moves the page */
@@ -11560,6 +11568,10 @@ land-lit.land-low{border-top:0}
 .corner.open .corner-up{opacity:0;visibility:hidden}
 .corner-sheet{transform:scale(.2);transform-origin:calc(100% - 18px) calc(100% + 32px);transition:transform .18s cubic-bezier(.3,0,.8,.15),opacity .1s linear .08s,visibility 0s linear .18s}
 .corner.open .corner-sheet{transform:none;transition:transform .26s cubic-bezier(.2,0,0,1),opacity .1s,visibility 0s}
+.corner-list a.sub{padding-left:55px;font-weight:400}
+@media (orientation:landscape) and (max-height:500px) and (min-width:560px) and (max-width:1099px){.corner-list{grid-template-rows:repeat(7,auto)}}
+@media(min-width:600px){#foot{padding-bottom:64px}}
+@media(min-width:1000px){#foot{padding-bottom:78px}}
 @media(prefers-reduced-motion:reduce){.corner-sheet,.corner.open .corner-sheet{transform:none;transition:none}}
 @media(max-width:374px){.corner-pill,.corner>.corner-up{margin-right:-6px}}
 @media(pointer:coarse){html[data-sz="smaller"] .corner-pill{padding:0 7px}html[data-sz="smaller"] .corner-pill::after{right:15px}html[data-sz="smaller"] .corner-pill[aria-expanded="true"]::after{right:18px}}

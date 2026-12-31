@@ -1,7 +1,7 @@
 /* The corner of the front page, on every inside page longer than four screens (Site Idea 289, picture B, approved 22 Dec 2026): a button back to the top, and a pill that names the part being read, shows how far the page is, and lists the
    page's own headings. The front page has its own; this file is for the others. Nothing is stored and nothing is sent. */
 (function(){
-  var D=document, root=D.documentElement, days=!!D.querySelector('main .rel time[datetime]'), deep=false, es=root.lang==='es', foot=D.querySelector('footer'), box, pill, lab, fill, list, up, H=[], cur=0, openY=0, went=null, C=56.549;
+  var D=document, root=D.documentElement, days=!!D.querySelector('main .rel time[datetime]'), deep=false, es=root.lang==='es', foot=D.querySelector('footer'), box, pill, lab, fill, list, up, H=[], cur=0, openY=0, went=null, came=false, C=56.549;
   if(D.getElementById('corner')) return;
   function seen(e){ return e.getClientRects().length>0; }
   function words(h){ var c=h.cloneNode(true); [].forEach.call(c.querySelectorAll('small,.sr-only,.lsec-n,button,svg,[hidden]'),function(x){ x.parentNode.removeChild(x); }); return (c.textContent||'').replace(/\s+/g,' ').trim(); }
@@ -13,6 +13,11 @@
     if(days){ var had={}; return [].filter.call(D.querySelectorAll('main .rel time[datetime]'),function(x){ var d=x.getAttribute('datetime'); if(had[d]||!seen(x)) return false; had[d]=1; return true; }); }   /* Site changes: one row a day, its newest release */
     var all=[].filter.call(D.querySelectorAll('main h2,main h3'),function(h){ return seen(h)&&words(h); }), big=all.filter(function(h){ return h.tagName==='H2'; });
     deep=big.length<5&&all.length-big.length>4; return deep?all:big; }   /* few large headings over many small ones (the months on Litters, the questions on Rabbit care): both are listed */
+  /* (30 Dec 2026, owner: "let the people know where they currently are for every section") above its first heading the page is called by its own short name, at its foot "More pages" */
+  var HERE=es?{litters:'Camadas',camadas:'Camadas',updates:'Noticias',terms:'Condiciones',changes:'Cambios',delivery:'Entregas',phoenix:'Phoenix',about:'Sobre mí','our-pedigrees':'Pedigrís','rabbit-care':'Cuidados','how-buying-works':'Cómo se compra','is-a-rabbit-right-for-you':'¿Es para usted?','what-to-ask-a-breeder':'Qué preguntar','which-rabbit':'¿Qué conejo?','holland-lops':'Holland Lop','netherland-dwarfs':'Netherland Dwarf','take-home':'Hoja de entrega'}:
+    {litters:'Litters',updates:'News',terms:'Terms',changes:'Site changes',delivery:'Delivery',phoenix:'Phoenix',about:'About','our-pedigrees':'Pedigrees','rabbit-care':'Rabbit care','how-buying-works':'How buying works','is-a-rabbit-right-for-you':'Right for you?','what-to-ask-a-breeder':'What to ask','which-rabbit':'Which rabbit?','holland-lops':'Holland Lops','netherland-dwarfs':'Netherland Dwarfs','take-home':'Take-home record'};
+  var PATH=location.pathname.replace(/^\/(es-)?/,'').replace(/\.html$/,'').split('/')[0], TOPN=HERE.hasOwnProperty(PATH)?HERE[PATH]:((D.querySelector('main h1,h1')||{}).textContent||'').replace(/\s+/g,' ').trim(), FOOT=es?'Más páginas':'More pages';
+  function azShare(S,end){ var was=S.map(function(q){ return q.at; }); for(var k=S.length-1;k>=0;k--) S[k].at=Math.min(was[k], k===S.length-1?end-S[k].d/2-1:S[k+1].at-Math.min(160,Math.max(0,was[k+1]-was[k]))); return S; }
   function cards(h){ var s=h&&h.closest('section'); return !!s&&!!s.querySelector('a[href*="~reserve"],a[href*="~buy"]'); }   /* the rabbits for sale have buttons of their own: only the ring stands there, as on the front page */
   function long(){ return root.scrollHeight>=innerHeight*4; }
   var CSS='.way{position:fixed;z-index:40;right:max(12px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));display:none;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none;font-family:inherit}.way.on{display:flex}'+
@@ -26,12 +31,12 @@
    '.way-sheet{position:absolute;right:0;bottom:54px;width:min(300px,calc(100vw - 24px));border-radius:22px;opacity:0;visibility:hidden;transform:scale(.2);transform-origin:calc(100% - 18px) calc(100% + 32px);transition:transform .18s cubic-bezier(.3,0,.8,.15),opacity .1s linear .08s,visibility 0s linear .18s;box-shadow:0 0 0 .5px rgba(36,31,29,.1),0 8px 22px rgba(36,31,29,.15),0 1px 3px rgba(36,31,29,.1)}'+
    '.way.open .way-sheet{opacity:1;visibility:inherit;transform:none;transition:transform .26s cubic-bezier(.2,0,0,1),opacity .1s,visibility 0s}.way-list{display:flex;flex-direction:column;padding:6px;margin:0;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px);overflow:auto;overscroll-behavior:contain}'+
    '.way-list a{display:flex;align-items:center;min-height:44px;padding:4px 14px;border-radius:16px;color:var(--ink);text-decoration:none;font-size:1rem;font-weight:500;line-height:1.3;-webkit-tap-highlight-color:transparent}.way-list a.sub{padding-left:28px;font-weight:400;color:var(--ink-soft)}.way-list a[aria-current]{background:var(--brick-tint);color:var(--brick-dk);font-weight:600}'+
-   '@media(hover:hover){.way-pill:hover,.way-up:hover{border-color:var(--ink-soft)}.way-list a:hover{background:var(--brick-tint)}}@media(min-width:1000px){.way{right:24px;bottom:20px}.way-up span{display:inline}}'+
+   '@media(hover:hover){.way-pill:hover,.way-up:hover{border-color:var(--ink-soft)}.way-list a:hover{background:var(--brick-tint)}}@media(min-width:1000px){.way{right:24px;bottom:20px}.way-up span{display:inline}}@media(min-width:600px){footer{padding-bottom:64px}}@media(min-width:1000px){footer{padding-bottom:78px}}'+
    '@media(prefers-reduced-motion:reduce){.way-sheet,.way.open .way-sheet{transform:none;transition:none}}@media(pointer:coarse){html[data-sz="smaller"] .way-pill{padding:0 7px}html[data-sz="smaller"] .way-pill::after{right:15px}html[data-sz="smaller"] .way-pill[aria-expanded="true"]::after{right:18px}}@media print{.way{display:none}}';
   (function(){ var s=D.createElement('style'); s.textContent=CSS; D.head.appendChild(s); })();   /* at once, not at the first scroll: Safari works the Litters grid out anew when a style comes, and the page grew under a finger (Codex, 30 Dec) */
   /* THE CORNER GROWS (30 Dec 2026, owner: "It still disappears ... just grow and conform to the new menu ... if somebody is swiping faster in a transition, will happen faster, so it's not a lagged transition"). One button, always on the
      screen. Its shape is the page's own position: between two parts lies a short stretch of page, and the button is as far from the one look to the other as the page is along that stretch. No clock, no swap, nothing leaves and comes
-     back; a page that comes to rest halfway finishes the step. o: box, lab; parts() the parts in order {name, wide, top, line, d}; hold() the part a tapped row asked for, or -1; on(part) when the part changes; rest() at rest */
+     back; a page that comes to rest halfway finishes the step. o: box, lab; parts() the parts in order {name, wide, top, line, d}; hold() the part a tapped row asked for, or -1; on(part) when the part changes; rest() at rest. (30 Dec 2026, evening) up: the way up belongs to this part */
   function azGrow(o){
     var A=document.createElement('span'), B=document.createElement('span'), P=[], f=0, s=-1, gap=0, last=0, still=-9999, was=0, hand=false, loop=0, now=-1, wa=0, wb=0, w=0, g=0, tw=0, tg=0, rested=false;
     o.lab.textContent=''; o.lab.setAttribute('aria-hidden','true'); o.lab.appendChild(A); o.lab.appendChild(B);
@@ -42,7 +47,7 @@
     function look(){      /* the look at s: the words of the two parts it lies between, and the width and the growth they ask for */
       var n=P.length-1, i=Math.min(n,Math.max(0,Math.floor(s+.0005))), t=lim(s-i), a=P[i], b=P[Math.min(n,i+1)], x=a.wide?a.name:'', y=b.wide?b.name:'', e=t*t*(3-2*t), k=Math.round(s);
       if(A.textContent!==x || B.textContent!==y || (x && !wa) || (y && !wb)){ A.textContent=x; B.textContent=y; wa=x?A.offsetWidth:0; wb=y?B.offsetWidth:0; }
-      tw=wa+(wb-wa)*e; tg=(a.wide?1:0)+((b.wide?1:0)-(a.wide?1:0))*e;
+      tw=wa+(wb-wa)*e; tg=(a.up?1:0)+((b.up?1:0)-(a.up?1:0))*e;
       A.style.opacity=x?(y?lim(1-2*t):lim(1-1.6*t)).toFixed(3):0; B.style.opacity=y?(x?lim(2*t-1):lim(1.6*t-.6)).toFixed(3):0;
       if(k!==now && P[k]){ now=k; o.lab.setAttribute('data-now',P[k].wide?P[k].name:''); o.on(P[k],k); }
     }
@@ -74,35 +79,36 @@
     up.setAttribute('aria-label',top); up.lastChild.textContent=top; list.parentNode.setAttribute('aria-label',on); D.body.appendChild(box);
     up.addEventListener('click',function(e){ e.preventDefault(); shut(); window.scrollTo({top:0,behavior:calm()}); var h=D.querySelector('main h1,h1'); if(h){ h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); } });
     pill.addEventListener('click',function(){ if(open()) shut(); else { rows(); box.classList.add('open'); pill.setAttribute('aria-expanded','true'); openY=scrollY; stirred=false; } });
-    list.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(!a) return; e.preventDefault(); shut(); var h=H[+a.getAttribute('data-n')]; if(h){ go(h); grow.again(); } else { went=null; window.scrollTo({top:0,behavior:calm()}); var h1=D.querySelector('main h1,h1'); if(h1){ h1.setAttribute('tabindex','-1'); h1.focus({preventScroll:true}); } } });
+    list.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a'); if(!a) return; e.preventDefault(); shut(); var h=a.getAttribute('data-n')==='foot'?foot:H[+a.getAttribute('data-n')]; if(h){ go(h); grow.again(); } else { went=null; window.scrollTo({top:0,behavior:calm()}); var h1=D.querySelector('main h1,h1'); if(h1){ h1.setAttribute('tabindex','-1'); h1.focus({preventScroll:true}); } } });
     D.addEventListener('keydown',function(e){ if(e.key==='Escape'&&open()){ shut(); pill.focus(); } });
     D.addEventListener('pointerdown',function(e){ if(open()&&!box.contains(e.target)) shut(); },true);
     D.addEventListener('focusin',function(e){ var t=e.target; if(!t||t===D.body||box.contains(t)||!t.getBoundingClientRect) return; try{ if(!t.matches(':focus-visible')) return; }catch(x){ return; } requestAnimationFrame(function(){ var r=t.getBoundingClientRect(); if([pill,up].some(function(c){ var b=c.getBoundingClientRect(); return getComputedStyle(c).visibility!=='hidden'&&b.width&&r.left<b.right&&r.right>b.left&&r.top<b.bottom&&r.bottom>b.top; })&&r.height<innerHeight-180) t.scrollIntoView({block:'center',inline:'nearest'}); }); });
   }
   function calm(){ return window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'; }
   function at(h){ return days?(h.closest('.rel')||h):h; }
-  function go(h){ went=h; h=at(h); var y=h.getBoundingClientRect().top+scrollY-16; window.scrollTo({top:y,behavior:calm()}); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
+  function go(h){ went=h; came=false; h=at(h); var y=h.getBoundingClientRect().top+scrollY-16; window.scrollTo({top:y,behavior:calm()}); h.setAttribute('tabindex','-1'); h.focus({preventScroll:true}); }
   function open(){ return !!box&&box.classList.contains('open'); }
   function shut(){ if(!open()) return; box.classList.remove('open'); pill.setAttribute('aria-expanded','false'); }
   var TOP=es?'El principio de la página':'Top of the page';      /* the first row on every page, so that a page with one heading has a list too */
-  function rows(){ list.innerHTML=''; var t0=D.createElement('a'); t0.href='#'; t0.setAttribute('data-n','-1'); t0.textContent=TOP; if(cur<0) t0.setAttribute('aria-current','location'); list.appendChild(t0); H.forEach(function(h,i){ var a=D.createElement('a'); a.href='#'+(h.id||''); a.setAttribute('data-n',i); a.textContent=words(h); if(deep&&h.tagName==='H3'&&H[0].tagName==='H2') a.className='sub'; if(i===cur) a.setAttribute('aria-current','location'); list.appendChild(a); }); }
+  function rows(){ list.innerHTML=''; var t0=D.createElement('a'); t0.href='#'; t0.setAttribute('data-n','-1'); t0.textContent=TOPN||TOP; if(cur===-1) t0.setAttribute('aria-current','location'); list.appendChild(t0); H.forEach(function(h,i){ var a=D.createElement('a'); a.href='#'+(h.id||''); a.setAttribute('data-n',i); a.textContent=words(h); if(deep&&h.tagName==='H3'&&H[0].tagName==='H2') a.className='sub'; if(i===cur) a.setAttribute('aria-current','location'); list.appendChild(a); }); if(foot){ var z=D.createElement('a'); z.href='#'; z.setAttribute('data-n','foot'); z.textContent=FOOT; if(cur===-2) z.setAttribute('aria-current','location'); list.appendChild(z); } }
   /* the headings are looked for anew only when the page has changed its height or a second has passed: this runs with every frame of a moving page */
   var tall=0, looked=0, grow=null, stirred=false;
   ['wheel','touchmove','keydown'].forEach(function(e){ addEventListener(e,function(ev){ if(open()&&!list.parentNode.contains(ev.target)) stirred=true; },{passive:true,capture:true}); });   /* an open list shuts when the reader moves the page, not when a glide that was under way runs out */
   function fresh(){ var n=Date.now(), h=root.scrollHeight; if(h===tall&&n-looked<1000&&H.length) return; tall=h; looked=n; H=heads(); H.forEach(function(x){ x.__way=name(x); x.__plain=cards(x); }); }
-  /* the parts of the page in their order: first the round button alone, then every heading by its name (over rabbits for sale the round button again). A heading that stands in the upper half of the first screen is named as soon as the
-     page has moved a little; of several there only the last can be the part being read */
+  /* the parts of the page in their order: at the very top the round button alone; the first 60 px open it into the page's own name, or into its first heading when that stands in the upper half of the first screen already (of several there
+     only the last can be the part being read); then every heading by its name, and the foot. The way up goes with the headings, but not over rabbits for sale */
   function parts(){
-    fresh(); var h=innerHeight, y=scrollY, line=Math.min(h*.5,420), out=[{name:'',wide:false,top:0,line:0,d:1}], T, first=0;
-    T=H.map(function(x){ return at(x).getBoundingClientRect().top; }); T.forEach(function(t,i){ if(t+y<=line+130) first=i; });
-    H.forEach(function(x,i){ if(i<first) return; var d=Math.max(16,Math.min(i===first?140:110,i>first?T[i]-T[i-1]:140,i<H.length-1?T[i+1]-T[i]:140)); out.push({h:i,name:x.__way,wide:!x.__plain,top:i===first?Math.max(T[i],line+d/2+60-y):T[i],line:line,d:d}); });
-    if(foot&&H.length) out.push({h:H.length-1,name:'',wide:false,top:foot.getBoundingClientRect().top,line:h-60,d:120});      /* the end of the page is no part of the last heading: the round button alone */
+    fresh(); var h=innerHeight, y=scrollY, line=Math.min(h*.5,420), out=[{name:'',wide:false,top:0,line:0,d:1}], S=[], T, first=0, near;
+    T=H.map(function(x){ return at(x).getBoundingClientRect().top; }); T.forEach(function(t,i){ if(t+y<=line+130) first=i; }); near=H.length>0&&T[first]+y<=line+130; if(near) out.push({h:first,name:H[first].__way,wide:true,up:false,top:-y,line:-30,d:60}); else if(TOPN) out.push({name:TOPN,wide:true,up:false,top:-y,line:-30,d:60});
+    H.forEach(function(x,i){ if(i<first) return; var d=Math.max(16,Math.min(i===first?140:110,i>first?T[i]-T[i-1]:140,i<H.length-1?T[i+1]-T[i]:140)); S.push({h:i,name:x.__way,wide:true,up:!x.__plain,at:i===first?Math.max(T[i]+y-line,d/2+60):T[i]+y-line,d:d}); });
+    if(foot) S.push({foot:1,name:FOOT,wide:true,up:false,at:foot.getBoundingClientRect().top+y-line,d:110});      /* the end of the page is no part of the last heading; it has a way up of its own */
+    azShare(S,root.scrollHeight-h).forEach(function(q){ q.top=q.at-y; q.line=0; out.push(q); });
     return out; }
   function paint(){
     if(!box&&!long()) return;      /* once there it stays: the height of the window changes with the bar of Safari */
     if(!box){ build(); box.classList.add('on'); grow=azGrow({box:box,lab:lab,parts:parts,pos:function(){ return scrollY; },
-      hold:function(){ if(!went) return -1; var i=H.indexOf(went), P=parts(), k; for(k=1;k<P.length;k++) if(P[k].h===i) return k; return -1; },
-      on:function(p){ cur=p.h===undefined?-1:p.h; if(open()) rows(); pill.setAttribute('aria-label',(es?'En esta página: ':'On this page: ')+(H[cur]?H[cur].__way:TOP)); }}); }
+      hold:function(){ if(went){ var q=at(went).getBoundingClientRect().top; if(q>-60&&q<innerHeight) came=true; else if(came) went=null; } if(!went) return -1; var i=H.indexOf(went), P=parts(), k; for(k=P.length-1;k>0;k--) if(went===foot?P[k].foot:P[k].h===i) return k; return -1; },
+      on:function(p){ cur=p.foot?-2:p.h===undefined?-1:p.h; if(open()) rows(); pill.setAttribute('aria-label',(es?'En esta página: ':'On this page: ')+(p.name||TOP)); }}); }
     box.classList.add('on'); var y=scrollY, span=root.scrollHeight-innerHeight; if(open()){ if(!stirred) openY=y; else if(Math.abs(y-openY)>60) shut(); }
     fill.setAttribute('stroke-dasharray',((span>0?Math.min(1,Math.max(0,y/span)):0)*C).toFixed(2)+' '+C);
   }
