@@ -1506,7 +1506,8 @@ const LITTER_READY = {
   /* (10 Nov 2026, 6:14pm Tucson, his words: "that Hollandlop litter will be coming out on Thursday near guaranteed") */
   "2026-10-19": { day: "2026-11-12", checked: "2026-11-10" },
   /* (29 Dec 2026, about 6:35pm Tucson, his words: "Also for our upcoming Holland lops litter, they are going to go live Thursday at 6 PM") Tango and Hot Pants' two. at: the hour, Arizona time, when he gives one */
-  "2026-12-07": { day: "2026-12-31", checked: "2026-12-29", at: "18:00" }
+  /* (30 Dec 2026, 2:54pm Tucson, his words: "also want the launch to happen right at New Year’s!") the hour moved from Thursday 6 PM to midnight */
+  "2026-12-07": { day: "2027-01-01", checked: "2026-12-30", at: "00:00" }
 };
 
 /* TWO NAMED RABBITS AT ONE PRICE, BOUGHT AT THE SAME TIME (5 Nov 2026, your words 9:50pm: "if they're bought
@@ -1527,6 +1528,65 @@ const BUNDLES = [
 ];
 
 const RABBITS = [
+
+/* Tango and Hot Pants's two, born 7 December 2026 */
+  {
+    name:   "Toast",
+    photos: [
+      { src: "photos/toast.jpg", date: "2026-12-30" },
+      { src: "photos/toast-2.jpg", date: "2026-12-30" },
+      { src: "photos/toast-3.jpg", date: "2026-12-30" },
+      { src: "photos/toast-4.jpg", date: "2026-12-30" },
+      { src: "photos/toast-5.jpg" },
+      { video: "videos/toast.mp4", poster: "photos/toast-video.jpg", date: "2026-12-30" }
+    ],
+    price:  485,                            /* his words, 30 Dec 2026, about 4:39pm Tucson: "having it be 485" */
+    breed:  "Holland Lop",
+    mother: "tango",
+    father: "hotpants",
+    sex:    "",
+    colour: "",                             /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-12-07",
+    listedOn: "2026-12-30",
+    ready:  "1 Jan",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/toast.jpg",
+    opensAt: "2027-01-01T00:00:00-07:00",           /* his words, 30 Dec 2026, 2:54pm Tucson: "I’m planning to do a special launch for these two, as these will be our New Year’s bunnies ... also want the launch to happen right at New Year’s!" */
+    noSpecialsUntil: "2027-01-08T00:00:00-07:00",   /* his words: "the 20% discount doesn’t apply for the first week ... Same thing for the military discount ... Same thing goes for the payment plan" */
+    note:   "The best rabbit I’ve bred so far. There’s lots of substance in the crown, and the coat is very dense. The ears are a perfect length. If it doesn’t sell, I’d honestly consider keeping it for my own breeding program."
+  },
+
+  {
+    name:   "Mimosa",
+    photos: [
+      { src: "photos/mimosa.jpg", date: "2026-12-30" },
+      { src: "photos/mimosa-2.jpg", date: "2026-12-30" },
+      { src: "photos/mimosa-3.jpg", date: "2026-12-30" },
+      { src: "photos/mimosa-4.jpg", date: "2026-12-30" },
+      { src: "photos/mimosa-5.jpg", date: "2026-12-30" },
+      { video: "videos/mimosa.mp4", poster: "photos/mimosa-video.jpg", date: "2026-12-30" }
+    ],
+    price:  475,                            /* his words, 30 Dec 2026, about 4:39pm Tucson: "and then Mimosa 475" */
+    breed:  "Holland Lop",
+    mother: "tango",
+    father: "hotpants",
+    sex:    "",
+    colour: "",                             /* not stated: he has given no colour word for this rabbit */
+    dob:    "2026-12-07",
+    listedOn: "2026-12-30",
+    ready:  "1 Jan",
+    status: "available",
+    soldOn: "",
+    ear:    "",
+    weights: [],
+    photo:  "photos/mimosa.jpg",
+    opensAt: "2027-01-01T00:00:00-07:00",           /* his words, 30 Dec 2026, 2:54pm Tucson: "I’m planning to do a special launch for these two, as these will be our New Year’s bunnies ... also want the launch to happen right at New Year’s!" */
+    noSpecialsUntil: "2027-01-08T00:00:00-07:00",   /* his words: "the 20% discount doesn’t apply for the first week ... Same thing for the military discount ... Same thing goes for the payment plan" */
+    note:   "Very special genetics. I’m excited to see how both of these grow out."
+  },
 
 /* the five from Butterscotch and Root Beer's litter, with their clips (23 Dec 2026) */
   {

@@ -4,12 +4,14 @@ PRODID:-//Arizona Rabbits//Opening//ES
 CALSCALE:GREGORIAN
 BEGIN:VEVENT
 UID:2026-12-31-1800@arizonarabbits.com
-DTSTAMP:20261230T234439Z
-DTSTART:20270101T010000Z
-DTEND:20270101T013000Z
+SEQUENCE:1
+DTSTAMP:20261231T000000Z
+DTSTART:20270101T070000Z
+DTEND:20270101T073000Z
 SUMMARY:Arizona Rabbits: 2 conejos nuevos salen a la venta
-DESCRIPTION:Reservar y Comprar se abren a las 6:00 p. m.\, hora de Arizona.
-  Por orden de llegada.\nhttps://arizonarabbits.com/es-litters#L2026-12-07
+DESCRIPTION:Reservar y Comprar se abren a la medianoche de Año Nuevo (la n
+ oche del 31 de diciembre)\, hora de Arizona. Por orden de llegada.\nhttps:
+ //arizonarabbits.com/es-litters#L2026-12-07
 URL:https://arizonarabbits.com/es-litters#L2026-12-07
 BEGIN:VALARM
 ACTION:DISPLAY

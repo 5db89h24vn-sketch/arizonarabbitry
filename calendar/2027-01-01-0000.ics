@@ -1,0 +1,22 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Arizona Rabbits//Opening//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:2026-12-31-1800@arizonarabbits.com
+SEQUENCE:1
+DTSTAMP:20261231T000000Z
+DTSTART:20270101T070000Z
+DTEND:20270101T073000Z
+SUMMARY:Arizona Rabbits: 2 new Holland Lops go on sale
+DESCRIPTION:Reserve and Buy open at midnight on New Year’s Eve\, as 2027 
+ begins\, Arizona time. First come\, first served.\nhttps://arizonarabbits.
+ com/litters#L2026-12-07
+URL:https://arizonarabbits.com/litters#L2026-12-07
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Arizona Rabbits: 2 new Holland Lops go on sale
+TRIGGER:-PT1H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

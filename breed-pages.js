@@ -11,6 +11,7 @@
   function locked(r){var t=Date.parse(r.opensAt||'');return Number.isFinite(t)&&t>Date.now();}
   function elem(tag,cls,text){var e=D.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
   function opening(r){
+    if(/^\d{4}-01-01T00:00/.test(r.opensAt||'')) return es?'Abre a la medianoche de Año\u00a0Nuevo':'Opens at midnight on New\u00a0Year’s\u00a0Eve';   /* (30 Dec 2026) the stroke of New Year is said in words: "12:00 AM" is read by many a day late */
     return words.opens.replace('%s',new Intl.DateTimeFormat(es?'es-US':'en-US',{timeZone:'America/Phoenix',day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'}).format(new Date(r.opensAt)));
   }
   function kindText(r){
