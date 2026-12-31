@@ -1638,8 +1638,8 @@ const RABBITS = [
     status: "reserved",                        /* his words, 6:48pm Arizona on 26 Dec 2026, in the website chat: "$100 was received for fig. Fig is reserved for a delivery this upcoming Friday on New Year’s!" */
     reservedOn: "2026-12-26",                  /* the day he said it */
     deposit: 100,                              /* the same message */
-    planPickup: "2027-01-01",                  /* the same message (the day only) */
-    planPickupHow: "delivery",                 /* the same message: "reserved for a delivery" */
+    planPickup: "2027-01-03",                  /* his words, 10:45am Arizona on 31 Dec 2026, in the website chat: "I will not be in Phoenix tomorrow but instead it will be Sunday due to a change of plans. However, Sunday is set in stone" */
+    planPickupHow: "delivery",                 /* the same message: a delivery, he brings it */
     soldOn: "",
     ear:    "",
     weights: [],
