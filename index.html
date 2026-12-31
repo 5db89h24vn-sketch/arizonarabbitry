@@ -7631,7 +7631,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       if(vBornLine) vBornLine.textContent='';
       if(vAboutT) vAboutT.textContent='About '+(p.name||role);
       aboutPortrait('viewerAboutFace',null); aboutPortrait('viewerAboutFace2',null);
-      if(vAboutS) vAboutS.textContent='Litters, record and pedigree';   /* Round 172 */
+      if(vAbout) vAbout.hidden=false;   /* its line is written when the panel is filled: aboutLine() */
       if(vHow){ vHow.hidden=true; if(vHowPanel) vHowPanel.hidden=true; }
       if(vAbout&&vAboutPanel){ vAboutPanel.hidden=false; vAbout.setAttribute('aria-expanded','true'); }
       vParents.innerHTML=''; vParents.hidden=true;
@@ -7654,6 +7654,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       vStrip.querySelectorAll('button').forEach(function(b,n){ b.addEventListener('click',function(){paint(n); showStage();}); });
       vw.classList.toggle('solo', shots.length<2);
       if(vShare){ vShare.hidden=!(shareAble&&parentShareable(p)); vShare.setAttribute('aria-label', 'Share ' + (p.name||role)); }   /* its own name (the Spanish page's runtime turns it into Compartir a ...) */
+      aboutLine();
       setTimeout(kpSync,0);   /* (Round 144) an address naming one of its babies (#p-<key>~<baby>) opens that baby's card */
       writeAddr(parentFromHash()===key?location.hash:'#p-'+key);
       vw.classList.add('open'); trailPaint(); addLitterJump();
@@ -7667,6 +7668,13 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       moreBelow();
       focusNoScroll(vName);
       return true;
+    }
+    /* (30 Dec 2026) a parent's small line says what is in its panel, and only that; with nothing in it yet there is no row to open */
+    function aboutLine(){
+      var on=function(id){ var e=document.getElementById(id); return !!e&&!e.hidden&&!!e.textContent.replace(/\s/g,''); }, h=[];
+      if(on('viewerLitters')) h.push('Litters'); if(on('viewerWhen')) h.push(h.length?'record':'Record'); if(on('viewerPed')) h.push(h.length?'pedigree':'Pedigree');
+      if(vAboutS) vAboutS.textContent=h.length>2?h[0]+', '+h[1]+' and '+h[2]:h.join(' and ');
+      if(!h.length&&vAbout&&vAboutPanel&&!vAboutPanel.textContent.replace(/\s/g,'')){ vAbout.hidden=true; vAboutPanel.hidden=true; }
     }
     function focusNoScroll(el){
       if(!el) return;
@@ -9460,7 +9468,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       if(vPayS) vPayS.textContent=(r.status==='available')?'Pay the rest over time.':'Being paid in parts.';
       if(vHistLink){ var hh=!!((vHist&&!vHist.hidden&&vHist.textContent.trim())||(vDeal&&!vDeal.hidden&&vDeal.textContent.trim()));
         vHistLink.hidden=!(hh&&vWhy&&!vWhy.hidden&&r.status!=='kept')||!!vWith; }   /* (Round 181d) not on the listing for two: the receipt says its price */
-      if(vAbout&&vAboutPanel){ vAboutPanel.hidden=avail; vAbout.setAttribute('aria-expanded',avail?'false':'true'); }
+      if(vAbout&&vAboutPanel){ vAbout.hidden=false; vAboutPanel.hidden=avail; vAbout.setAttribute('aria-expanded',avail?'false':'true'); }
       if(vMoney){
         var sell=gsCan(r), one=gsOne(r);
         vMoney.hidden=!avail;
