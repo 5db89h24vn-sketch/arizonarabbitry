@@ -371,6 +371,17 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 
 @media(pointer:coarse){html[data-sz="smaller"] .nav .brand{position:relative}html[data-sz="smaller"] .nav .brand::after{content:'';position:absolute;left:0;right:0;top:-3px;bottom:-3px}}
 </style>
+<style id="terms442-css">
+#terms442:not([hidden]){display:flex;align-items:center;gap:8px;max-width:28rem}
+#terms442 select,#terms442 button{min-height:48px;font:500 16px/1.3 var(--sans);border-radius:var(--r);cursor:pointer}
+#terms442 span{position:relative;flex:1;min-width:0}
+#terms442 span:after{content:"";position:absolute;pointer-events:none;top:calc(50% - 6px);right:15px;width:8px;height:8px;border:solid var(--ink-soft);border-width:0 2px 2px 0;transform:rotate(45deg)}
+#terms442 select{-webkit-appearance:none;appearance:none;display:block;width:100%;padding:9px 34px 9px 12px;background-color:var(--card);border:1px solid var(--ink-faint);color:var(--ink)}
+#terms442 button{padding:9px 18px;min-width:58px;color:var(--on-brick);background:var(--brick-fill);border:0;font-weight:600}
+#terms442 button:disabled{background:var(--paper-2);color:var(--ink-soft);cursor:default}
+@media screen{#terms442:not([hidden])+#terms{margin-top:18px}.sheet p[data-terms442]:focus{outline:2px solid var(--brick-dk);outline-offset:4px;border-radius:5px}.sheet p[data-terms442]{scroll-margin-top:18px}}
+@media print{#terms442:not([hidden]){display:none}}
+</style>
 <style id="n24-terms">.lede a[href^="#"]{color:var(--brick-dk);text-decoration:underline;text-underline-offset:3px}</style>
 <style id="n24-skip">.skipc{position:absolute;left:16px;top:-90px;z-index:300;display:inline-flex;align-items:center;min-height:46px;padding:0 24px;border-radius:9px;background:var(--brick-fill,#A0522D);color:#fff;font-weight:600;font-size:16px;text-decoration:none}.skipc:focus{top:10px;outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--paper)}#content:focus{outline:none}</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Arizona Rabbits","item":"https://arizonarabbits.com/"},{"@type":"ListItem","position":2,"name":"The terms, on one sheet","item":"https://arizonarabbits.com/terms"}]}</script>
@@ -486,6 +497,21 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
 
 
 <main class="wrap sheet">
+  <div id="terms442" hidden>
+    <span><select id="terms442-choice" aria-label="Buying topic">
+      <option value="">Choose a topic</option>
+      <option data-find="deposit reserves">Deposits</option>
+      <option data-find="moves to another rabbit">Switching rabbits</option>
+      <option data-find="Three things get">Refunds</option>
+      <option data-find="Pickup is when">Pickup</option>
+      <option data-find="delivery anywhere">Delivery</option>
+      <option data-find="buy on a payment plan">Payment plans</option>
+      <option data-find="hours, if the problem">First 72 hours</option>
+      <option data-find="Two going home together">Second rabbit</option>
+      <option data-find="pedigree and ear tattoo">Pedigree</option>
+    </select></span>
+    <button type="button" aria-label="Go to selected topic" disabled>Go</button>
+  </div>
   <h2 id="terms">Buying a rabbit</h2>
   
   <p><b>A $50 deposit reserves a rabbit and comes off the price.</b> Reservations open the day a rabbit is listed; I list one once it's photographed and I've checked it's in good health.</p>
@@ -589,6 +615,39 @@ html[data-look="dim"] .sz-knob{transform:translateX(16px);background:#EFE8DE}
   <!--email_off--><a class="xlink" href="mailto:hello@arizonarabbits.com">hello@arizonarabbits.com</a><!--/email_off-->.</p>
 </main>
 
+<script id="terms442-js">
+(function(){
+  'use strict';
+  var box=document.getElementById('terms442'), pick=document.getElementById('terms442-choice');
+  var start=document.getElementById('terms'), end=document.getElementById('privacy');
+  if(!box||!pick||pick.options.length!==10||!start||!end||start.parentNode!==end.parentNode)return;
+  var button=box.querySelector('button'), leads=[], targets=[null], node=start.nextElementSibling;
+  for(;node&&node!==end;node=node.nextElementSibling){
+    if(node.tagName==='P'&&node.firstElementChild&&node.firstElementChild.tagName==='B')leads.push(node);
+  }
+  if(node!==end||!button)return;
+  for(var i=1;i<pick.options.length;i++){
+    var phrase=pick.options[i].getAttribute('data-find');
+    if(!phrase)return;
+    var found=leads.filter(function(p){return p.firstElementChild.textContent.indexOf(phrase)!==-1;});
+    if(found.length!==1||targets.indexOf(found[0])!==-1)return;
+    targets.push(found[0]);
+  }
+  function sync(){button.disabled=!targets[pick.selectedIndex];}
+  pick.addEventListener('change',sync);
+  window.addEventListener('pageshow',sync);
+  button.addEventListener('click',function(){
+    var p=targets[pick.selectedIndex]; if(!p||!p.isConnected)return;
+    p.setAttribute('data-terms442',''); p.setAttribute('tabindex','-1');
+    p.addEventListener('blur',function(){
+      p.removeAttribute('data-terms442'); p.removeAttribute('tabindex');
+    },{once:true});
+    p.focus({preventScroll:true});
+    p.scrollIntoView({block:'start',inline:'nearest',behavior:window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+  sync(); box.hidden=false;
+})();
+</script>
 <footer class="site-foot inside" id="foot">
   <div class="foot-in">
     <div class="foot">
