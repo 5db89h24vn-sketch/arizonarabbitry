@@ -2958,7 +2958,7 @@ const RABBITS = [
     weights: [],
     photo:  "photos/truffle.jpg",
     opensAt: "2026-11-14T18:00:00-07:00",           /* on sale from this moment (Arizona time): shown before it with its count; Reserve and Buy open at it */
-    note:   "Black: soft black all over, the belly the same as the back. Crouched in profile on 13 November, and sniffing a hand in the clip."
+    note:   "Black: soft black all over, the belly the same as the back. Crouched in profile on 13 November, and sniffing a hand in the clip, then filmed from all around."
   },
 
   {

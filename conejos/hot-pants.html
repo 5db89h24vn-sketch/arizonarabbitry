@@ -205,7 +205,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
 <a class="go" href="/es#available">Ver los conejos disponibles<i class="chev" aria-hidden="true"></i></a>
 <div class="par-said">
 <h2>Su árbol familiar</h2>
-<p class="tree-note">De su tarjeta de pedigrí: padres, abuelos y bisabuelos.</p>
+<p class="tree-note">De su tarjeta de pedigrí: padres, abuelos y&nbsp;bisabuelos.</p>
 <ul class="tree"><li><span class="who">Padre</span><b>Topher</b><small>Tortuga negra manchada · 3 lb 8 oz · nació el 27 dic 2019</small><ul><li><span class="who">Padre</span><b>Pachuco</b><small>Tortuga negra manchada · 3 lb 15 oz · nació el 25 mar 2018</small><small>Padres: Tenino y Manhattan</small></li><li><span class="who">Madre</span><b>Kyle</b><small>Tortuga negra · 3 lb 14 oz · nació el 1 may 2019</small><small>Padres: Tenino y Olympia</small></li></ul></li><li><span class="who">Madre</span><b>Sissy That Walk</b><small>Negro · 3 lb 14 oz</small><ul><li><span class="who">Padre</span><b>Topher</b><small>Tortuga negra manchada · 3 lb 8 oz · nació el 27 dic 2019</small><small>Padres: Pachuco y Kyle</small></li><li><span class="who">Madre</span><b>Jaded</b><small>Negro manchado · 3 lb 13 oz · nació el 1 may 2019</small><small>Padres: Pachuco y Julianna</small></li></ul></li></ul>
 </div><i data-keep hidden></i>
 </div>
@@ -289,7 +289,7 @@ h2{font-family:var(--serif);font-weight:500;font-size:26px;line-height:1.2;margi
   function put(){ if(stop) return; var d=b.getBoundingClientRect().top-(+at[1]); if(Math.abs(d)>1){ var s=H.style.scrollBehavior; H.style.scrollBehavior='auto'; window.scrollTo(0,window.pageYOffset+d); H.style.scrollBehavior=s; } if(Date.now()<end) setTimeout(put,60); else try{ history.scrollRestoration='auto'; }catch(x){} }
   function go(){ end=Date.now()+900; put(); } if(document.readyState==='complete') go(); else { put(); window.addEventListener('load',go); }
 })();</script>
-<script src="/rabbits.js?v=e543131b" defer></script>
+<script src="/rabbits.js?v=95ff9507" defer></script>
 <script src="/clips.js?v=c9d595ca" defer></script>
 <script src="/now.js?v=4658ac4e" defer></script>
 <script>(function(){var can=!!navigator.share,copy=!!(navigator.clipboard&&navigator.clipboard.writeText);if(!can&&!copy)return;var root=document.documentElement,es=root.lang==='es';root.classList.add('can-share');document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('.pshare');if(!b)return;var url=b.getAttribute('data-share-url'),title=b.getAttribute('data-share-title'),said=b.querySelector('span');if(can){navigator.share({title:title,url:url})['catch'](function(){});return;}navigator.clipboard.writeText(url).then(function(){b.classList.add('done');if(said)said.textContent=es?'Enlace copiado':'Link copied';setTimeout(function(){b.classList.remove('done');if(said)said.textContent='';},1800);})['catch'](function(){if(said)said.textContent=es?'No se pudo copiar el enlace':'Could not copy the link';});});var fig=document.querySelector('figure.photo'),pb=document.querySelector('.pshare');if(fig&&pb&&window.MutationObserver){new MutationObserver(function(){pb.classList.toggle('pv',!!fig.querySelector('video'));}).observe(fig,{childList:true});}})();</script>
