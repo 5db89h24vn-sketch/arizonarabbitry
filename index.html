@@ -6858,7 +6858,11 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
       return '<p class="vt-say"><span class="vt-lead">Meet '+(w?'them':esc(r.name))+' first, no commitment:</span> '+
         '<span class="vt-ways"><a class="litterlink vt-visit" href="#r-'+a+'~visit'+ws+'" data-how="person">a free visit</a>, '+
         '<a class="litterlink vt-call" href="#r-'+a+'~visit'+ws+'" data-how="facetime">a video call</a> or\u00a0'+
-        '<a class="litterlink vt-photos" href="#r-'+a+'~photos'+ws+'">new photos</a>.</span></p>';
+        '<a class="litterlink vt-photos" href="#r-'+a+'~photos'+ws+'">new photos</a>.</span></p>'+voteHTML(r,w);
+    }
+    function voteHTML(r,w){      /* (30 Dec 2026, Site Idea 209) a link the family votes with: /vote with this rabbit ticked; only while there are two or more to choose from */
+      if(w||RABBITS.filter(function(x){ return x.status==='available'&&+x.price>0; }).length<2) return '';
+      return document.documentElement.lang==='es'?'<p class="vt-say vt-vote">¿Lo eligen entre varios? <a class="litterlink" href="/es-vote#'+addrOf(r)+'">Mándeles una\u00a0votación</a>.</p>':'<p class="vt-say vt-vote">Choosing with someone? <a class="litterlink" href="/vote#'+addrOf(r)+'">Send them a\u00a0vote</a>.</p>';
     }
     function histHTML(r){
       if(!r||!hasDeal(r)||!r.listedOn) return '';
