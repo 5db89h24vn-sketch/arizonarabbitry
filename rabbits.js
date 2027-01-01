@@ -1581,6 +1581,7 @@ const RABBITS = [
     status: "reserved",                        /* his words, 1:52pm Arizona on 1 January 2027, in the website chat: "Mimosa has just been reserved. I received the money." */
     reservedOn: "2027-01-01",                  /* the day he said it */
     deposit: 50,                               /* the same message */
+    seenClip: { video: "videos/mimosa-seen.mp4", seconds: 66, sound: false },   /* his words, 12:58pm Arizona on 1 Jan 2027, in the website chat, with the video: "they saw Mimosa through this video today I sent it to them directly". The clip has no sound: it was sent to one buyer and nobody here listened to it */
     planPickup: "2027-01-03",                  /* the same message (the day only) */
     planPickupHow: "delivery",                 /* the same message: a delivery, he brings it */
     soldOn: "",
