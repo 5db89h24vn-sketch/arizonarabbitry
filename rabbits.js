@@ -1581,7 +1581,7 @@ const RABBITS = [
     status: "reserved",                        /* his words, 1:52pm Arizona on 1 January 2027, in the website chat: "Mimosa has just been reserved. I received the money." */
     reservedOn: "2027-01-01",                  /* the day he said it */
     deposit: 50,                               /* the same message */
-    seenClip: { video: "videos/mimosa-seen.mp4", seconds: 66, sound: false },   /* his words, 12:58pm Arizona on 1 Jan 2027, in the website chat, with the video: "they saw Mimosa through this video today I sent it to them directly". The clip has no sound: it was sent to one buyer and nobody here listened to it */
+    seenClip: { video: "videos/mimosa-seen.mp4", seconds: 66, sound: false, on: "2027-01-01" },   /* his words, 12:58pm Arizona on 1 Jan 2027, in the website chat, with the video: "they saw Mimosa through this video today I sent it to them directly". The clip has no sound: it was sent to one buyer and nobody here listened to it */
     planPickup: "2027-01-03",                  /* the same message (the day only) */
     planPickupHow: "delivery",                 /* the same message: a delivery, he brings it */
     soldOn: "",
@@ -2998,7 +2998,7 @@ const RABBITS = [
     status: "adopted",                         /* his words, 29 Dec 2026, in the website chat: "Licorice has just been picked up. paid and sold." */
     reservedOn: "2026-12-28",                  /* the day he said it */
     deposit: 50,                               /* the same message */
-    seenClip: { video: "videos/licorice-seen.mp4", seconds: 137, sound: false },   /* his words, about 8:10pm Arizona on 28 Dec 2026, in the website chat, with the deposit: "It was first seen on video" and "Here is the video". No day is written: he gave none. The clip has no sound: it was filmed for one buyer and nobody here listened to it */
+    seenClip: { video: "videos/licorice-seen.mp4", seconds: 137, sound: false, on: "2026-12-28" },   /* his words, about 8:10pm Arizona on 28 Dec 2026, in the website chat, with the deposit: "It was first seen on video" and "Here is the video". No day is written: he gave none. The clip has no sound: it was filmed for one buyer and nobody here listened to it */
     soldOn: "2026-12-29",                      /* the day he said it */
     wentHome: "2026-12-29",                    /* the same message */
     ear:    "",
