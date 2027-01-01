@@ -4563,7 +4563,7 @@ html.pick #rail[data-grid-columns]{grid-template-columns:repeat(2,minmax(0,1fr))
     box.className='pairrec vothers'+(few?' vo-few':'');
     box.innerHTML='<small>'+(others.length===1?'The other one for sale':'The other '+others.length+' for sale')+'</small><div class="vo-car">'+
       '<button type="button" class="lsh-arr vo-prev">'+ARR+'M15 18l-6-6 6-6"/></svg></button><ul class="vo-track">'+
-      others.map(function(x){ return '<li><a class="vo-i" href="#r-'+esc(addrOf(x))+'"><span class="vo-pic">'+faceImg(x,64)+'</span><b>'+esc(x.name)+'</b><small>$'+priceOf(x)+'</small>'+(x.breed?'<small class="vo-br">'+esc(x.breed)+'</small>':'')+'</a></li>'; }).join('')+
+      others.map(function(x){ return '<li><a class="vo-i" href="#r-'+esc(addrOf(x))+'"><span class="vo-pic">'+faceImg(x,64)+'</span><b>'+esc(x.name)+'</b><small>$'+priceOf(x)+'</small>'+(x.breed?'<small class="vo-br">'+esc(x.breed).replace(/^(\S+) (\S+) cross$/,function(m,a,b){ return (a+b).length<=10?a+'\u00A0'+b+' cross':m; })+'</small>':'')+'</a></li>'; }).join('')+
       '</ul><button type="button" class="lsh-arr vo-next">'+ARR+'M9 6l6 6-6 6"/></svg></button></div>';
     box.hidden=false;
     function scroller(){ var vw0=document.getElementById('viewer'), bx=vw0&&vw0.querySelector('.viewer-box'), bd=vw0&&vw0.querySelector('.viewer-body');   /* the listing's own rule (vScroller): the sheet on a phone, the body on a computer */
