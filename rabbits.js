@@ -1608,7 +1608,7 @@ const RABBITS = [
     mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
     father: "rootbeer",
     sex:    "",
-    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    colour: "Sable point",                    /* read from the photos and held to the pedigree by the website chat, his standard of 1 Jan 2027; his word replaces it. 1 Jan 2027, 8:30pm Tucson, after William said to find out their colours and made a coat allowed by the pedigree the standard: Hazelnut and Caramel tortoise (orange-brown body, dark face, ears and flanks), Taro and Almond sable point (grey-beige body, darker ears and face, no orange), Fig blue tortoise (blue-grey with a pale fawn wash). Butterscotch is fawn and Root Beer tortoise, so these are among the colours the litter can be. */
     dob:    "2026-11-26",
     listedOn: "2026-12-23",
     ready:  "23 Dec",
@@ -1636,7 +1636,7 @@ const RABBITS = [
     mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
     father: "rootbeer",
     sex:    "",
-    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    colour: "Blue tortoise",                  /* read from the photos and held to the pedigree by the website chat, his standard of 1 Jan 2027; his word replaces it. 1 Jan 2027, 8:30pm Tucson, after William said to find out their colours and made a coat allowed by the pedigree the standard: Hazelnut and Caramel tortoise (orange-brown body, dark face, ears and flanks), Taro and Almond sable point (grey-beige body, darker ears and face, no orange), Fig blue tortoise (blue-grey with a pale fawn wash). Butterscotch is fawn and Root Beer tortoise, so these are among the colours the litter can be. */
     dob:    "2026-11-26",
     listedOn: "2026-12-23",
     ready:  "23 Dec",
@@ -1668,7 +1668,7 @@ const RABBITS = [
     mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
     father: "rootbeer",
     sex:    "",
-    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    colour: "Tortoise",                       /* read from the photos and held to the pedigree by the website chat, his standard of 1 Jan 2027; his word replaces it. 1 Jan 2027, 8:30pm Tucson, after William said to find out their colours and made a coat allowed by the pedigree the standard: Hazelnut and Caramel tortoise (orange-brown body, dark face, ears and flanks), Taro and Almond sable point (grey-beige body, darker ears and face, no orange), Fig blue tortoise (blue-grey with a pale fawn wash). Butterscotch is fawn and Root Beer tortoise, so these are among the colours the litter can be. */
     dob:    "2026-11-26",
     listedOn: "2026-12-23",
     ready:  "23 Dec",
@@ -1695,7 +1695,7 @@ const RABBITS = [
     mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
     father: "rootbeer",
     sex:    "",
-    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    colour: "Sable point",                    /* read from the photos and held to the pedigree by the website chat, his standard of 1 Jan 2027; his word replaces it. 1 Jan 2027, 8:30pm Tucson, after William said to find out their colours and made a coat allowed by the pedigree the standard: Hazelnut and Caramel tortoise (orange-brown body, dark face, ears and flanks), Taro and Almond sable point (grey-beige body, darker ears and face, no orange), Fig blue tortoise (blue-grey with a pale fawn wash). Butterscotch is fawn and Root Beer tortoise, so these are among the colours the litter can be. */
     dob:    "2026-11-26",
     listedOn: "2026-12-23",
     ready:  "23 Dec",
@@ -1728,7 +1728,7 @@ const RABBITS = [
     mother: "butterscotch",                    /* his words, the same evening: "this entire litter of five came from butterscotch"; the litter on the site is Butterscotch and Root Beer, born 26 Nov 2026 */
     father: "rootbeer",
     sex:    "",
-    colour: "",                                /* not stated: he has given no colour word for this rabbit */
+    colour: "Tortoise",                       /* read from the photos and held to the pedigree by the website chat, his standard of 1 Jan 2027; his word replaces it. 1 Jan 2027, 8:30pm Tucson, after William said to find out their colours and made a coat allowed by the pedigree the standard: Hazelnut and Caramel tortoise (orange-brown body, dark face, ears and flanks), Taro and Almond sable point (grey-beige body, darker ears and face, no orange), Fig blue tortoise (blue-grey with a pale fawn wash). Butterscotch is fawn and Root Beer tortoise, so these are among the colours the litter can be. */
     dob:    "2026-11-26",
     listedOn: "2026-12-23",
     ready:  "23 Dec",
