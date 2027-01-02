@@ -2739,6 +2739,7 @@ const RABBITS = [
     status: "reserved",                        /* his words, 10:52am Arizona on 2 Jan 2027, in the website chat, with a screenshot of the $50 received: "Also, I want you to mark crumb as reserved today" */
     reservedOn: "2027-01-02",                  /* the day he said it */
     deposit: 50,                               /* the standard $50 (his rule, 19 Dec 2026: "If anybody is reserved, it always has a deposit") */
+    seenClip: { video: "videos/crumb-seen.mp4", seconds: 174, sound: true, on: "2027-01-01" },   /* his words, about 11:07am Arizona on 2 Jan 2027, in the website chat, with the video: "This is the video they got when they first saw crumb" and "The video was taken yesterday". The clip keeps his voice, on his word ("Make sure you also have the voice in the video"); one short span is silent */
     planPickup: "2027-01-03",                  /* his words, about 11:07am Arizona on 2 Jan 2027, in the website chat (the town he named is left out): "crumb is going to be delivered tomorrow" */
     planPickupHow: "delivery",                 /* the same message: a delivery, he brings it */
     soldOn:  "",
