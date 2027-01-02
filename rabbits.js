@@ -1545,7 +1545,7 @@ const RABBITS = [
     mother: "tango",
     father: "hotpants",
     sex:    "",
-    colour: "",                             /* not stated: he has given no colour word for this rabbit */
+    colour: "Tortoise",                     /* his words, 1 Jan 2027, 6:50pm Tucson: "toast is a tort rabbit and it’s litter mate. is a broken orange" */
     dob:    "2026-12-07",
     listedOn: "2026-12-30",
     ready:  "1 Jan",
@@ -1574,7 +1574,7 @@ const RABBITS = [
     mother: "tango",
     father: "hotpants",
     sex:    "",
-    colour: "",                             /* not stated: he has given no colour word for this rabbit */
+    colour: "Broken orange",                /* his words, 1 Jan 2027, 6:50pm Tucson: "toast is a tort rabbit and it’s litter mate. is a broken orange" */
     dob:    "2026-12-07",
     listedOn: "2026-12-30",
     ready:  "1 Jan",
