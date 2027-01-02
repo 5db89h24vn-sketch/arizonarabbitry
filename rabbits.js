@@ -2736,7 +2736,9 @@ const RABBITS = [
     dob:     "2026-10-28",
     listedOn: "2026-11-25",
     ready:   "",
-    status:  "available",
+    status: "reserved",                        /* his words, 10:52am Arizona on 2 Jan 2027, in the website chat, with a screenshot of the $50 received: "Also, I want you to mark crumb as reserved today" */
+    reservedOn: "2027-01-02",                  /* the day he said it */
+    deposit: 50,                               /* the standard $50 (his rule, 19 Dec 2026: "If anybody is reserved, it always has a deposit") */
     soldOn:  "",
     ear:     "",
     weights: [],
