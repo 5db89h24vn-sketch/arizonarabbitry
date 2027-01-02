@@ -327,7 +327,7 @@
     var HOME=ES?'/es':'/', a=slug(r);
     /* 228: the photos as small squares */
     var fig=main.querySelector('figure.photo'), shots=(r.photos||[]).filter(function(p){ return p&&(p.video?real(p.poster):real(p.src)); });
-    for(var ci=0;ci<shots.length&&!shots[ci].video;ci++); if(ci>1&&ci<shots.length) shots.splice(1,0,shots.splice(ci,1)[0]);   /* (30 Dec 2026, Site Idea 350) the clip stands second, where a phone shows it whole */
+    /* (2 Jan 2027) the clip stays where the record puts it, last: his word. Site Idea 350 had moved it to second place here. */
     var ready=main.querySelector('.thumbs-bar[data-own] .thumbs');   /* (379) the small photos stand in the page; other photos in the record since: written again in their place */
     var same=!!ready&&ready.children.length===shots.length&&shots.every(function(p,i){ var im=ready.children[i].querySelector('img'), k=abs(p.video?p.poster:p.src).split('/').pop().replace(/\.jpg$/,''); return !!im&&String(im.getAttribute('src')).split('/').pop().split('.')[0]===k; });
     if(ready&&!same) ready.textContent='';
